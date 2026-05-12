@@ -1,0 +1,211 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "video_c794T8": {
+      "type": "video",
+      "name": "t:sections.video.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "heading": "",
+        "heading_size": "h1",
+        "enable_video_looping": true,
+        "object_setting": "object-contain",
+        "video": "shopify://files/videos/Autumn_Winter_2025_404_Error_Animation (1).mp4",
+        "video_url": "",
+        "description": "",
+        "full_width": true,
+        "space_above": 4,
+        "mobile_space_above": -1
+      }
+    },
+    "rich_text_jcXmbP": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_fHG7mh": {
+          "type": "heading",
+          "settings": {
+            "heading": "<strong>404</strong>",
+            "heading_size": "h2",
+            "subheading": false
+          }
+        },
+        "text_BKpTmL": {
+          "type": "text",
+          "settings": {
+            "text": "<p>The page you requested was not found. Here are some suggestions to get you back on track.</p>"
+          }
+        },
+        "button_hgtezq": {
+          "type": "button",
+          "settings": {
+            "button_label": "New Arrivals",
+            "button_link": "shopify://collections/new",
+            "button_style": "button--outline"
+          }
+        },
+        "button_jfkBd6": {
+          "type": "button",
+          "settings": {
+            "button_label": "Activewear",
+            "button_link": "shopify://collections/activewear",
+            "button_style": "button--outline"
+          }
+        },
+        "button_7dMMXW": {
+          "type": "button",
+          "settings": {
+            "button_label": "Best Sellers",
+            "button_link": "shopify://collections/bestsellers",
+            "button_style": "button--outline"
+          }
+        }
+      },
+      "block_order": [
+        "heading_fHG7mh",
+        "text_BKpTmL",
+        "button_hgtezq",
+        "button_jfkBd6",
+        "button_7dMMXW"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "full_width": true,
+        "space_above": 10,
+        "mobile_space_above": -1
+      }
+    },
+    "multicolumn_bXNEWe": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_GA7j7e": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "new",
+            "subtitle": "",
+            "title": "",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 10,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_PYw6LF": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "activewear",
+            "subtitle": "",
+            "title": "All Activewear",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 10,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_qfjmiT": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "all-clothing",
+            "subtitle": "",
+            "title": "",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 10,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_xWXztU": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "active-bras-and-tops",
+            "subtitle": "",
+            "title": "",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 10,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "column_GA7j7e",
+        "column_PYw6LF",
+        "column_qfjmiT",
+        "column_xWXztU"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "rounded": false,
+        "title": "",
+        "heading_size": "subheading",
+        "image_width": "full",
+        "image_ratio": "portrait",
+        "columns_desktop": 4,
+        "swipe_on_desktop": false,
+        "column_alignment": "left",
+        "content_overlay": false,
+        "enable_hover": false,
+        "content_position": "center",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "enable_scrollbar": true,
+        "space_above": 4,
+        "mobile_space_above": -1
+      }
+    }
+  },
+  "order": [
+    "video_c794T8",
+    "rich_text_jcXmbP",
+    "multicolumn_bXNEWe"
+  ]
+}

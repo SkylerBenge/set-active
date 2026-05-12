@@ -1,0 +1,95 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collapsible_content_ppdiUx": {
+      "type": "collapsible-content",
+      "blocks": {
+        "return_button_XBnkbp": {
+          "type": "return_button",
+          "settings": {
+            "button_label": "Request a Return or Exchange",
+            "button_link": "https://returns.setactive.co/#/"
+          }
+        },
+        "collapsible_row_VMA3hQ": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What is your domestic return policy?",
+            "icon": "none",
+            "row_content": "<p>If you're not obsessed with your SET, you may return items for a full refund within 14 days of receiving your order. For exchanges or store credit, you have 30 days to initiate your return. Once you've submitted your return request, you have 7 days to ship back your item(s). Please note that items may only be exchanged once; if your exchange arrives and you're still unhappy with it, you may return it for a refund or store credit. A $6.95 fee will be deducted from your refund unless you're exchanging or returning for store credit.</p><p>If you request an exchange, your item(s) is not guaranteed to be in stock and will only be reserved for you once your return has been dropped off and scanned by your shipping carrier. We suggest dropping off your return ASAP to increase the likelihood that your requested exchange item(s) is still in stock. If your requested item(s) is no longer in stock, you will automatically receive store credit for your return.</p><p>Please note: We will only accept items that are new and unworn. If returned item(s) show any signs of wear or damage beyond (reasonable) repair, one of our customer service representatives will contact you directly regarding your reimbursement or store credit. If you ordered a full SET and wish to return only one piece, you will be responsible for the full price of the piece you keep and will be refunded the difference.</p><p><strong>Swim Return Policy: </strong>We accept returns in original condition (unused, unworn, and unaltered) with tags attached and liners in place for a refund, store credit, or exchange. If your return arrives and it does not have the tag or liners attached, we reserve the right to deny a refund, credit, or exchange.</p><p>Shipping fees are non-refundable.</p><p>All sale items are non-refundable and are not eligible for exchange.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_xkWztR": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What is your international return policy?",
+            "icon": "none",
+            "row_content": "<p>International orders are eligible for return within 21 days of the delivery of your order. To process and verify your return, please visit our portal here:<a href=\"https://returns.setactive.co\"> <span style=\"text-decoration:underline\">returns.setactive.co</span></a> At this time, we are unable to offer free returns for international orders, so please ship your items to our warehouse using any prepaid and trackable return method to the address listed below.</p><p><strong>Mail to:<br/></strong>SET ACTIVE, LLC<br/>ATTN RETURNS<br/>Ramp Logistics<br/>2825 S Santa Fe Ave<br/>Vernon, CA, 90058</p><p>Be sure to include your order number and name as a reference inside your package</p><p>If you'd like to exchange your item, please send it back as a return and place a new order.</p><p>Please note: We will only accept items that are new and unworn. If returned item(s) show any signs of wear or damage beyond (reasonable) repair, one of our customer service representatives will contact you directly regarding your reimbursement or store credit. If you ordered a full SET and wish to return only one piece, you will be responsible for the full price of the piece you keep and will be refunded the difference</p><p>Shipping fees as well as duties and taxes are non-refundable when you exchange, return, or if you reject your package.</p><p><strong>Swim Return Policy: </strong>We accept returns in original condition (unused, unworn, and unaltered) with tags attached and liners in place for a refund, store credit, or exchange. If your return arrives and it does not have the tag or liners attached, we reserve the right to deny a refund, credit, or exchange.</p><p>Thank you for understanding.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_adqkit": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I start a return or exchange?",
+            "icon": "none",
+            "row_content": "<p>Click the \"Request a Return or Exchange\" button above to get started.</p><p>Please note: If you request an item for exchange, your items are not guaranteed in stock and will only be reserved for you once your return items have been dropped off and scanned at your shipping carrier. We suggest dropping off your return ASAP to increase the likelihood that your requested exchange items are still in stock. If your requested items are no longer in stock, you will automatically receive store credit for your return.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_qBdmgm": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How long does a refund or exchange take to process?",
+            "icon": "none",
+            "row_content": "<p>Once we receive your exchange or return, please allow 5-7 business days for our team to process it.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_kVeXJh": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What if I used TYB coins to place the order?",
+            "icon": "none",
+            "row_content": "<p>If you used coins to complete this purchase, please reach out to help@tyb.xyz to have your coins refunded.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "return_button_XBnkbp",
+        "collapsible_row_VMA3hQ",
+        "collapsible_row_xkWztR",
+        "collapsible_row_adqkit",
+        "collapsible_row_qBdmgm",
+        "collapsible_row_kVeXJh"
+      ],
+      "settings": {
+        "caption": "",
+        "heading": "<strong>Returns & Exchanges</strong>",
+        "heading_size": "h3",
+        "heading_alignment": "left",
+        "layout": "section",
+        "color_scheme": "",
+        "container_color_scheme": "background-1",
+        "open_first_collapsible_row": true,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "space_above": 3,
+        "mobile_space_above": -1
+      }
+    }
+  },
+  "order": [
+    "collapsible_content_ppdiUx"
+  ]
+}

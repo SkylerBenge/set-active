@@ -1,0 +1,297 @@
+{%- liquid
+    capture color_scheme
+    render 'ucoast-scheme-classes', color_scheme: block.settings.color_scheme, disable_padding: true
+    endcapture
+    -%}
+    
+    {% render 'ucoast-style-tag', file: 'css-optional-component-paint-canvas' %}
+    {% render 'vite' , vite: 'js-optional-paint-canvas.ts' %}
+    
+    <div class="paint-canvas-container {{ color_scheme }}">
+        <paint-canvas class="paint-canvas">
+            <div class="paint-canvas-content flex flex-column">
+                <div class="paint-canvas-header flex justify-between align-center">
+                    <h1 class="subheading paint-canvas-header__title">
+                        {{ block.settings.title }}
+                    </h1>
+                    <div class="paint-canvas-timer__wrapper flex justify-center align-center">
+                        
+                        {% if section.settings.timer != blank %}
+                            <ps-timer data-date="{{ section.settings.timer | date: "%Y-%m-%dT%H:%M:%S%z" }}" class="flex justify-center align-center">
+
+                        <h5 class="timer-message text-body-sm m-0 s-down-hide">{{ block.settings.timer_text }}</h5>
+                                <a href="{{ shop.url }}">
+                                    <h2 class="timer-text button button--primary">
+                                        <span class="timer-date relative"
+                                        ><span class="timer-value">00</span></span
+                                    >
+                                        <span class="timer-dot">:</span>
+                                        <span class="timer-hour relative"
+                                        ><span class="timer-value">00</span></span
+                                    >
+                                        <span class="timer-dot">:</span>
+                                        <span class="timer-min relative"
+                                        ><span class="timer-value">00</span></span
+                                    >
+                                        <span class="timer-dot">:</span>
+                                        <span class="timer-sec relative"
+                                        ><span class="timer-value">00</span></span
+                                    >
+                                    </h2>
+                                </a>
+                                {% if section.settings.expired_message != blank %}
+                                    <div class="timer-expired-message text-center hidden text-body-sm m-0 s-down-hide">
+                                        {{ section.settings.expired_message }}
+                                    </div>
+                                {% endif %}
+                            </ps-timer>
+                        {% endif %}
+                    </div>
+                    <div class="paint-canvas-content__spacer">&nbsp;</div>
+                </div>
+                
+                <div class="paint-canvas-interactive__wrapper flex w-100 h-100 relative">
+                    <div class="sr-only visually-hidden" role="status" aria-live="polite" aria-atomic="true" data-live-region></div>
+                    
+                    <div class="paint-canvas-tools">
+                        <h4 class="text-body m-0 s-down-hide">Tools</h4>
+                        <div class="paint-canvas-tools__list flex flex-column">
+                            <button class="button button--secondary active" type="button" data-role="paint" aria-pressed="true">
+                                {% render 'icon-paint' %} <span class="s-down-hide">Paint</span>
+                            </button>
+                            <button class="button button--secondary" type="button" data-role="brush" aria-pressed="false">
+                                {% render 'icon-brush' %} <span class="s-down-hide">Brush</span>
+                            </button>
+                            <button class="button button--secondary" type="button" data-role="erase" aria-pressed="false">
+                                {% render 'icon-eraser' %} <span class="s-down-hide">Erase</span>
+                            </button>
+                            {% liquid assign emoji_list = block.settings.emojis %}
+                            {% if emoji_list != blank %}
+                                {% for e in emoji_list %}
+                                    <button class="button button--secondary" type="button" aria-label="{{ e.name.value | default: 'Emoji' }}" aria-pressed="false" data-emoji="{{ e.emoji.value | default: '⬜︎' }}">
+                                        <span class="emoji">{{ e.emoji.value | default: '⬜︎' }}</span> <span class="s-down-hide">{{ e.name.value | default: 'Emoji' }}</span>
+                                    </button>
+                                {% endfor %}
+                            {% endif %}
+                            <button class="button button--secondary" type="button" data-role="info" aria-pressed="false">
+                                {% render 'icon-info' %} <span class="s-down-hide">Info</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="paint-canvas-interactive w-100 h-100 relative">
+                        {% if block.settings.warning_text != blank %}
+                            <div class="paint-canvas-popup paint-canvas-warning" role="dialog" aria-modal="true" aria-hidden="true">
+                                <button
+                                    id="ModalClose-paint-canvas-popup"
+                                    type="button"
+                                    class="flex align-center justify-center z-2 absolute paint-canvas-popup-close"
+                                    aria-label="{{ 'accessibility.close' | t }}">
+                                    {% render 'brand-icon', icon: 'close' %}
+                                </button>
+                                <div class="text-body-xs m-0">{{ block.settings.warning_text }}</div>
+                            </div>
+                        {% endif %}
+                        
+                        <div class="paint-canvas-popup paint-canvas-info" role="dialog" aria-modal="true" aria-hidden="true">
+                            <button
+                                type="button"
+                                class="flex align-center justify-center z-2 absolute paint-canvas-popup-close"
+                                aria-label="{{ 'accessibility.close' | t }}">
+                                {% render 'brand-icon', icon: 'close' %}
+                            </button>
+                            <div class="paint-canvas-info__content">
+                                {% if block.settings.info_text != blank %}
+                                    <div class="text-body-xs m-0">{{ block.settings.info_text }}</div>
+                                {% endif %}
+                                {% if block.settings.info_image != blank %}
+                                    <div class="paint-canvas-info__image">
+                                        {% render 'art-direction'
+                                            , desktop_image: block.settings.info_image
+                                            , unique_id: block.id
+                                            , aspect_ratio: 'adapt'
+                                            , mobile_size: 'sm'
+                                            , desktop_size: 'sm'
+                                            , wrapper_class: 'w-100 relative block'
+                                            , media_class: 'absolute top-0 left-0 w-100 h-100 object-contain'
+                                            , loading: 'lazy'
+                                        %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <paint-surface class="paint-surface" data-svg-src="{% if block.settings.drop == 'heat' %}{{ 'heat-svg.svg' | asset_url }}{% elsif block.settings.drop == 'cold' %}{{ 'cold-svg.svg' | asset_url }}{% endif %}" data-svg-src-mobile="{% if block.settings.drop == 'heat' %}{{ 'heat-svg-mobile.svg' | asset_url }}{% elsif block.settings.drop == 'cold' %}{{ 'cold-svg-mobile.svg' | asset_url }}{% endif %}">
+                                {% comment %}
+                            <svg id="surface-svg">
+                                {% render 'sweatshirt-svg' %}
+                                {% render 'shorts-svg' %}
+                                {% render 'socks-svg' %}
+                                {% render 'top-svg' %}
+                                {% render 'bra-svg' %}
+                                {% render 'leggings-svg' %}
+                            </svg>
+                                {% endcomment %}
+                        </paint-surface>
+                        
+                        <div class="paint-canvas-footer w-100 absolute bottom-0 left-0">
+                            <div class="paint-canvas-footer__buttons flex justify-between align-center">
+                                <div class="paint-canvas-footer__buttons__left flex justify-start align-center hidden">
+                                    <button class="button button--secondary" type="button" data-role="undo">
+                                        {% render 'icon-undo' %}
+                                    </button>
+                                    <button class="button button--secondary" type="button" data-role="redo">
+                                        {% render 'icon-redo' %}
+                                    </button>
+                                </div>
+                                <div class="paint-canvas-footer__buttons__right flex justify-end align-center">
+                                    <button class="button button--secondary" type="button" data-role="reset">
+                                        <span class="button-text">Reset</span>
+                                    </button>
+                                    <button class="button button--primary" type="button" data-role="save">
+                                        <span class="button-text">Save</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="paint-canvas-colors">
+                        <h4 class="text-body m-0 s-down-hide">Colors</h4>
+                        {%- liquid
+                            assign selected_colors = block.settings.colors
+                            if selected_colors == blank
+                            assign default_colors = '#000000|Black,#FFFFFF|White,#FF3B30|Red,#34C759|Green,#007AFF|Blue,#FFB800|Yellow' | split: ','
+                            endif
+                            -%}
+                            <form class="paint-canvas-colors__form" aria-label="Choose a color">
+                                <ul class="paint-canvas-colors__list list-unstyled" role="list">
+                                    {%- if selected_colors != blank -%}
+                                        {%- for color in selected_colors -%}
+                                            {%- liquid
+                                                assign hex = color.hex.value | default: '#000000'
+                                                assign label = color.name.value | default: 'Color'
+                                                assign input_id = 'paint-color-' | append: forloop.index | append: '-' | append: block.id
+                                                -%}
+                                                <li class="paint-canvas-colors__item flex justify-center align-center">
+                                                    <input
+                                                        class="paint-canvas-colors__radio"
+                                                        type="radio"
+                                                        name="paintColor-{{ block.id }}"
+                                                        id="{{ input_id }}"
+                                                        value="{{ hex }}"
+                                                        {% if forloop.first %}checked{% endif %}
+                                                    >
+                                                        <label class="paint-canvas-colors__option flex align-center" for="{{ input_id }}">
+                                                            <span class="paint-canvas-colors__swatch" aria-hidden="true" style="--swatch: {{ hex }};"></span>
+                                                            <span class="paint-canvas-colors__label sr-only visually-hidden">{{ label }}</span>
+                                                        </label>
+                                                    </li>
+                                                {%- endfor -%}
+                                            {%- else -%}
+                                                {%- for entry in default_colors -%}
+                                                    {%- assign tuple = entry | split: '|' -%}
+                                                    {%- assign hex = tuple | first -%}
+                                                    {%- assign label = tuple | last -%}
+                                                    {%- assign input_id = 'paint-color-' | append: forloop.index | append: '-' | append: block.id -%}
+                                                    <li class="paint-canvas-colors__item flex justify-center align-center">
+                                                        <input
+                                                            class="paint-canvas-colors__radio"
+                                                            type="radio"
+                                                            name="paintColor-{{ block.id }}"
+                                                            id="{{ input_id }}"
+                                                            value="{{ hex }}"
+                                                            {% if forloop.first %}checked{% endif %}
+                                                        >
+                                                            <label class="paint-canvas-colors__option flex align-center" for="{{ input_id }}">
+                                                                <span class="paint-canvas-colors__swatch" aria-hidden="true" style="--swatch: {{ hex }};"></span>
+                                                                <span class="paint-canvas-colors__label sr-only visually-hidden">{{ label }}</span>
+                                                            </label>
+                                                        </li>
+                                                    {%- endfor -%}
+                                                {%- endif -%}
+                                            </ul>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </paint-canvas>
+                    </div>
+                    
+                    
+                    {% schema %}
+                    {
+                        "tag": null,
+                        "name": "Paint a SET Canvas",
+                        "settings": [
+                            {
+                                "type": "color_scheme",
+                                "id": "color_scheme",
+                                "label": "t:sections.all.colors.label",
+                                "default": "background-1"
+                            },
+                            {
+                                "type": "inline_richtext",
+                                "id": "timer_text",
+                                "label": "Timer Text",
+                                "default": "New collection in "
+                            },
+                            {
+                                "type": "inline_richtext",
+                                "id": "title",
+                                "label": "Title",
+                                "default": "Paint a SET"
+                            },
+                            {
+                                "type": "select",
+                                "id": "drop",
+                                "label": "Drop Type",
+                                "default": "heat",
+                                "options": [
+                                    {
+                                        "value": "heat",
+                                        "label": "Heat"
+                                    },
+                                    {
+                                        "value": "cold",
+                                        "label": "Cold"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "metaobject_list",
+                                "id": "colors",
+                                "label": "Colors",
+                                "metaobject_type": "color"
+                            },
+                            {
+                                "type": "metaobject_list",
+                                "id": "emojis",
+                                "label": "Emojis",
+                                "metaobject_type": "emoji"
+                            },
+                            {
+                                "type": "richtext",
+                                "id": "warning_text",
+                                "label": "Warning Text",
+                                "default": "<p>Hey, Boiling Point is about to drop.</p>"
+                            },
+                            {
+                                "type": "richtext",
+                                "id": "info_text",
+                                "label": "Info Text",
+                                "default": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>"
+                            },
+                            {
+                                "type": "image_picker",
+                                "id": "info_image",
+                                "label": "Info Image"
+                            }
+                        ],
+                        "presets": [
+                            {
+                                "name": "Paint a SET Canvas"
+                            }
+                        ]
+                    }
+                    {% endschema %}

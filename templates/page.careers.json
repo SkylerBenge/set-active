@@ -1,0 +1,596 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "multicolumn_azG99W": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_LKbLe8": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "<strong>Join Team SET</strong>",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 10,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_WPc3cK": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "",
+            "heading_size": "subheading",
+            "text": "<p>We’re a team of people who make things happen. Help us shape the future of activewear and build a career at SET where your passion meets purpose.</p>",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 10,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "column_LKbLe8",
+        "column_WPc3cK"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "rounded": false,
+        "title": "",
+        "heading_size": "subheading",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 2,
+        "swipe_on_desktop": false,
+        "column_alignment": "left",
+        "content_overlay": false,
+        "enable_hover": false,
+        "content_position": "center",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "enable_scrollbar": false,
+        "space_above": 2,
+        "mobile_space_above": -1
+      }
+    },
+    "hero_dVX7JH": {
+      "type": "hero",
+      "blocks": {
+        "media_mx7pTN": {
+          "type": "media",
+          "settings": {
+            "ceontent_position": "align-start justify-center",
+            "wrap_width": 700,
+            "mobile_wrap_percent": 100,
+            "content_image_width": 200,
+            "content_image_mobile_width": 300,
+            "eyebrow": "",
+            "title": "",
+            "heading_size": "h1",
+            "text": "",
+            "bottom_description": false,
+            "timer_label": "",
+            "button_label": "Button label",
+            "button_link": "",
+            "button_style_secondary": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false,
+            "button_at_bottom": false,
+            "image": "shopify://shop_images/careers_page.png",
+            "x_position_desktop": 49,
+            "y_position_desktop": 0,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "mobile_image": "shopify://shop_images/careers_page_mobile.png",
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "media_mx7pTN"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "rounded": true,
+        "height": "large",
+        "height_mobile": "large",
+        "slider_visual": "dots progress",
+        "auto_rotate": false,
+        "pause_on_hover": false,
+        "change_slides_speed": 5,
+        "image_behavior": "none",
+        "accessibility_info": "Slideshow about our brand",
+        "space_above": 2,
+        "mobile_space_above": -1
+      }
+    },
+    "multicolumn_gWbHTe": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_WmmkL7": {
+          "type": "column",
+          "settings": {
+            "icon": "shopify://shop_images/010423_WEB_ICONS_56x56px-01_8e5d541d-00ca-428e-ac6b-f0f73b59b4c8.png",
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "Flexible PTO",
+            "heading_size": "subheading",
+            "text": "<p>Paid time off to reSET and spend as you’d like.</p>",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 10,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_tG6UEU": {
+          "type": "column",
+          "settings": {
+            "icon": "shopify://shop_images/010423_WEB_ICONS_56x56px-05_39271c51-d985-4381-89be-dcc9624a10a9.png",
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "Health Benefits",
+            "heading_size": "subheading",
+            "text": "<p>Premium insurance options for health, dental, and vision.</p>",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 10,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_jCYC8G": {
+          "type": "column",
+          "settings": {
+            "icon": "shopify://shop_images/010423_WEB_ICONS_56x56px-04_b09f8e75-7bc8-4432-a057-15ce66ef1b68.png",
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "Summer Fridays",
+            "heading_size": "subheading",
+            "text": "<p>Half-days on Fridays all summer long.</p>",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 10,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_EHiL4a": {
+          "type": "column",
+          "settings": {
+            "icon": "shopify://shop_images/010423_WEB_ICONS_56x56px-06_b8ad26ca-2f45-4074-bdd6-f2d76845d192.png",
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "401(K)",
+            "heading_size": "subheading",
+            "text": "<p>A 401(K) option — and we contribute to what you put in.</p>",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 10,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_JeaLBK": {
+          "type": "column",
+          "settings": {
+            "icon": "shopify://shop_images/010423_WEB_ICONS_56x56px-03_0323ef0c-adb3-4ba9-a9ee-42fb02747584.png",
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "Save on SET",
+            "heading_size": "subheading",
+            "text": "<p>A dangerously-good discount, monthly product giveaways, and a quarterly gift card.</p>",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 10,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_CUW6fE": {
+          "type": "column",
+          "settings": {
+            "icon": "shopify://shop_images/010423_WEB_ICONS_56x56px-07_1.png",
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "Mental Health & Sick Days",
+            "heading_size": "subheading",
+            "text": "<p>Because our health, both mental + physical, comes first.</p>",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 10,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "column_WmmkL7",
+        "column_tG6UEU",
+        "column_jCYC8G",
+        "column_EHiL4a",
+        "column_JeaLBK",
+        "column_CUW6fE"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "rounded": false,
+        "title": "",
+        "heading_size": "subheading",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 3,
+        "swipe_on_desktop": false,
+        "column_alignment": "left",
+        "content_overlay": false,
+        "enable_hover": false,
+        "content_position": "center",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "enable_scrollbar": false,
+        "space_above": 2,
+        "mobile_space_above": -1
+      }
+    },
+    "multicolumn_dG9x67": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_dLrYdY": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "Employee Name",
+            "heading_size": "subheading",
+            "text": "<p>Lorem ipsum dolor sit amet consectetur. Pharetra nunc leo et tincidunt. Et risus aliquet facilisis diam id odio. Et proin morbi quam ornare ornare morbi nisi congue dignissim. Sem ultricies nullam odio massa eu.</p>",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/001_LANDSENDTOTE_CANVAS_0086_F.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 10,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_tyFfjz": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "Employee Name",
+            "heading_size": "subheading",
+            "text": "<p>Lorem ipsum dolor sit amet consectetur. Pharetra nunc leo et tincidunt. Et risus aliquet facilisis diam id odio. Et proin morbi quam ornare ornare morbi nisi congue dignissim. Sem ultricies nullam odio massa eu.</p>",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/001_LANDSENDTOTE_CANVAS_0086_F.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 10,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_nrTYmi": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "Employee Name",
+            "heading_size": "subheading",
+            "text": "<p>Lorem ipsum dolor sit amet consectetur. Pharetra nunc leo et tincidunt. Et risus aliquet facilisis diam id odio. Et proin morbi quam ornare ornare morbi nisi congue dignissim. Sem ultricies nullam odio massa eu.</p>",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/001_LANDSENDTOTE_CANVAS_0086_F.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 10,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_kEAd7k": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "Employee Name",
+            "heading_size": "subheading",
+            "text": "<p>Lorem ipsum dolor sit amet consectetur. Pharetra nunc leo et tincidunt. Et risus aliquet facilisis diam id odio. Et proin morbi quam ornare ornare morbi nisi congue dignissim. Sem ultricies nullam odio massa eu.</p>",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/001_LANDSENDTOTE_CANVAS_0086_F.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 10,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_8ffykT": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "Employee Name",
+            "heading_size": "subheading",
+            "text": "<p>Lorem ipsum dolor sit amet consectetur. Pharetra nunc leo et tincidunt. Et risus aliquet facilisis diam id odio. Et proin morbi quam ornare ornare morbi nisi congue dignissim. Sem ultricies nullam odio massa eu.</p>",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/001_LANDSENDTOTE_CANVAS_0086_F.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 10,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "column_dLrYdY",
+        "column_tyFfjz",
+        "column_nrTYmi",
+        "column_kEAd7k",
+        "column_8ffykT"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "rounded": true,
+        "title": "Meet the Team",
+        "heading_size": "subheading",
+        "image_width": "full",
+        "image_ratio": "square",
+        "columns_desktop": 3,
+        "swipe_on_desktop": true,
+        "column_alignment": "left",
+        "content_overlay": true,
+        "enable_hover": true,
+        "content_position": "bottom",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "enable_scrollbar": true,
+        "space_above": 2,
+        "mobile_space_above": -1
+      }
+    },
+    "rich_text_AM7nmh": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_zdRwXg": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "heading": "Talk about your brand",
+            "heading_size": "h1",
+            "subheading": false
+          }
+        },
+        "text_HGpYc8": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Important Notice:</strong> We’ve been made aware of communications circulating from info@setactivellc.store, which is not an official SET Active email address. To avoid confusion, please note that all legitimate communication from SET Active will come from our verified domain, and we do not conduct text-based interviews via Microsoft Teams. Our current open positions are listed below—please apply directly through our official website if you are interested.</p>"
+          }
+        },
+        "button_9fcGJc": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "button_label": "Button label",
+            "button_link": "",
+            "button_style": "button--primary"
+          }
+        }
+      },
+      "block_order": [
+        "heading_zdRwXg",
+        "text_HGpYc8",
+        "button_9fcGJc"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "full_width": true,
+        "space_above": 4,
+        "mobile_space_above": -1
+      }
+    },
+    "career_positions_ywfFJL": {
+      "type": "career-positions",
+      "blocks": {
+        "position_hprRbM": {
+          "type": "position",
+          "settings": {
+            "handle": "All",
+            "title": "VP of Marketing",
+            "body": "<p>Learn more + apply. <a href=\"https://setactive.isolvedhire.com/jobs/\" target=\"_blank\" title=\"https://setactive.isolvedhire.com/jobs/\">Here</a></p>"
+          }
+        },
+        "position_8C3QDL": {
+          "type": "position",
+          "disabled": true,
+          "settings": {
+            "handle": "All",
+            "title": "Alternative Sales Channel Manager",
+            "body": "<p>Learn more + apply. <a href=\"https://setactive.isolvedhire.com/jobs/\" target=\"_blank\" title=\"https://setactive.isolvedhire.com/jobs/\">Here</a></p>"
+          }
+        },
+        "position_G4F7Pk": {
+          "type": "position",
+          "disabled": true,
+          "settings": {
+            "handle": "All",
+            "title": "Senior Manager, Demand Planner",
+            "body": "<p>Learn more + apply. <a href=\"https://setactive.isolvedhire.com/jobs/\" target=\"_blank\" title=\"https://setactive.isolvedhire.com/jobs/\">Here</a></p>"
+          }
+        },
+        "position_XYagJM": {
+          "type": "position",
+          "disabled": true,
+          "settings": {
+            "handle": "All",
+            "title": "Executive Personal Assistant",
+            "body": "<p>Learn more + apply. <a href=\"https://setactive.isolvedhire.com/jobs/\" target=\"_blank\" title=\"https://setactive.isolvedhire.com/jobs/\">Here</a></p>"
+          }
+        },
+        "position_tdfKE4": {
+          "type": "position",
+          "settings": {
+            "handle": "All",
+            "title": "Director of Ecommerce",
+            "body": "<p>Learn more + apply. <a href=\"https://setactive.isolvedhire.com/jobs/\" target=\"_blank\" title=\"https://setactive.isolvedhire.com/jobs/\">Here</a></p>"
+          }
+        },
+        "position_G6FVQy": {
+          "type": "position",
+          "disabled": true,
+          "settings": {
+            "handle": "All",
+            "title": "Customer Service Manager",
+            "body": "<p>Learn more + apply. <a href=\"https://setactive.isolvedhire.com/jobs/\" target=\"_blank\" title=\"https://setactive.isolvedhire.com/jobs/\">Here</a></p>"
+          }
+        },
+        "position_FzN96n": {
+          "type": "position",
+          "disabled": true,
+          "settings": {
+            "handle": "All",
+            "title": "Brand Coordinator",
+            "body": "<p>Learn more + apply. <a href=\"https://setactive.isolvedhire.com/jobs/\" target=\"_blank\" title=\"https://setactive.isolvedhire.com/jobs/\">Here</a></p>"
+          }
+        },
+        "position_FLhHEq": {
+          "type": "position",
+          "disabled": true,
+          "settings": {
+            "handle": "All",
+            "title": "Senior Marketing Manager",
+            "body": "<p>Learn more + apply. <a href=\"https://setactive.isolvedhire.com/jobs/\" target=\"_blank\" title=\"https://setactive.isolvedhire.com/jobs/\">Here</a></p>"
+          }
+        }
+      },
+      "block_order": [
+        "position_hprRbM",
+        "position_8C3QDL",
+        "position_G4F7Pk",
+        "position_XYagJM",
+        "position_tdfKE4",
+        "position_G6FVQy",
+        "position_FzN96n",
+        "position_FLhHEq"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "title": "Open Positions",
+        "heading_size": "subheading",
+        "linklist": "2025-careers",
+        "space_above": 4,
+        "mobile_space_above": -1
+      }
+    }
+  },
+  "order": [
+    "multicolumn_azG99W",
+    "hero_dVX7JH",
+    "multicolumn_gWbHTe",
+    "multicolumn_dG9x67",
+    "rich_text_AM7nmh",
+    "career_positions_ywfFJL"
+  ]
+}

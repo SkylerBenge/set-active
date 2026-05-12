@@ -1,0 +1,102 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main-banner": {
+      "type": "main-collection-banner",
+      "settings": {
+        "content_text": "<p>{{ collection.metafields.seed.collection_subtitle.value }}</p>",
+        "show_breadcrumbs": true,
+        "show_collection_image": false,
+        "color_scheme": ""
+      }
+    },
+    "categories_nybgfg": {
+      "type": "categories",
+      "blocks": {
+        "collection_wbfdcw": {
+          "type": "collection",
+          "repeater": "{{ collection.metafields.custom.categories.value }}",
+          "settings": {
+            "collection": "{{ block.repeater.collection.value }}",
+            "title": "{{ block.repeater.display_name.value }}",
+            "image": "{{ block.repeater.category_image.value }}"
+          }
+        }
+      },
+      "block_order": [
+        "collection_wbfdcw"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1c4355f2-9838-4be5-a7f1-f28e55e9d3df",
+        "layout": "portrait",
+        "heading": "",
+        "heading_size": "subheading",
+        "categories": [],
+        "space_above": 2,
+        "mobile_space_above": -1
+      }
+    },
+    "main-product-grid": {
+      "type": "depict-patched-main-collection-product-grid",
+      "blocks": {
+        "hero_7HKTA3": {
+          "type": "hero",
+          "settings": {
+            "heros": "{{ collection.metafields.custom.heros.value }}",
+            "color_scheme": "scheme-2557bd81-e4bb-4cd9-801c-7cfbd40c972c",
+            "height": "large",
+            "height_mobile": "viewport",
+            "ceontent_position": "align-start justify-center",
+            "wrap_width": 700,
+            "mobile_wrap_percent": 100,
+            "heading_size": "h2",
+            "bottom_description": false,
+            "button_style": true,
+            "second_button_style": false,
+            "button_at_bottom": true,
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 10,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "hero_7HKTA3"
+      ],
+      "settings": {
+        "color_scheme": "background-1",
+        "products_per_page": 24,
+        "columns_desktop": 4,
+        "image_ratio": "portrait",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "enable_quick_add": true,
+        "enable_filtering": true,
+        "filter_type": "drawer",
+        "enable_sorting": true,
+        "columns_mobile": "2",
+        "space_above": 2,
+        "mobile_space_above": -1
+      }
+    }
+  },
+  "order": [
+    "main-banner",
+    "categories_nybgfg",
+    "main-product-grid"
+  ]
+}

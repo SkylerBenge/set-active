@@ -1,0 +1,56 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page_tabs_G4Rn7E": {
+      "type": "page-tabs",
+      "blocks": {
+        "tab_CPLzry": {
+          "type": "tab",
+          "settings": {
+            "title": "Tops",
+            "page": "size-guide-tops"
+          }
+        },
+        "tab_hDYMYx": {
+          "type": "tab",
+          "settings": {
+            "title": "Bottoms",
+            "page": "size-guide-bottoms"
+          }
+        },
+        "tab_qKDVfA": {
+          "type": "tab",
+          "settings": {
+            "title": "Jumpsuits/Dresses",
+            "page": "size-guide-activewear-1"
+          }
+        }
+      },
+      "block_order": [
+        "tab_CPLzry",
+        "tab_hDYMYx",
+        "tab_qKDVfA"
+      ],
+      "settings": {
+        "color_scheme": "background-1",
+        "heading": "<strong>Size Charts</strong>",
+        "heading_size": "h3",
+        "description": "<p>Not sure what size you need? No worries. Check out our size charts below. <br/><br/>We also include fit and sizing recommendations in every product description on our site, along with the measurements of our models and what size they’re wearing. <br/><br/>Just so you know, you can always email our team at hello@setactive.co or DM us on Instagram @setactive for extra guidance. We want you to find your perfect fit. </p>",
+        "table_padding": false,
+        "space_above": 3,
+        "mobile_space_above": -1
+      }
+    }
+  },
+  "order": [
+    "page_tabs_G4Rn7E"
+  ]
+}

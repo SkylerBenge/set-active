@@ -1,0 +1,191 @@
+{% comment %}
+  Renders a list of product's price (regular, sale)
+
+  Accepts:
+  - product: {Object} Product Liquid object (optional)
+  - use_variant: {Boolean} Renders selected or first variant price instead of overall product pricing (optional)
+  - show_badges: {Boolean} Renders 'Sale' and 'Sold Out' tags if the product matches the condition (optional)
+  - show_discount_badge: {Boolean} Renders 'Save' tag if the product matches the condition (optional)
+  - price_class: {String} Adds a price class to the price element (optional)
+
+  Usage:
+  {% render 'price', product: product %}
+{% endcomment %}
+{%- liquid
+  if use_variant
+    assign target = product.selected_or_first_available_variant
+  else
+    assign target = product
+  endif
+
+  assign show_discount_badge = show_discount_badge | default: false
+  assign compare_at_price = target.compare_at_price
+  assign price = target.price | default: 1999
+  assign available = target.available | default: false
+  assign money_price = price | money
+  if settings.currency_code_enabled
+    assign money_price = price | money_with_currency
+  endif
+
+  if target == product and product.price_varies
+    assign money_price = 'products.product.price.from_price_html' | t: price: money_price
+  endif
+
+  assign discount_percentage = 0
+  assign discount_percentage_all = 0
+  if customer and settings.global_discounts != blank
+    for global_discount in settings.global_discounts
+      if discount_percentage == 0
+        assign enable_conditions = global_discount.enable_conditions2.value
+        assign disable_conditions = global_discount.disable_conditions3.value
+        assign metafields_namespace = global_discount.metafields_namespace
+        assign metafields_key = global_discount.metafields_key
+
+        assign enable_values = ''
+        assign disable_values = ''
+
+        for enable_condition in enable_conditions
+          if forloop.first
+            assign enable_values = enable_condition.label
+          else
+            assign enable_values = enable_values | append: ',' | append: enable_condition.label
+          endif
+        endfor
+
+        assign enable_values = enable_values | split: ','
+
+        for disable_condition in disable_conditions
+          if forloop.first
+            assign disable_values = disable_condition.label
+          else
+            assign disable_values = disable_values | append: ',' | append: disable_condition.label
+          endif
+        endfor
+
+        assign disable_values = disable_values | split: ','
+
+        if enable_values contains customer.metafields[metafields_namespace][metafields_key]
+          unless disable_values contains customer.metafields[metafields_namespace][metafields_key]
+            assign discount_percentage = global_discount.discount_percentage.value | default: 0
+          endunless
+        endif
+
+        if enable_values.size == 0
+          unless disable_values contains customer.metafields[metafields_namespace][metafields_key]
+            assign discount_percentage_all = global_discount.discount_percentage.value | default: 0
+          endunless
+        endif
+      endif
+    endfor
+
+    if discount_percentage == 0 and discount_percentage_all > 0
+      assign discount_percentage = discount_percentage_all
+    endif
+
+    if discount_percentage > 0
+      assign compare_at_price = price
+      assign discount_percentage = 100 | minus: discount_percentage | divided_by: 100.0
+      assign discount_price = compare_at_price | times: discount_percentage
+
+      assign price = discount_price
+
+      assign money_price = discount_price | money
+      if settings.currency_code_enabled
+        assign money_price = discount_price | money_with_currency
+      endif
+    endif
+
+  endif
+
+  # Apply dev-only global discount if enabled and no other discount applied
+  if discount_percentage == 0 and settings.dev_global_discount_enabled
+    assign dev_percent = settings.dev_global_discount_percent | default: 0
+    if dev_percent > 0 and compare_at_price <= price
+      assign compare_at_price = price
+      assign discount_percentage = 100 | minus: dev_percent | divided_by: 100.0
+      assign discount_price = compare_at_price | times: discount_percentage
+
+      assign price = discount_price
+
+      assign money_price = discount_price | money
+      if settings.currency_code_enabled
+        assign money_price = discount_price | money_with_currency
+      endif
+    endif
+  endif
+
+-%}
+
+<div
+  class="
+    price
+    {%- if price_class %} {{ price_class }}{% endif -%}
+    {%- if available == false %} price--sold-out {% endif -%}
+    {%- if compare_at_price > price %} price--on-sale {% endif -%}
+    {%- if product.price_varies == false and product.compare_at_price_varies %} price--no-compare{% endif -%}
+    {%- if show_badges %} price--show-badge{% endif -%}
+  "
+>
+  <div class="price__container">
+    {%- comment -%}
+      Explanation of description list:
+        - div.price__regular: Displayed when there are no variants on sale
+        - div.price__sale: Displayed when a variant is a sale
+    {%- endcomment -%}
+    <div class="price__regular">
+      <span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.regular_price' | t }}</span>
+      <span class="price-item price-item--regular">
+        {{ money_price }}
+      </span>
+    </div>
+    <div class="price__sale">
+      {%- unless product.price_varies == false and product.compare_at_price_varies %}
+        <span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.regular_price' | t }}</span>
+        <span>
+          <s class="price-item price-item--regular">
+            {% if settings.currency_code_enabled %}
+              {{ compare_at_price | money_with_currency }}
+            {% else %}
+              {{ compare_at_price | money }}
+            {% endif %}
+          </s>
+        </span>
+      {%- endunless -%}
+      <span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.sale_price' | t }}</span>
+      <span class="price-item price-item--sale price-item--last">
+        {{ money_price }}
+      </span>
+    </div>
+    <small class="unit-price caption{% if product.selected_or_first_available_variant.unit_price_measurement == nil %} hidden{% endif %}">
+      <span class="visually-hidden">{{ 'products.product.price.unit_price' | t }}</span>
+      <span class="price-item price-item--last">
+        <span>{{- product.selected_or_first_available_variant.unit_price | money -}}</span>
+        <span aria-hidden="true">/</span>
+        <span class="visually-hidden">&nbsp;{{ 'accessibility.unit_price_separator' | t }}&nbsp;</span>
+        <span>
+          {%- if product.selected_or_first_available_variant.unit_price_measurement.reference_value != 1 -%}
+            {{- product.selected_or_first_available_variant.unit_price_measurement.reference_value -}}
+          {%- endif -%}
+          {{ product.selected_or_first_available_variant.unit_price_measurement.reference_unit }}
+        </span>
+      </span>
+    </small>
+  </div>
+  {%- if show_badges -%}
+    <span class="badge price__badge-sale color-{{ settings.sale_badge_color_scheme }}">
+      {{ 'products.product.on_sale' | t }}
+    </span>
+
+    <span class="badge price__badge-sold-out color-{{ settings.sold_out_badge_color_scheme }}">
+      {{ 'products.product.sold_out' | t }}
+    </span>
+  {%- endif -%}
+
+  {% if discount_percentage > 0 and show_discount_badge %}
+    <span class="badge price__badge-sale color-{{ settings.sale_badge_color_scheme }}">
+      {% assign saving_price = compare_at_price | minus: price %}
+      {% assign discount_percent = saving_price | times: 100 | divided_by: compare_at_price | ceil %}
+      Save {{ discount_percent }}%
+    </span>
+  {% endif %}
+</div>

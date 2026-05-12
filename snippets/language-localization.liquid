@@ -1,0 +1,48 @@
+{%- comment -%}
+  Renders the language picker for the localization form
+
+  Accepts:
+  - localPosition: pass in the position in which the form is coming up to create specific IDs
+{%- endcomment -%}
+
+<div class="disclosure">
+  <button
+    type="button"
+    class="disclosure__button localization-form__select localization-selector link link--text caption-large"
+    aria-expanded="false"
+    aria-controls="{{ localPosition }}List"
+    data-uc-localization-button>
+    <span>{{ localization.language.endonym_name | capitalize }}</span>
+    {% render 'brand-icon'
+      , icon: 'caret' %}
+  </button>
+  <div
+    class="disclosure__list-wrapper"
+    hidden
+    data-uc-localization-wrapper>
+    <ul
+      id="{{ localPosition }}List"
+      role="list"
+      class="disclosure__list list-unstyled relative w-max">
+      {%- for language in localization.available_languages -%}
+        <li class="disclosure__item" tabindex="-1">
+          <button
+            class="link link--text disclosure__link caption-large w-100{% if language.iso_code == localization.language.iso_code %} disclosure__link--active underline-always {% else %} underlin-on-hover {% endif %} focus-inset"
+            hreflang="{{ language.iso_code }}"
+            lang="{{ language.iso_code }}"
+            {% if language.iso_code == localization.language.iso_code %}
+            aria-current="true"
+            {% endif %}
+            data-value="{{ language.iso_code }}"
+            data-uc-localization-target>
+            {{ language.endonym_name | capitalize }}
+          </button>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+<input
+  type="hidden"
+  name="locale_code"
+  value="{{ localization.language.iso_code }}">

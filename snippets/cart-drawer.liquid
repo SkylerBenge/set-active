@@ -1,0 +1,74 @@
+{% liquid
+  # constants setup
+  assign result_delimiter = '::'
+  # call main gwp logic function.necessary copy paste, used in cart-drawer.liquid snippet and dynamic cart sections
+  capture gwp_result
+    render 'return-gwp-main'
+  endcapture
+  assign gwp_result = gwp_result | split: result_delimiter
+  assign gwp_offer_handle = gwp_result[0]
+  assign gwp_offer_type = gwp_result[1]
+  assign gwp_offer = metaobjects.gwp_offer[gwp_offer_handle]
+  if gwp_offer == empty or gwp_offer == blank
+    assign gwp_offer_type = 'none'
+  endif
+  capture color_scheme
+    render 'ucoast-scheme-classes', color_scheme: section.settings.color_scheme, disable_padding: true
+  endcapture
+%}
+
+<style>
+  .drawer {
+    visibility: hidden;
+  }
+</style>
+
+<cart-drawer class="drawer fixed left-0 top-0 h-100 flex justify-end {{ color_scheme }}">
+  <div id="CartDrawer" class="cart-drawer">
+    <div data-uc-cart-drawer-overlay class="cart-drawer__overlay fixed top-0 right-0 bottom-0 left-0 empty"></div>
+    <div
+      data-uc-cart-drawer-inner
+      class="drawer__inner h-100 flex flex-column overflow-hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="{{ 'sections.cart.title' | t: count: cart.item_count }}"
+      tabindex="-1">
+      {% render 'cart-drawer-header' %}
+      {% render 'dynamic-progress-bar'
+        ,		cart: cart
+        , 	gwp_offer: gwp_offer
+        , 	gwp_offer_type: gwp_offer_type
+      %}
+      {% render 'cart-drawer-items'
+        , cart: cart %}
+      {% render 'dynamic-cart-footer'
+        ,		cart: cart
+        , 	gwp_offer: gwp_offer
+        , 	gwp_offer_type: gwp_offer_type
+      %}
+    </div>
+  </div>
+</cart-drawer>
+
+<script>
+  	document.addEventListener('DOMContentLoaded', function () {
+  		function isIE() {
+  			const ua = window.navigator.userAgent
+  			const msie = ua.indexOf('MSIE ')
+  			const trident = ua.indexOf('Trident/')
+
+  			return msie > 0 || trident > 0
+  		}
+
+  		if (!isIE()) return
+  		const cartSubmitInput = document.createElement('input')
+  		cartSubmitInput.setAttribute('name', 'checkout')
+  		cartSubmitInput.setAttribute('type', 'hidden')
+  		document.querySelector('#cart').appendChild(cartSubmitInput)
+  		document
+  				.querySelector('#checkout')
+  				.addEventListener('click', function (event) {
+  					document.querySelector('#cart').submit()
+  				})
+  	})
+</script>

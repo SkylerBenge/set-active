@@ -1,0 +1,185 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "space_above": 3,
+        "mobile_space_above": -1
+      }
+    },
+    "hero_9bU7tB": {
+      "type": "hero",
+      "blocks": {
+        "media_HqFWEn": {
+          "type": "media",
+          "settings": {
+            "ceontent_position": "align-start justify-center",
+            "wrap_width": 700,
+            "mobile_wrap_percent": 100,
+            "eyebrow": "",
+            "title": "",
+            "heading_size": "h1",
+            "text": "",
+            "bottom_description": false,
+            "timer_label": "",
+            "button_label": "Button label",
+            "button_link": "",
+            "button_style_secondary": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false,
+            "button_at_bottom": false,
+            "image": "shopify://shop_images/04_HOMEPAGE_BANNER_DESKTOP_aed668de-237d-423f-8d2f-09802d6611ba.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "mobile_image": "shopify://shop_images/01_HOMEPAGE_BANNER_MOBILE_1.png",
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "media_HqFWEn"
+      ],
+      "name": "Hero",
+      "settings": {
+        "color_scheme": "",
+        "rounded": false,
+        "height": "viewport",
+        "height_mobile": "viewport",
+        "slider_visual": "dots progress",
+        "auto_rotate": false,
+        "pause_on_hover": false,
+        "change_slides_speed": 5,
+        "image_behavior": "none",
+        "accessibility_info": "Slideshow about our brand",
+        "space_above": 0,
+        "mobile_space_above": -1
+      }
+    },
+    "hero_xtdti3": {
+      "type": "hero",
+      "blocks": {
+        "media_kEt7Dw": {
+          "type": "media",
+          "settings": {
+            "ceontent_position": "align-start justify-center",
+            "wrap_width": 700,
+            "mobile_wrap_percent": 100,
+            "eyebrow": "",
+            "title": "",
+            "heading_size": "h1",
+            "text": "",
+            "bottom_description": false,
+            "timer_label": "",
+            "button_label": "Button label",
+            "button_link": "",
+            "button_style_secondary": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false,
+            "button_at_bottom": false,
+            "image": "shopify://shop_images/web_2.gif",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "media_kEt7Dw"
+      ],
+      "name": "Hero",
+      "settings": {
+        "color_scheme": "",
+        "rounded": false,
+        "height": "viewport",
+        "height_mobile": "viewport",
+        "slider_visual": "dots progress",
+        "auto_rotate": false,
+        "pause_on_hover": false,
+        "change_slides_speed": 5,
+        "image_behavior": "none",
+        "accessibility_info": "Slideshow about our brand",
+        "space_above": 0,
+        "mobile_space_above": -1
+      }
+    },
+    "hero_9qDd6w": {
+      "type": "hero",
+      "blocks": {
+        "media_iVnHgV": {
+          "type": "media",
+          "settings": {
+            "ceontent_position": "align-start justify-center",
+            "wrap_width": 700,
+            "mobile_wrap_percent": 100,
+            "eyebrow": "",
+            "title": "",
+            "heading_size": "h1",
+            "text": "",
+            "bottom_description": false,
+            "timer_label": "",
+            "button_label": "Button label",
+            "button_link": "",
+            "button_style_secondary": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false,
+            "button_at_bottom": false,
+            "image": "shopify://shop_images/web_3.gif",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "media_iVnHgV"
+      ],
+      "name": "Hero",
+      "settings": {
+        "color_scheme": "",
+        "rounded": false,
+        "height": "viewport",
+        "height_mobile": "viewport",
+        "slider_visual": "dots progress",
+        "auto_rotate": false,
+        "pause_on_hover": false,
+        "change_slides_speed": 5,
+        "image_behavior": "none",
+        "accessibility_info": "Slideshow about our brand",
+        "space_above": 0,
+        "mobile_space_above": -1
+      }
+    }
+  },
+  "order": [
+    "main",
+    "hero_9bU7tB",
+    "hero_xtdti3",
+    "hero_9qDd6w"
+  ]
+}

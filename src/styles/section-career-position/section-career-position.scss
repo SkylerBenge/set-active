@@ -1,0 +1,101 @@
+@import '../global/variables.scss';
+@import '../global/functions.scss';
+
+s-tabs {
+    @include media-query($s-up) {
+        display: grid;
+        grid-template-columns: ax(161) auto ax(161);
+    }
+
+    .tab__trigger-wrapper {
+        h2 {
+            margin-top: 0;
+            margin-bottom: $ax24;
+
+            @include media-query($s-up) {
+                margin-bottom: $ax16;
+            }
+        }
+
+        .tab__trigger-inner {
+            overflow-x: auto;
+            width: 100%;
+        }
+
+        .tab__triggers {
+            display: flex;
+            flex-direction: column;
+
+            @include media-query($s-down) {
+                flex-direction: row;
+                gap: $ax16;
+            }
+
+            button {
+                padding: $ax4 0;
+                margin: 0;
+                width: fit-content;
+                font-size: $ax14;
+                border: none;
+                display: inline-block;
+                background-color: transparent;
+                cursor: pointer;
+                line-height: calc(1 + 0.5 / #{$fontBodyScale});
+
+                @include media-query($s-down) {
+                    padding: 0;
+                    white-space: nowrap;
+                }
+            }
+        }
+    }
+
+    .tab__content {
+        @include media-query($s-down) {
+            margin-top: $ax32;
+        }
+        .collapsible-section-layout {
+            padding: 0;
+
+            .collapsible-content-wrapper-narrow {
+                max-width: ax(764);
+
+                .collapsible-content__block-heading {
+                    margin-top: 0;
+                }
+            }
+        }
+
+        .tab__panel[aria-hidden="true"] {
+            display: none;
+        }
+    }
+
+    &.page--tabs {
+        margin-top: $ax24;
+        .tab__triggers {
+            gap: $ax12;
+            button {
+              background-color: #F4F4F2;
+                &::before {
+                    display: none;
+                }
+
+                border: $ax1 solid rgb(#{$schemaColorShadow});
+                &[aria-selected="true"], &:hover {
+                    border-color: rgb(#{$schemaColorForeground});
+                }
+
+                cursor: pointer;
+                padding: $ax8 $ax12;
+                @include clampSize(14, 16);
+                line-height: calc(1 + 0.5 / #{$fontBodyScale});
+                border-radius: 0;
+            }
+        }
+
+        .tab__content {
+            margin-top: $ax32;
+        }
+    }
+}

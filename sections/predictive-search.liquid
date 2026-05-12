@@ -1,0 +1,129 @@
+{% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
+{%- liquid
+  assign normalized_search_terms = predictive_search.terms | downcase | strip
+  assign search_prefix = normalized_search_terms | slice: 0, 4
+  assign should_hide_predictive_results = false
+  assign show_collection_results = false
+  assign show_query_results = false
+  assign show_product_results = false
+
+  if search_prefix == 'airl' or normalized_search_terms contains 'airluxe'
+    assign should_hide_predictive_results = true
+  endif
+
+  if should_hide_predictive_results == false
+    for collection in predictive_search.resources.collections
+      assign normalized_collection_title = collection.title | downcase | strip
+      if normalized_collection_title contains 'airluxe'
+        continue
+      endif
+
+      assign show_collection_results = true
+      break
+    endfor
+
+    for query in predictive_search.resources.queries
+      assign normalized_query_text = query.text | downcase | strip
+      if normalized_query_text contains 'airluxe'
+        continue
+      endif
+
+      assign show_query_results = true
+      break
+    endfor
+
+    for product in predictive_search.resources.products
+      assign normalized_product_title = product.title | downcase | strip
+      assign normalized_fabric_reference_text = product.metafields.custom.fabric_reference | metafield_text: field: 'display_name' | downcase | strip
+
+      if normalized_product_title contains 'airluxe' or normalized_fabric_reference_text contains 'airluxe'
+        continue
+      endif
+
+      assign show_product_results = true
+      break
+    endfor
+  endif
+-%}
+{%- if predictive_search.performed -%}
+  {% if should_hide_predictive_results %}
+    <p class="search-drawer__no-results text-body">{{- 'templates.search.no_results' | t: terms: predictive_search.terms -}}</p>
+  {% elsif show_collection_results or show_query_results or show_product_results %}
+    {% if show_collection_results %}
+      <div class="search-drawer__link-list">
+        <h2 class="search-drawer__link-title">
+          {{- 'templates.search.categories' | t -}}
+        </h2>
+        {% for collection in predictive_search.resources.collections limit: 4 %}
+          {% assign normalized_collection_title = collection.title | downcase | strip %}
+          {% if normalized_collection_title contains 'airluxe' %}
+            {% continue %}
+          {% endif %}
+
+          <a class="search-drawer__link-item underline-on-hover-child no-underline" href="{{ collection.url }}">
+            <span>{{ collection.title | escape }}</span>
+          </a>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% if show_query_results %}
+      <div class="search-drawer__link-list">
+        <h2 class="search-drawer__link-title">
+          {{- 'templates.search.suggestions' | t -}}
+        </h2>
+        {% for query in predictive_search.resources.queries limit: 4 %}
+          {% assign normalized_query_text = query.text | downcase | strip %}
+          {% if normalized_query_text contains 'airluxe' %}
+            {% continue %}
+          {% endif %}
+
+          <a
+            class="search-drawer__link-item underline-on-hover-child no-underline"
+            href="{{ query.url }}"
+            aria-label="{{ query.text }}">
+            <span>{{ query.styled_text }}</span>
+          </a>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% if show_product_results %}
+      <ul class="search-drawer__cta-products grid product-grid grid--2-col">
+        {% for product in predictive_search.resources.products limit: 4 %}
+          {% assign normalized_product_title = product.title | downcase | strip %}
+          {% assign normalized_fabric_reference_text = product.metafields.custom.fabric_reference | metafield_text: field: 'display_name' | downcase | strip %}
+          {% if normalized_product_title contains 'airluxe' or normalized_fabric_reference_text contains 'airluxe' %}
+            {% continue %}
+          {% endif %}
+
+          <li
+            class="grid__item{% render 'ucoast-animate', animation: 'slide-in' %}"
+            {% if settings.animations_reveal_on_scroll %}
+            data-cascade
+            style="--animation-order: {{ forloop.index }};"
+            {% endif %}>
+            {% render 'card-product'
+              , card_product: product
+              , media_aspect_ratio: 'portrait'
+              , image_shape: 'default'
+              , show_secondary_image: true
+              , show_vendor: false
+              , show_rating: false
+              , show_quick_add: false
+              , section_id: section.id
+              , loading: 'eager'
+              , mobile_size: 'md'
+              , show_discount_badge: false
+            %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    <div class="search-drawer__footer">
+        <a class="button button--outline button--full-width search-drawer__all-results" href="javascript:;" onclick="this.closest('search-drawer').redirectSearchPage()">
+          {{- 'templates.search.all_results' | t -}}
+        </a>
+    </div>
+  {% else %}
+    <p class="search-drawer__no-results text-body">{{- 'templates.search.no_results' | t: terms: predictive_search.terms -}}</p>
+  {% endif %}
+{%- endif -%}

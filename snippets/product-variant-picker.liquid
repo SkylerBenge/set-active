@@ -1,0 +1,570 @@
+{% comment %}
+	Renders product variant-picker
+
+	Accepts:
+	- product: {Object} product object.
+	- block: {Object} passing the block information.
+	- product_form_id: {String} Id of the product form to which the variant picker is associated.
+	- update_url: {Boolean} whether or not to update url when changing variants. If false, the url isn't updated. Default: true (optional).
+	Usage:
+	{% render 'product-variant-picker', product: product, block: block, product_form_id: product_form_id %}
+{% endcomment %}
+{% assign picker_type = block.settings.picker_type | default: 'button' %}
+{%- unless product.has_only_default_variant -%}
+	{% assign categories = '' %}
+
+	{%- for _product in product.metafields.custom.product_group.value.products.value -%}
+		{%- assign product_category = _product.metafields.seed.color_swatch.value.category.value[0]
+			| default: 'Core'
+		-%}
+		{% if forloop.first %}
+			{% assign categories = product_category %}
+		{% else %}
+			{% unless categories contains product_category %}
+				{% assign categories = categories
+					| append: ','
+					| append: product_category
+				%}
+			{% endunless %}
+		{% endif %}
+	{%- endfor -%}
+
+	{% assign categories = categories | split: ',' %}
+	<variant-radios
+		id="variant-radios-{{ section_id }}"
+		class="no-js-hidden"
+		data-section="{{ section_id }}"
+		data-original-section="{{ section.id }}"
+		data-url="{{ product.url }}"
+		{%- if update_url == false -%}
+			data-update-url="false"
+		{%- endif -%}
+		{{ block.shopify_attributes }}
+	>
+		{%- for option in product.options_with_values -%}
+			{% if option.name == 'Color'
+				and product.metafields.custom.product_group.value.products
+				and picker_type == 'button'
+			%}
+				{% assign current_swatch = product.metafields.seed.color_swatch.value %}
+				{% assign current_category = current_swatch.category.value[0]
+					| default: 'Core'
+				%}
+
+				<fieldset
+					data-product-option="{{ option.name | handleize }}"
+					data-product-form-input
+					class="block"
+					style="border:none;padding: 0!important;"
+				>
+					<div class="js product-form__input relative flex flex-wrap align-center justify-start product-form__input--swatches small-hide">
+						{% for category in categories %}
+							<legend class="form__label text-body w-100 relative">
+								<Strong>{{ category }}</Strong>
+								{%- if current_category == category -%}
+									{{ current_swatch.name }}
+								{%- endif -%}
+								{% if current_swatch.collection_link != blank
+									and current_category == category
+								%}
+									<a
+										href="{{ current_swatch.collection_link.value.url }}"
+										class="upsell-card-hidden color-foreground list-menu__item underline-always swatch-color-link build-set-hidden"
+										role="link"
+									>
+										Shop This Color
+									</a>
+								{% endif %}
+							</legend>
+							{% render 'product-color-options',
+								product: product,
+								source: source,
+								category: category,
+								index: forloop.index0,
+								product_form_id: product_form_id,
+								section_id: section_id
+							%}
+						{% endfor %}
+
+						{% comment %}
+							{% unless main_product %}
+							  <legend class="form__label text-body w-100 relative">
+							    <Strong>Color</Strong>
+							    {{ current_swatch.name }}
+							  </legend>
+							  {% render 'product-color-options'
+							    , product: product
+							    , source: source
+							    , index: forloop.index0
+							    , category: ''
+							    , product_form_id: product_form_id
+							    , section_id: section_id
+							  %}
+							{% endunless %}
+						{% endcomment %}
+						<div class="visually-hidden">
+							{% render 'product-variant-options',
+								product: product,
+								option: option,
+								block: block,
+								product_form_id: product_form_id,
+								section_id: section_id
+							%}
+						</div>
+					</div>
+					<div class="relative flex flex-wrap align-center justify-start product-form__input--swatches medium-hide large-up-hide">
+						<color-swatch-tabs>
+							<div class="color-swatch-tabs__header flex flex-wrap align-center justify-start">
+								{% if categories.size > 1 %}
+									<button
+										class="color-swatch-tab semantic-button"
+										data-category="all"
+									>
+										All
+									</button>
+								{% endif %}
+								{% for category in categories %}
+									<button
+										class="color-swatch-tab semantic-button {% if category == current_category %}active{% endif %}"
+										data-category="{{ category | handleize }}"
+									>
+										{{ category }}
+									</button>
+								{% endfor %}
+							</div>
+							<p class="text-body color-swatch-name">
+								{{ current_swatch.name }}
+							</p>
+							<div class="color-swatch-tabs__body flex flex-wrap align-center justify-start swatch-flex">
+								{% for _product in product.metafields.custom.product_group.value.products.value %}
+									{% assign swatch = _product.metafields.seed.color_swatch.value %}
+									{% assign split_swatch = _product.metafields.seed.split_color_swatch.value %}
+									{% assign third_swatch = _product.metafields.custom.third_color_swatch.value %}
+									{% if swatch == blank %}
+										{% paginate shop.metaobjects.color.values
+											by 300
+										%}
+											{% assign swatch = shop.metaobjects.color.values
+												| where: 'name',
+													_product.selected_or_first_available_variant.option1
+												| first
+											%}
+										{% endpaginate %}
+									{% endif %}
+									<a
+										href="{{ _product.url }}"
+										class="flex align-center justify-center w-max no-underline swatch-link{% if _product.id == product.id %} active{% endif %} {% if swatch.name contains 'White' or swatch.name contains 'Blanc' or swatch.name contains 'Orca' %}swatch-contrast{% endif %} {% unless _product.metafields.seed.color_swatch.value.category.value[0] == current_category %}hidden{% endunless %}"
+										title="{{ swatch.name }}"
+										data-product-id="{{ _product.id }}"
+										data-product-url="{{ _product.url | within: collection }}"
+										data-handle="{{ _product.handle }}"
+										data-category="{{ _product.metafields.seed.color_swatch.value.category.value[0] | handleize }}"
+									>
+										<span class="visually-hidden">
+											{{- swatch.name -}}
+										</span>
+										{% if third_swatch != blank
+											and split_swatch != blank
+										%}
+											{% if third_swatch.pattern != blank
+											%}
+												<span
+													class="card-color-swatch__swatch third-color__swatch"
+													style="background-image: url({{ third_swatch.pattern | image_url: width: 32 }});"
+													data-handle="{{ _product.handle }}"
+													data-url="{{ _product.url }}"
+													data-id="{{ _product.id }}"
+												>
+													<span class="visually-hidden">
+														{{ swatch.name }} /
+														{{ split_swatch.name }}
+														/
+														{{ third_swatch.name }}
+													</span>
+												</span>
+											{% else %}
+												<span
+													class="swatch third-swatch"
+													data-handle="{{ _product.handle }}"
+													data-product-url="{{ _product.url | within: collection }}"
+												>
+													<span
+														class="split-left"
+														style="background-color: {{ swatch.hex }};"
+													></span>
+													<span
+														class="split-center"
+														style="background-color: {{ split_swatch.hex }};"
+													></span>
+													<span
+														class="split-right"
+														style="background-color: {{ third_swatch.hex }};"
+													></span>
+													<span class="visually-hidden">
+														{{ swatch.name }} /
+														{{ split_swatch.name }}
+														/
+														{{ third_swatch.name }}
+													</span>
+												</span>
+											{% endif %}
+										{% elsif split_swatch != blank
+											and third_swatch == blank
+										%}
+											{% if split_swatch.pattern != blank
+											%}
+												<span
+													class="card-color-swatch__swatch third-color__swatch"
+													style="background-image: url({{ split_swatch.pattern | image_url: width: 32 }});"
+													data-handle="{{ _product.handle }}"
+													data-url="{{ _product.url }}"
+													data-id="{{ _product.id }}"
+												>
+													<span class="visually-hidden">
+														{{ swatch.name }} /
+														{{ split_swatch.name }}
+													</span>
+												</span>
+											{% else %}
+												<span
+													class="swatch split-swatch"
+													data-handle="{{ _product.handle }}"
+													data-product-url="{{ _product.url | within: collection }}"
+												>
+													<span
+														class="split-left"
+														style="background-color: {{ swatch.hex }};"
+													></span>
+													<span
+														class="split-right"
+														style="background-color: {{ split_swatch.hex }};"
+													></span>
+													<span class="visually-hidden">
+														{{ swatch.name }} /
+														{{ split_swatch.name }}
+													</span>
+												</span>
+											{% endif %}
+										{% else %}
+											{% if swatch.pattern != blank %}
+												<span
+													class="swatch third-color__swatch"
+													style="background-image: url({{ swatch.pattern | image_url: width: 32 }});"
+													data-handle="{{ _product.handle }}"
+													data-url="{{ _product.url }}"
+													data-id="{{ _product.id }}"
+												>
+													<span class="visually-hidden">
+														{{ swatch.name }}
+													</span>
+												</span>
+											{% else %}
+												<span
+													class="swatch"
+													style="background-color: {{ swatch.hex }};"
+													data-handle="{{ _product.handle }}"
+													data-product-url="{{ _product.url | within: collection }}"
+												>
+													<span class="visually-hidden">
+														{{ swatch.name }}
+													</span>
+												</span>
+											{% endif %}
+										{% endif %}
+										<div
+											class="hidden"
+											data-uc-loading-overlay-spinner
+											style="color: {{ swatch.hex }};"
+										>
+											<svg
+												aria-hidden="true"
+												focusable="false"
+												class="spinner"
+												viewBox="0 0 66 66"
+												xmlns="http://www.w3.org/2000/svg"
+											>
+												<circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+											</svg>
+										</div>
+									</a>
+								{% endfor %}
+							</div>
+						</color-swatch-tabs>
+					</div>
+				</fieldset>
+			{% elsif option.name == 'Color' and picker_type == 'button' %}
+				{% assign current_swatch = product.metafields.seed.color_swatch.value %}
+				<fieldset
+					data-product-option="{{ option.name | handleize }}"
+					data-product-form-input
+					class="block"
+					style="border:none;padding: 0!important;"
+				>
+					<div class="js product-form__input relative flex flex-wrap align-center justify-start product-form__input--swatches">
+						<legend class="form__label text-body w-100 relative">
+							<Strong>Color</Strong>
+							{{ current_swatch.name }}
+						</legend>
+						{%- assign split_swatch = product.metafields.seed.split_color_swatch.value -%}
+						{% assign third_swatch = _product.metafields.custom.third_color_swatch.value %}
+						<div class="swatch-flex">
+							<a
+								href="{{ product.url }}"
+								class="flex align-center justify-center w-max no-underline swatch-link active"
+								title="{{ current_swatch.name | default: 'View product' }}"
+								aria-label="{{ current_swatch.name | default: 'View product' }}"
+								data-product-id="{{ product.id }}"
+								data-product-url="{{ product.url | within: collection }}"
+								data-handle="{{ product.handle }}"
+							>
+								<span class="visually-hidden">
+									{{- current_swatch.name -}}
+								</span>
+								{% if third_swatch != blank %}
+									<span
+										class="card-color-swatch__swatch"
+										style="background-image: url({{ third_swatch.pattern | image_url: width: 32 }});"
+										data-handle="{{ _product.handle }}"
+										data-url="{{ _product.url }}"
+										data-id="{{ _product.id }}"
+									>
+										<span class="visually-hidden">
+											{{
+												swatch.name
+												| default: 'default color option'
+											}}
+										</span>
+									</span>
+								{% elsif split_swatch != blank %}
+									<span
+										class="swatch split-swatch"
+										data-handle="{{ product.handle }}"
+										data-product-url="{{ product.url | within: collection }}"
+									>
+										<span
+											class="split-left"
+											style="background-color: {{ current_swatch.hex }};"
+										></span>
+										<span
+											class="split-right"
+											style="background-color: {{ split_swatch.hex }};"
+										></span>
+										<span class="visually-hidden">
+											{{ current_swatch.name }} /
+											{{ split_swatch.name }}
+										</span>
+									</span>
+								{% else %}
+									<span
+										class="swatch"
+										style="background-color: {{ current_swatch.hex }};"
+										data-handle="{{ product.handle }}"
+										data-product-url="{{ product.url | within: collection }}"
+									>
+										<span class="visually-hidden">
+											{{ current_swatch.name }}
+										</span>
+									</span>
+								{% endif %}
+								<div
+									class="hidden"
+									data-uc-loading-overlay-spinner
+									style="color: {{ current_swatch.hex }};"
+								>
+									<svg
+										aria-hidden="true"
+										focusable="false"
+										class="spinner"
+										viewBox="0 0 66 66"
+										xmlns="http://www.w3.org/2000/svg"
+									>
+										<circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+									</svg>
+								</div>
+							</a>
+						</div>
+						{% render 'product-color-options',
+							product: product,
+							source: source,
+							index: forloop.index0,
+							category: '',
+							product_form_id: product_form_id,
+							section_id: section_id
+						%}
+						<div class="visually-hidden">
+							{% render 'product-variant-options',
+								product: product,
+								option: option,
+								block: block,
+								product_form_id: product_form_id,
+								section_id: section_id
+							%}
+						</div>
+					</div>
+				</fieldset>
+			{% else %}
+				<fieldset
+					data-product-form-input
+					class="
+						js product-form__input relative {% if option.name == 'Color'
+						                   and product.metafields.custom.color_group.value
+						                   %}
+						flex flex-wrap align-center justify-start product-form__input--swatches
+						{% endif %}
+					"
+					data-product-option="{{ option.name | handleize }}"
+				>
+					<legend class="form__label text-body">
+						{% if picker_type == 'dropdown' %}
+							<strong>{{ option.name }}: </strong>
+							<span data-selected-value>
+								{{- option.selected_value -}}
+							</span>
+						{% else %}
+							{{ option.name }}
+						{% endif %}
+					</legend>
+					{% if picker_type == 'dropdown' %}
+						{% if option.name == 'Color' %}
+							<div class="visually-hidden">
+								<div class="select">
+									<select
+										class="select__select"
+										name="options[{{ option.name | escape }}]"
+										value="{{ current_variant.id }}"
+										form="{{ product_form_id }}"
+									>
+										{% render 'product-variant-options',
+											product: product,
+											option: option,
+											block: block,
+											product_form_id: product_form_id,
+											section_id: section_id
+										%}
+									</select>
+									<span class="svg-wrapper">
+										{% render 'brand-icon', icon: 'caret' %}
+									</span>
+								</div>
+							</div>
+							{% render 'product-color-dropdown',
+								product: product
+							%}
+						{% else %}
+							<div class="select">
+								<select
+									class="select__select"
+									name="options[{{ option.name | escape }}]"
+									value="{{ current_variant.id }}"
+									form="{{ product_form_id }}"
+									aria-labelledby="select-{{ option.name | handleize }}-label"
+								>
+									<span
+										id="select-{{ option.name | handleize }}-label"
+										class="patrol-sr-only"
+									>
+										{{- option.name -}}
+									</span>
+									{% render 'product-variant-options',
+										product: product,
+										option: option,
+										block: block,
+										product_form_id: product_form_id,
+										section_id: section_id
+									%}
+								</select>
+								<span class="svg-wrapper">
+									{% render 'brand-icon', icon: 'caret' %}
+								</span>
+							</div>
+						{% endif %}
+					{% else %}
+						{% render 'product-variant-options',
+							product: product,
+							option: option,
+							block: block,
+							product_form_id: product_form_id,
+							section_id: section_id
+						%}
+					{% endif %}
+					{% assign size_guid = section.blocks
+						| where: 'type', 'size_guide'
+						| first
+					%}
+					{% if option.name == 'Size'
+						and size_guid != blank
+						and size_guid.settings.content != blank
+					%}
+						<a
+							href="javascript:;"
+							class="upsell-card-hidden color-foreground list-menu__item underline-always size-guide__toggle build-set-hidden"
+						>
+							{{ 'products.size_guide.label' | t }}
+						</a>
+					{% endif %}
+				</fieldset>
+			{% endif %}
+		{%- endfor -%}
+		<script type="application/json">
+			{{ product.variants | json }}
+		</script>
+	</variant-radios>
+{%- endunless -%}
+
+<noscript class="product-form__noscript-wrapper-{{ section_id }}">
+	<div
+		data-product-form-input
+		class="product-form__input{% if product.has_only_default_variant %} hidden{% endif %}"
+	>
+		<label class="form__label text-body" for="Variants-{{ section_id }}">
+			{{- 'products.product.product_variants' | t -}}
+		</label>
+		<div class="select">
+			<select
+				name="id"
+				id="Variants-{{ section_id }}"
+				class="select__select"
+				form="{{ product_form_id }}"
+			>
+				{%- for variant in product.variants -%}
+					<option
+						{% if variant
+								== product.selected_or_first_available_variant
+						%}
+							selected="selected"
+						{% endif %}
+						{% if variant.available == false %}
+							disabled
+						{% endif %}
+						value="{{ variant.id }}"
+					>
+						{%- liquid
+							echo variant.title
+							echo variant.price | money | strip_html | prepend: ' - '
+							if variant.available == false
+								echo 'products.product.sold_out' | t | prepend: ' - '
+							endif
+							if variant.quantity_rule.increment > 1
+								echo 'products.product.quantity.multiples_of' | t: quantity: variant.quantity_rule.increment | prepend: ' - '
+							endif
+							if variant.quantity_rule.min > 1
+								echo 'products.product.quantity.minimum_of' | t: quantity: variant.quantity_rule.min | prepend: ' - '
+							endif
+							if variant.quantity_rule.max != null
+								echo 'products.product.quantity.maximum_of' | t: quantity: variant.quantity_rule.max | prepend: ' - '
+							endif
+							# TODO: enable theme-check once `item_count_for_variant` is accepted as valid filter
+							# theme-check-disable
+							assign cart_quantity = cart | item_count_for_variant: variant.id
+							# theme-check-enable
+							if cart_quantity > 0
+								echo 'products.product.quantity.in_cart_html' | t: quantity: cart_quantity | prepend: ' - '
+							endif
+						-%}
+					</option>
+				{%- endfor -%}
+			</select>
+			{% render 'icon-default', icon: 'caret' %}
+		</div>
+	</div>
+</noscript>

@@ -1,0 +1,48 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page_tabs_w47DNi": {
+      "type": "page-tabs",
+      "blocks": {
+        "tab_w6DHfy": {
+          "type": "tab",
+          "settings": {
+            "title": "Standard",
+            "page": "seed-shipping-information-standard"
+          }
+        },
+        "tab_qRkdMM": {
+          "type": "tab",
+          "settings": {
+            "title": "International",
+            "page": "seed-shipping-information-international"
+          }
+        }
+      },
+      "block_order": [
+        "tab_w6DHfy",
+        "tab_qRkdMM"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "heading": "<strong>Shipping</strong>",
+        "heading_size": "h3",
+        "description": "<p>Get FREE domestic shipping on orders $175+ and FREE international shipping on orders $250+. The shipping fees below apply to all other orders and are non-refundable unless otherwise specified.</p>",
+        "table_padding": true,
+        "space_above": 3,
+        "mobile_space_above": -1
+      }
+    }
+  },
+  "order": [
+    "page_tabs_w47DNi"
+  ]
+}

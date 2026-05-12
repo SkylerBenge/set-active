@@ -1,0 +1,22 @@
+<div class="product-block-upsell quick-add-hidden content-module" data-detail="{{ 'now' | date: '%Y%m%d' }} - Pairs With" data-location="{{ template.name }}" {{ block.shopify_attributes }}>
+  {%- if block.settings.product_list != blank -%}
+    {% if block.settings.block_heading != blank %}
+      <h2 class="subheading">{{ block.settings.block_heading }}</h2>
+    {% endif %}
+    <div class="grid grid--2-col grid--2-col-tablet grid--2-col-desktop">
+          {%- for product in block.settings.product_list limit: 2 -%}
+            {% render 'product-upsell-card'
+              , card_product: product
+              , media_aspect_ratio: block.settings.image_ratio
+              , show_secondary_image: true
+              , lazy_load: true
+              , show_quick_add: false
+              , section: section
+              , current_variant: current_variant
+              , block: block
+              , class: 'grid__item'
+            %}
+          {%- endfor -%}
+    </div>
+  {%- endif -%}
+</div>

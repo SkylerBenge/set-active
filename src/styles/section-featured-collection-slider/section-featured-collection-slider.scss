@@ -1,0 +1,152 @@
+@import '../global/variables.scss';
+@import '../global/functions.scss';
+$block: 'featured-collection-slider';
+
+.#{$block} {
+
+    .grid {
+        @include media-query($s-down) {
+            gap: $ax16;
+            row-gap: $ax16;
+            column-gap: $ax16;
+        }
+        .featured-collection-slider__media,
+        .featured-collection-slider__products-slider {
+            width: 100%;
+            max-width: 100%;
+            border-radius: #{$textBoxesRadius};
+            overflow: hidden;
+            background-color: transparent;
+        }
+
+        .featured-collection-slider__media {
+            @include media-query($s-up) {
+                width: calc(66.66% - #{$xSpacingDesktop} / 2);
+                max-width: calc(66.66% - #{$xSpacingDesktop} / 2);
+            }
+
+            .featured-collection-slider__image-wrapper,
+            .art-direction {
+                height: 100%;
+                background-color: transparent;
+
+                @include media-query($s-down) {
+                    height: auto;
+                    aspect-ratio: 1;
+                }
+            }
+
+            .featured-collection-slider__heading {
+                padding: $ax24;
+
+                h2 {
+                    margin: 0;
+                }
+            }
+        }
+
+        .featured-collection-slider__products-slider {
+            @include media-query($s-up) {
+                width: calc(33.33% - #{$xSpacingDesktop} / 2);
+                max-width: calc(33.33% - #{$xSpacingDesktop} / 2);
+            }
+            background-color: rgb(#{$schemaColorShadow});
+
+            .embla__container {
+                margin: 0 !important;
+                padding: 0 !important;
+
+                .embla__slide {
+                    border: none;
+                    margin: 0;
+                    max-width: 100%;
+                    min-width: 100%;
+                    padding: 0;
+                    width: 100%;
+
+                    .card__media {
+                        aspect-ratio: 1;
+
+                        .media {
+                            img {
+                                object-fit: contain;
+                            }
+                        }
+                    }
+
+                    card-color-swatches,
+                    wishlist-button-collection {
+                        display: none;
+                    }
+
+                    * {
+                        font-weight: normal !important;
+                        font-size: $ax14;
+                        line-height: $ax20;
+                    }
+
+                    .card__content {
+                        margin-top: ax(54);
+                        .card__information {
+                            padding: $ax24;
+                        }
+                    }
+                }
+            }
+
+            .embla__dots:not(:empty) {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: $ax12;
+                background: rgb(#{$schemaColorSecondaryButton});
+                border: $ax1 solid rgb(#{$schemaColorSecondaryButtonBorder});
+                position: absolute;
+                left: 50%;
+                transform: translateX(-50%);
+                bottom: ax(116);
+                gap: $ax8;
+                border-radius: $ax24;
+
+                @include media-query($s-down) {
+                    bottom: ax(106);
+                }
+
+                .embla__dot {
+                    width: $ax4 !important;
+                    height: $ax4 !important;
+                    border-radius: 50%;
+                    display: block;
+                    background-color: #{$schemaColorGrey};
+                    border: none;
+                    margin: 0;
+                    padding: 0;
+                    cursor: pointer;
+                    &.embla__dot--selected {
+                        background-color: rgb(#{$schemaColorSecondaryButtonText});
+                    }
+                }
+            }
+
+            .embla__button {
+                position: absolute;
+                top: 50%;
+                transform: translateY(calc(-50% - ax(170) / 2));
+                
+                &.embla__prev {
+                    left: $ax24;
+                    @include media-query($s-down) {
+                        left: $ax16;
+                    }
+                }
+
+                &.embla__next {
+                    right: $ax24;
+                    @include media-query($s-down) {
+                        right: $ax16;
+                    }
+                }
+            }
+        }
+    }
+}

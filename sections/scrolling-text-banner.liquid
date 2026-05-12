@@ -1,0 +1,105 @@
+{%- liquid
+  assign text = section.settings.text | default: 'New Arrivals'
+  assign speed = section.settings.speed | default: 30
+  capture color_scheme
+    render 'ucoast-scheme-classes', color_scheme: section.settings.color_scheme, disable_padding: true
+  endcapture
+-%}
+
+{% if section.settings.rounded %}
+  {% render 'section-rounded' %}
+{% endif %}
+{% render 'ucoast-spacer', settings: section.settings %}
+<led-banner
+  class="led-banner {{ color_scheme }} {% if section.settings.rounded %}section-rounded{% endif %}"
+  data-text="{{ text | escape }}"
+  data-speed="{{ speed }}"
+  data-section-id="{{ section.id }}"
+  {% if section.settings.light_color != blank %}
+    style="--led-color: {{ section.settings.light_color }};"
+  {% endif %}
+>
+  <canvas class="led-banner__canvas"></canvas>
+</led-banner>
+
+{% schema %}
+  {
+    "name": "Scrolling Text Banner",
+    "tag": "section",
+    "class": "section scrolling-text-section",
+    "settings": [
+      {
+        "type": "text",
+        "id": "text",
+        "label": "Text",
+        "default": "New Arrivals"
+      },
+      {
+        "type": "color",
+        "id": "light_color",
+        "label": "Light Color",
+        "default": "#FF0000"
+      },
+      {
+        "type": "color_scheme",
+        "id": "color_scheme",
+        "label": "Color Scheme",
+        "default": "background-1"
+      },
+      {
+        "type": "checkbox",
+        "id": "rounded",
+        "label": "Section Rounded",
+        "default": false
+      },
+      {
+        "type": "header",
+        "content": "Animation"
+      },
+      {
+        "type": "range",
+        "id": "speed",
+        "label": "Scroll Speed (FPS)",
+        "info": "Higher = faster scrolling",
+        "min": 10,
+        "max": 60,
+        "step": 5,
+        "default": 30
+      },
+      {
+        "type": "header",
+        "content": "t:sections.all.spacing"
+      },
+      {
+        "type": "range",
+        "id": "space_above",
+        "label": "Space Above",
+        "info": "Set to -1 to disable space above",
+        "min": 0,
+        "max": 12,
+        "default": 0,
+        "unit": "spc",
+        "step": 1
+      },
+      {
+        "type": "range",
+        "id": "mobile_space_above",
+        "label": "Mobile Space Above",
+        "min": -1,
+        "max": 12,
+        "step": 1,
+        "default": -1,
+        "info": "Leave as '-1' to use the same value as the desktop setting."
+      }
+    ],
+    "presets": [
+      {
+        "name": "Scrolling Text Banner",
+        "settings": {
+          "text": "New Arrivals",
+          "light_color": "#FF0000"
+        }
+      }
+    ]
+  }
+{% endschema %}

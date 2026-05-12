@@ -1,0 +1,129 @@
+{% render 'ucoast-style-tag'
+  , file: 'css-optional-section-contact-form' %}
+
+{%- liquid
+  capture spacing
+    render 'ucoast-spacing', settings: section.settings
+  endcapture
+  if section.index > 2
+    assign loading = 'lazy'
+  else
+    assign loading = 'eager'
+  endif
+  capture color_scheme
+    render 'ucoast-scheme-classes', color_scheme: section.settings.color_scheme
+  endcapture
+-%}
+
+<div class="{{ color_scheme }} gradient {{ spacing }}">
+  <div class="contact page-width section-{{ section.id }}-padding">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="title title-wrapper--no-top-margin inline-richtext {{ section.settings.heading_size }}{% render 'ucoast-animate', animation: 'slide-in' %}">
+        {{ section.settings.heading }}
+      </h2>
+    {%- else -%}
+      <h2 class="visually-hidden">{{ 'templates.contact.form.title' | t }}</h2>
+    {%- endif -%}
+    {%- liquid
+      assign contact_form_class = 'isolate'
+      if settings.animations_reveal_on_scroll
+
+      endif
+      capture contact_form_class
+        echo 'isolate'
+        render 'ucoast-animate', animation: 'slide-in'
+      endcapture
+
+      assign unique_id = 'contact-form'
+    -%}
+
+    {% render 'contact-form'
+      ,		terms_text: settings.welcome_popup_terms
+      , 	form_id: settings.welcome_popup_form_id
+      , 	cta_text: settings.welcome_popup_button_label
+      , 	klaviyo_collect_sms: settings.klaviyo_collect_sms
+      , 	placeholder: settings.welcome_popup_placeholder
+      , 	list_id: settings.welcome_list_id
+      , 	form_location: unique_id
+      , 	form_id: unique_id
+      ,   form_class: contact_form_class
+    %}
+
+
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "t:sections.contact-form.name",
+    "tag": "section",
+    "class": "section",
+    "disabled_on": {
+      "groups": ["header", "footer"]
+    },
+    "settings": [
+      {
+        "type": "inline_richtext",
+        "id": "heading",
+        "default": "Contact form",
+        "label": "Heading"
+      },
+      {
+        "type": "select",
+        "id": "heading_size",
+        "options": [
+          {
+            "value": "h2",
+            "label": "t:sections.all.heading_size.options__1.label"
+          },
+          {
+            "value": "h1",
+            "label": "t:sections.all.heading_size.options__2.label"
+          },
+          {
+            "value": "h0",
+            "label": "t:sections.all.heading_size.options__3.label"
+          }
+        ],
+        "default": "h1",
+        "label": "t:sections.all.heading_size.label"
+      },
+      {
+        "type": "color_scheme",
+        "id": "color_scheme",
+        "label": "t:sections.all.colors.label",
+        "default": "background-1"
+      },
+      {
+        "type": "header",
+        "content": "t:sections.all.spacing"
+      },
+      {
+        "type": "range",
+        "id": "space_above",
+        "label": "Space Above",
+        "info": "Set to -1 to disable space above",
+        "min": 0,
+        "max": 10,
+        "default": 4,
+        "unit": "spc",
+        "step": 1
+      },
+      {
+        "type": "range",
+        "id": "mobile_space_above",
+        "label": "Mobile Space Above",
+        "min": -1,
+        "max": 10,
+        "step": 1,
+        "default": -1,
+        "info": "Leave as '-1' to use the same value as the desktop setting."
+      }
+    ],
+    "presets": [
+      {
+        "name": "t:sections.contact-form.presets.name"
+      }
+    ]
+  }
+{% endschema %}

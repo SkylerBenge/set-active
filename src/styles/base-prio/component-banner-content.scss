@@ -1,0 +1,77 @@
+@import '../global/variables';
+@import '../global/functions';
+$block: 'banner-content';
+.#{$block} {
+	&__image {
+		width: var(--content-image-mw);
+		@include media-query($m-up) {
+			width: var(--content-image-w);
+		}
+		& + * {
+			margin-top: $ax14;
+		}
+	}
+	&__eyebrow {
+		& + * {
+			margin-top: $ax14;
+		}
+	}
+	&__buttons {
+		display: flex;
+		flex-wrap: wrap;
+		gap: $ax15;
+
+		&-bottom {
+			position: absolute;
+			margin: 0;
+			bottom: $ax16;
+			justify-content: var(--component-flex-position);
+			@include media-query($m-up) {
+				bottom: $ax48;
+			}
+		}
+		@include media-query($m-up) {
+			gap: $ax30;
+		}
+	}
+	&__title {
+		& + .#{$block}__button,
+		& + .#{$block}__buttons {
+			margin-top: $ax16;
+		}
+		& + .#{$block}__text {
+			margin-top: $ax8;
+		}
+		& + .#{$block}__title {
+			margin-top: $ax4;
+		}
+	}
+	&__text {
+		& + .#{$block}__button,
+		& + .#{$block}__buttons {
+			margin-top: $ax19;
+		}
+	}
+	padding: $ax16;
+	@include media-query($m-up) {
+		padding: $ax48;
+		&__title {
+			& + .#{$block}__button,
+			& + .#{$block}__buttons {
+				margin-top: $ax32;
+			}
+			& + .#{$block}__text {
+				margin-top: $ax19;
+			}
+		}
+		&__text {
+			& + .#{$block}__button,
+			& + .#{$block}__buttons {
+				margin-top: $ax32;
+			}
+		}
+		&__button {
+			max-width: 100%;
+		}
+	}
+}

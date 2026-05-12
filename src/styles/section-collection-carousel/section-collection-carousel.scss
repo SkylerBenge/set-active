@@ -1,0 +1,166 @@
+@import '../global/variables.scss';
+@import '../global/functions.scss';
+$block: 'multicolum-carousel';
+.#{$block} {
+    .grid {
+        @include media-query($s-down) {
+            row-gap: 0;
+            column-gap: 0;
+            gap: 0;
+        }
+        .multicolum-carousel__info {
+            background-color: rgb(#{$schemaColorShadow});
+            border-radius: #{$textBoxesRadius};
+            padding: $ax24;
+
+            @include media-query($s-down) {
+                border-bottom-left-radius: 0;
+                border-bottom-right-radius: 0;
+            }
+    
+            .flex {
+                .multicolum-carousel__heading {
+                    margin-top: 0;
+
+                    @include media-query($s-up) {
+                        display: block !important;
+                    }
+                }
+                & > :first-child,
+                & > * + *:not(:last-child) {
+                    margin-bottom: $ax32;
+                }
+
+                @include media-query($s-up) {
+                    & > :last-child {
+                        margin-bottom: $ax24;
+                    }
+                }
+                justify-content: space-between;
+                align-items: center;
+    
+                @include media-query($s-down) {
+                    align-items: flex-start;
+                }
+
+                .multicolum-carousel__info-list {
+                    text-align: center;
+                    display: flex;
+                    flex-direction: column;
+
+                    &.empty__heading {
+                        margin-bottom: ax(84);
+                        @include media-query($s-up) {
+                            margin: auto 0;
+                        }
+                    }
+
+                    @include media-query($s-down) {
+                        text-align: left;
+                    }
+
+                    .multicolum-carousel__info-item {
+                        cursor: pointer;
+                        margin-bottom: $ax16;
+                        text-align: center;
+                        font-size: $ax48;
+                        line-height: 1.25;
+                        text-decoration: none;
+                        color: rgb(#{$schemaColorForeground});
+                        display: flex;
+                        justify-content: center;
+
+                        .trademark {
+                            font-size: $ax16;
+                            font-weight: bold;
+
+                            @include media-query($s-down) {
+                                font-size: $ax14;
+                            }
+                        }
+
+                        @include media-query($s-down) {
+                            margin-bottom: $ax8;
+                            text-align: left;
+                            font-size: $ax24;
+                            justify-content: flex-start;
+                        }
+        
+                        &:last-of-type {
+                            margin-bottom: 0;
+                        }
+        
+                        &:not(.active) {
+                            color: #{$schemaColorGrey};
+                        }
+                    }
+                }
+            }
+        }
+        .multicolum-carousel__image-carousel {
+            border-radius: #{$textBoxesRadius};
+            @include media-query($s-down) {
+                border-top-right-radius: 0;
+                border-top-left-radius: 0;
+            }
+            overflow: hidden;
+            .embla__container {
+                margin: 0;
+                padding: 0;
+                .embla__slide {
+                    width: 100%;
+                    max-width: 100%;
+                    min-width: 100%;
+                    margin: 0;
+                    padding: 0;
+                    border: none;
+    
+                    img,
+                    .svg {
+                        object-fit: cover !important;
+                        object-position: center !important;
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                    }
+                }
+            }
+
+            .embla__dots:not(:empty) {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: $ax12;
+                background: rgb(#{$schemaColorSecondaryButton});
+                border: $ax1 solid rgb(#{$schemaColorSecondaryButtonBorder});
+                position: absolute;
+                left: 50%;
+                transform: translateX(-50%);
+                bottom: $ax32;
+                gap: $ax8;
+                border-radius: $ax24;
+
+                @include media-query($s-down) {
+                    bottom: $ax16;
+                }
+
+                .embla__dot {
+                    width: $ax4 !important;
+                    height: $ax4 !important;
+                    border-radius: 50%;
+                    display: block;
+                    background-color: #{$schemaColorGrey};
+                    border: none;
+                    margin: 0;
+                    padding: 0;
+                    cursor: pointer;
+                    &.embla__dot--selected {
+                        background-color: rgb(#{$schemaColorSecondaryButtonText});
+                    }
+                }
+            }
+        }
+    }
+}

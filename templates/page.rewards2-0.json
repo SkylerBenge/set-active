@@ -1,0 +1,368 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "space_above": 3,
+        "mobile_space_above": -1
+      }
+    },
+    "hero_pRQBQM": {
+      "type": "hero",
+      "blocks": {
+        "media_Pik6eT": {
+          "type": "media",
+          "settings": {
+            "ceontent_position": "align-start justify-center",
+            "wrap_width": 700,
+            "mobile_wrap_percent": 100,
+            "content_image_width": 200,
+            "content_image_mobile_width": 300,
+            "eyebrow": "",
+            "title": "SET World",
+            "heading_size": "h1",
+            "text": "Shop, connect, share, & get rewarded",
+            "bottom_description": false,
+            "timer_label": "",
+            "button_label": "Button label",
+            "button_link": "",
+            "button_style_secondary": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false,
+            "button_at_bottom": false,
+            "image": "shopify://shop_images/careers_page-1.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "mobile_image": "shopify://shop_images/careers_page_mobile-1.png",
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "media_Pik6eT"
+      ],
+      "name": "Hero",
+      "settings": {
+        "color_scheme": "scheme-2557bd81-e4bb-4cd9-801c-7cfbd40c972c",
+        "rounded": true,
+        "height": "medium",
+        "height_mobile": "medium",
+        "slider_visual": "dots progress",
+        "auto_rotate": false,
+        "pause_on_hover": false,
+        "change_slides_speed": 5,
+        "image_behavior": "none",
+        "accessibility_info": "Slideshow about our brand",
+        "space_above": 0,
+        "mobile_space_above": -1
+      }
+    },
+    "multicolumn_PjtidB": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_CbYEFJ": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "Join the community",
+            "heading_size": "subheading",
+            "text": "<p>TYB is all about earning rewards not just for your purchases, but for your involvement with our community and brand. By joining SET on TYB, you’ll be able to earn more rewards for making purchases and engaging in challenges.</p>",
+            "link_label": "Join Now",
+            "link": "https://set.tyb.xyz/",
+            "link_style": "button button--outline",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_8w8Pmx": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/9361b12fc53d369eae154a83fed8013f4411fd2a.gif",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "column_CbYEFJ",
+        "column_8w8Pmx"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "rounded": true,
+        "title": "",
+        "heading_size": "subheading",
+        "image_width": "full",
+        "image_ratio": "square",
+        "columns_desktop": 2,
+        "swipe_on_desktop": false,
+        "column_alignment": "left",
+        "content_overlay": false,
+        "enable_hover": false,
+        "content_position": "center",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "enable_scrollbar": false,
+        "space_above": 4,
+        "mobile_space_above": -1
+      }
+    },
+    "multicolumn_zTyYKW": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_gPJyTc": {
+          "type": "column",
+          "settings": {
+            "icon": "shopify://shop_images/rewards.svg",
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "Earn Rewards",
+            "heading_size": "subheading",
+            "text": "<p>Earn SET coins to redeem for discounts towards your next SET purchase. You’ll get 5% cash back on every purchase. That’s right, we’re giving you 5 coins for every $1 you spend! </p>",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_WTNre8": {
+          "type": "column",
+          "settings": {
+            "icon": "shopify://shop_images/community.svg",
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "Community",
+            "heading_size": "subheading",
+            "text": "<p>Connect with likeminded SET fans, get early access to drops, free shipping on drop days, win gifts, and help up create the future for SET through exclusive wear testing opportunities.</p>",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_PkhTRT": {
+          "type": "column",
+          "settings": {
+            "icon": "shopify://shop_images/levelup.svg",
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "Level Up",
+            "heading_size": "subheading",
+            "text": "<p>The more you earn, the more perks you’ll get across three different loyalty levels. As you level up, you’ll unlock higher earning potential and get exclusive access to unique rewards.</p>",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "column_gPJyTc",
+        "column_WTNre8",
+        "column_PkhTRT"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "rounded": true,
+        "title": "Perks",
+        "heading_size": "subheading",
+        "image_width": "full",
+        "image_ratio": "square",
+        "columns_desktop": 3,
+        "swipe_on_desktop": false,
+        "column_alignment": "left",
+        "content_overlay": false,
+        "enable_hover": false,
+        "content_position": "bottom",
+        "background_style": "primary",
+        "button_label": "",
+        "button_link": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "enable_scrollbar": true,
+        "space_above": 4,
+        "mobile_space_above": -1
+      }
+    },
+    "collapsible_content_DVWiFD": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_CjcHwB": {
+          "type": "collapsible_row",
+          "name": "Are TYB purchases final sale?",
+          "settings": {
+            "heading": "Are TYB purchases final sale?",
+            "icon": "none",
+            "row_content": "<p>Items purchased using <strong>TYB rewards, points, or exclusive TYB credits</strong> are eligible for<strong> size</strong> or <strong>color exchanges only, </strong>based on availability and must be processed within our exchange period time frame (30 days from delivery). TYB coins cannot be refunded.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_rNffd9": {
+          "type": "collapsible_row",
+          "name": "Can I exchange my TYB order?",
+          "settings": {
+            "heading": "Can I exchange my TYB order?",
+            "icon": "none",
+            "row_content": "<p><strong>Yes, only for:</strong></p><ul><li>The exact same item in a different size</li><li>The exact same item in a different color</li></ul><p><strong>If you wish to exchange for a different item, you will be responsible for the new charges. TYB points previously redeemed WILL NOT carry over. </strong></p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_WXQz98": {
+          "type": "collapsible_row",
+          "name": "Can I return my TYB order for a refund?",
+          "settings": {
+            "heading": "Can I return my TYB order for a refund?",
+            "icon": "none",
+            "row_content": "<p>If you return an order for a refund, any TYB points used toward the purchase are <strong>not reinstated</strong> and<strong> cannot be returned to your TYB account.</strong></p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_MnbFz3": {
+          "type": "collapsible_row",
+          "name": "Can I get my TYB points back if I return or exchange?",
+          "settings": {
+            "heading": "Can I get my TYB points back if I return or exchange?",
+            "icon": "none",
+            "row_content": "<p>No — once TYB points are redeemed, they cannot be reinstated.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_JHHBwf": {
+          "type": "collapsible_row",
+          "name": "How long do I have to request an exchange?",
+          "settings": {
+            "heading": "How long do I have to request an exchange?",
+            "icon": "none",
+            "row_content": "<p>You must submit your exchange request within 30 days of delivery.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_qKjc6k": {
+          "type": "collapsible_row",
+          "name": "Can I exchange more than once?",
+          "settings": {
+            "heading": "Can I exchange more than once?",
+            "icon": "none",
+            "row_content": "<p>No— all orders are limited to one exchange per order.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_edzcky": {
+          "type": "collapsible_row",
+          "name": "What if my item is damaged or incorrect?",
+          "settings": {
+            "heading": "What if my item is damaged or incorrect?",
+            "icon": "none",
+            "row_content": "<p>If your item arrives damaged or incorrect, please submit a request through our help center and a customer service representative will assist you with your concerns.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_WnQArM": {
+          "type": "collapsible_row",
+          "name": "Can I combine TYB rewards with other discounts?",
+          "settings": {
+            "heading": "Can I combine TYB rewards with other discounts?",
+            "icon": "none",
+            "row_content": "<p>TYB rewards may be combined with shipping discounts and items marked down on the Sale page. TYB rewards cannot be combined with any other discounts or offers.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_CjcHwB",
+        "collapsible_row_rNffd9",
+        "collapsible_row_WXQz98",
+        "collapsible_row_MnbFz3",
+        "collapsible_row_JHHBwf",
+        "collapsible_row_qKjc6k",
+        "collapsible_row_edzcky",
+        "collapsible_row_WnQArM"
+      ],
+      "name": "FAQ",
+      "settings": {
+        "caption": "",
+        "heading": "FAQ",
+        "heading_size": "subheading",
+        "heading_alignment": "center",
+        "layout": "none",
+        "color_scheme": "",
+        "container_color_scheme": "",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "space_above": 4,
+        "mobile_space_above": -1
+      }
+    }
+  },
+  "order": [
+    "main",
+    "hero_pRQBQM",
+    "multicolumn_PjtidB",
+    "multicolumn_zTyYKW",
+    "collapsible_content_DVWiFD"
+  ]
+}

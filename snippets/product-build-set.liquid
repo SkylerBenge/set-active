@@ -1,0 +1,88 @@
+{% liquid
+	capture color_scheme
+		render 'ucoast-scheme-classes', color_scheme: block.settings.color_scheme, disable_padding: true
+	endcapture
+%}
+{% if product.metafields.custom.build_a_set_group_1.value != blank
+	or product.metafields.custom.build_a_set_group_2.value != blank
+%}
+	<div
+		class="{{ color_scheme }} isolate gradient product-build-set flex flex-column {{ class }} content-module"
+		data-detail="{{ 'now' | date: '%Y%m%d' }} - Complete your Set"
+		data-location="{{ template.name }}"
+	>
+		{% if block.settings.heading != blank %}
+			{% if enable_accordion %}
+				<input
+					id="product-build-set-accordion"
+					type="checkbox"
+					class="hidden"
+					name="build set"
+				>
+			{% endif %}
+			<label
+				for="product-build-set-accordion"
+				class="{{ block.settings.heading_size }} product-build-set__heading"
+			>
+				{{ block.settings.heading }}
+				{% render 'brand-icon', icon: 'plus' %}
+				{% render 'brand-icon', icon: 'minus' %}
+			</label>
+		{% endif %}
+		{% if block.settings.image != blank %}
+			<div
+				class="product-build-set__image relative global-media-settings overflow-hidden block w-100 small-hide"
+				style="aspect-ratio: {{ block.settings.image.aspect_ratio }};"
+			>
+				{% liquid
+					capture object_position_vars
+						render 'object-position-vars', settings: block.settings
+					endcapture
+				%}
+				{% render 'art-direction',
+					desktop_image: block.settings.image,
+					desktop_video: block.settings.video,
+					mobile_image: block.settings.mobile_image,
+					mobile_video: block.settings.mobile_video,
+					media_class: 'motion-reduce block w-100 h-auto',
+					wrapper_class: 'media--transparent media--hover-effect block',
+					aspect_ratio: 'fill',
+					object_position_vars: object_position_vars,
+					mobile_size: 'lg',
+					desktop_size: 'lg',
+					overlay_opacity: block.settings.image_overlay_opacity,
+					loading: 'lazy'
+				%}
+			</div>
+		{% endif %}
+		{% if block.settings.description != blank %}
+			<div class="rte product-build-set__description">
+				{{ block.settings.description }}
+			</div>
+		{% endif %}
+		{% if block.settings.button_label != blank %}
+			<build-set-toggle
+				class="product-build-set__button build-set__toggle"
+				data-handle="{{ product.url }}"
+			>
+				<button class="button button--secondary" role="button">
+					<span>{{ block.settings.button_label }}</span>
+					<div class="hidden" data-uc-loading-overlay-spinner>
+						<svg
+							aria-hidden="true"
+							focusable="false"
+							class="spinner"
+							viewBox="0 0 66 66"
+							xmlns="http://www.w3.org/2000/svg"
+						>
+							<circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+						</svg>
+					</div>
+				</button>
+			</build-set-toggle>
+		{% endif %}
+	</div>
+	{% if enalbe_script %}
+		{% render 'vite', vite: 'js-dir-build-set-drawer.ts' %}
+	{% endif %}
+{% endif %}

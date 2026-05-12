@@ -1,0 +1,114 @@
+/* Widget Plus >  Reviews Widget Width */
+[data-oke-widget] div.okeReviews[data-oke-container].oke-w {
+  max-width: unset;
+}
+
+/* Reviews List */
+div.okeReviews[data-oke-container] .oke-is-large .oke-w-review-side,
+div.okeReviews[data-oke-container] .oke-is-medium {
+  flex-basis: 50%;
+}
+
+/* To be Moved in the Okendo admin */
+:root .okeReviews[data-oke-container] .oke-is-large,
+:root .okeReviews[data-oke-container] .oke-is-medium {
+  --oke-text-regular: var(--ax16);
+  --oke-text-large: var(--ax16);
+  --oke-text-small: var(--ax16);
+  --oke-title-fontSize: var(--ax16);
+  --oke-bodyText-fontSize: var(--ax16);
+}
+
+div.okeReviews[data-oke-container] .oke-is-large .oke-attrBar-labels-label,
+div.okeReviews[data-oke-container] .oke-is-medium .oke-attrBar-labels-label,
+div.okeReviews[data-oke-container] .oke-is-large .oke-select,
+div.okeReviews[data-oke-container] .oke-is-medium .oke-select,
+div.okeReviews[data-oke-container] .oke-is-large .oke-sortSelect-label,
+div.okeReviews[data-oke-container] .oke-is-medium .oke-sortSelect-label,
+div.okeReviews[data-oke-container] .oke-is-large .oke-w-reviews-count,
+div.okeReviews[data-oke-container] .oke-is-medium.oke-w-reviews-count {
+  font-size: var(--ax16);
+}
+
+div.okeReviews[data-oke-container] .oke-w-review-side,
+div.okeReviews .oke-w-review-side {
+  background: transparent;
+  border: 0;
+}
+
+/* Hide Elements */
+div.okeReviews[data-oke-container] .oke-w-review-helpful,
+div.okeReviews[data-oke-container] .oke-w-reviews-head,
+div.okeReviews[data-oke-container] .oke-w-reviewerRecommendation--yes:before,
+div.okeReviews[data-oke-container] .oke-w-reviewer-verified-icon:before {
+  display: none;
+}
+
+/* Attributes */
+div.okeReviews[data-oke-container] .oke-w-selectAttr-item,
+div.okeReviews .oke-w-selectAttr-item {
+  justify-content: flex-start;
+}
+
+div.okeReviews[data-oke-container] .oke-w-selectAttr-item-title:after {
+  content: ":";
+}
+
+div.okeReviews[data-oke-container] .oke-w-selectAttr-item-title,
+div.okeReviews[data-oke-container] .oke-w-reviewer-verified,
+div.okeReviews[data-oke-container] .oke-w-reviewer-name,
+div.okeReviews[data-oke-container] .oke-sortSelect-label {
+  font-weight: 400;
+}
+
+div.okeReviews[data-oke-container] .oke-barDefault-dot:not(.oke-barDefault-marker .oke-barDefault-dot) {
+  border-radius: 0;
+  width: var(--ax2);
+}
+
+div.okeReviews[data-oke-container] .oke-barDefault-marker .oke-barDefault-dot {
+  background-color: #000;
+  box-shadow: none;
+}
+
+div.okeReviews[data-oke-container] .oke-barDefault-background-shading,
+div.okeReviews .oke-barDefault-background-shading {
+  background-color: #000;
+}
+
+/* Sort */
+div.okeReviews[data-oke-container] .oke-select {
+  text-decoration: underline;
+  text-decoration-color: #B6B6B6;
+}
+
+div.okeReviews[data-oke-container] .oke-sortSelect-label {
+  margin-right: 0;
+}
+
+div.okeReviews[data-oke-container] .oke-sortSelect-label::after {
+  content: ":";
+}
+
+/* Star Rating */
+.oke-cont .okeReviews.oke-sr>div {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: var(--ax10);
+  align-items: center;
+}
+
+.oke-cont .oke-sr-count {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: var(--ax4);
+  font-size: var(--ax16);
+}
+
+.oke-cont .oke-sr-count-number:before {
+  content: "(";
+}
+
+.oke-cont .oke-sr-count-number:after {
+  content: ")";
+}

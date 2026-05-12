@@ -1,0 +1,15 @@
+<style>
+    {% comment %} TODO Remove This? {% endcomment %}
+    {{ shop.metaobjects | json }}
+    {% paginate shop.metaobjects.color.values by 1000 %}
+        {% for obj in shop.metaobjects.color.values %}
+            {% assign obj_name = obj.name | handleize %}
+            .mobile-facets__label-color[data-color="{{ obj_name }}"] {
+                background-color: {{ obj.hex }};
+                {% if obj_name == 'white' %}
+                    border: {% render 'ucoast-ax', value: 1 %} solid;
+                {% endif %}
+            }
+        {% endfor %}
+    {% endpaginate %}
+</style>

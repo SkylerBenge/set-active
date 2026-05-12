@@ -1,0 +1,203 @@
+{% assign current_variant = product.variants[0] %}
+{%- liquid
+	capture inventory_status
+		render 'variant-availability', variant: current_variant
+	endcapture
+	capture inventory_status_text
+		render 'variant-availability', variant: current_variant, output_translation: true
+	endcapture
+-%}
+<quick-add-popup
+	class="quick-add-popup {% if inventory_status == 'PreOrder' and settings.enable_non_popup_preorder == false %}hidden{% endif %}"
+	data-product-handle="{{ product.url }}"
+>
+	<div class="quick-add-popup__content">
+		<div class="quick-add-popup__content-inner">
+			<p class="quick-add-popup__preorder card__fabric color-accent {% unless inventory_status == 'PreOrder' %}hidden{% endunless %} m-only-hide m-up-hide">
+				Preorder
+			</p>
+
+			{%- liquid
+				assign quick_add_fabric_text = product.metafields.custom.fabric | downcase | strip
+				assign hide_quick_add_fabric = false
+				if quick_add_fabric_text contains 'airluxe'
+					assign hide_quick_add_fabric = true
+				endif
+			-%}
+			{% if product.metafields.custom.fabric and hide_quick_add_fabric == false %}
+				<p class="card__fabric m-only-hide m-up-hide">
+					<strong>
+						{{- product.metafields.custom.fabric -}}
+					</strong>
+				</p>
+			{% endif %}
+
+			<div class="product__title m-only-hide m-up-hide">
+				<h2 class="h3">
+					{% render 'product_title', product: product %}
+				</h2>
+
+				{% render 'product-block-price',
+					product: product,
+					section: section,
+					current_variant: current_variant
+				%}
+			</div>
+
+			{% if product.metafields.seed.color_swatch != blank
+				and product.metafields.seed.color_swatch != '#00000000'
+				and product.metafields.seed.color_swatch != 'rgba(0,0,0,0)'
+			%}
+				<div class="flex align-center m-only-hide m-up-hide">
+					<span
+						class="swatch-label"
+						style="--swatch-color: {{ product.metafields.seed.color_swatch.value.hex }}; margin-right: 5px"
+					>
+						<span class="visually-hidden">
+							{{- product.metafields.seed.color_swatch.value.name -}}
+						</span>
+					</span>
+					<span class="text-body-sm">
+						{{- product.metafields.seed.color_swatch.value.name -}}
+					</span>
+				</div>
+			{% endif %}
+
+			<div class="quick-add-popup__form">
+				{% form 'product',
+					product,
+					class: 'quick-add-popup__form-inner'
+				%}
+					<input type="hidden" name="quantity" value="1">
+					<input
+						type="hidden"
+						name="id"
+						value="{{ current_variant.id }}"
+					>
+
+					{% for disclaimer in shop.metaobjects.disclaimer.values %}
+						{% for tag in disclaimer.tags.value %}
+							{% if product.tags contains tag %}
+								<input
+									type="hidden"
+									name="Disclaimer"
+									value="{{ disclaimer.content | metafield_tag | strip_html | strip_newlines }}"
+								>
+								{% assign disclaimer_found = true %}
+								{% break %}
+							{% endif %}
+						{% endfor %}
+						{% if disclaimer_found %}
+							{% break %}
+						{% endif %}
+					{% endfor %}
+
+					{% assign color_options = product.options_by_name.Color.values %}
+					{% if color_options.size > 0 %}
+						<input
+							type="hidden"
+							name="Color"
+							value="{{ current_variant.option1 }}"
+						>
+					{% endif %}
+
+					{% assign size_options = product.options_by_name.Size.values %}
+					{% if size_options.size > 0 %}
+						<div
+							class="flex align-center quick-add-popup__options"
+							data-option="size"
+							data-size-count="{{ size_options.size }}"
+							style="--size-count: {{ size_options.size }};"
+							tabindex="0"
+						>
+							<span class="patrol-sr-only">Size options</span>
+							{% for size in size_options %}
+								{%- liquid
+									assign variant = product.variants[forloop.index0]
+									capture inventory_status
+										render 'variant-availability', variant: variant
+									endcapture
+									capture inventory_status_text
+										render 'variant-availability', variant: variant, output_translation: true
+									endcapture
+								-%}
+								<input
+									type="radio"
+									name="Size"
+									class="hidden {% if inventory_status == 'OutOfStock' %}disabled{% endif %}"
+									value="{{ size }}"
+									id="size-{{ size }}--{{ product.id }}"
+									data-variant-id="{{ variant.id }}"
+									data-product-id="{{ product.id }}"
+									data-status="{{ inventory_status }}"
+									data-status-text="{{ inventory_status_text }}"
+								>
+								<label
+									for="size-{{ size }}--{{ product.id }}"
+									class="text-body-sm quick-add-popup__label {% if inventory_status == 'PreOrder' and settings.enable_non_popup_preorder == false %}hidden{% endif %}"
+								>
+									{{ size }}
+									<div
+										class="hidden"
+										data-uc-loading-overlay-spinner
+									>
+										<svg
+											aria-hidden="true"
+											focusable="false"
+											class="spinner"
+											viewBox="0 0 66 66"
+											xmlns="http://www.w3.org/2000/svg"
+										>
+											<circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+										</svg>
+									</div>
+								</label>
+							{% endfor %}
+						</div>
+					{% endif %}
+				{% endform %}
+			</div>
+
+			{% if product.metafields.sales_tracker.daily_sales_count
+					> settings.daily_sales_count
+				and settings.enable_daily_sales
+			%}
+				<p class="text-body color-accent flex align-center quick-add-popup__badge m-only-hide m-up-hide">
+					{%- render 'brand-icon', icon: 'fast' -%}
+					{{-
+						settings.daily_sales_text
+						| replace: '_SALES_COUNT_',
+							product.metafields.sales_tracker.daily_sales_count
+					-}}
+				</p>
+			{% endif %}
+
+			<a
+				href="{{ product.url }}"
+				class="link product__view-details underline-always m-only-hide m-up-hide"
+			>
+				{{ 'products.product.view_full_details' | t }}
+			</a>
+		</div>
+	</div>
+
+	<button class="quick-add-popup__toggle">
+		<svg
+			xmlns="http://www.w3.org/2000/svg"
+			width="12"
+			height="12"
+			viewBox="0 0 12 12"
+			fill="none"
+		>
+			<g clip-path="url(#clip0_2378_12985)">
+			    <path d="M0 6H12M6 12V0" stroke="black"/>
+			</g>
+			<defs>
+			    <clipPath id="clip0_2378_12985">
+			    <rect width="12" height="12" fill="white"/>
+			    </clipPath>
+			</defs>
+		</svg>
+		<span class="patrol-sr-only">Quick Add</span>
+	</button>
+</quick-add-popup>

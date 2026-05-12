@@ -1,0 +1,22 @@
+@import '../global/variables';
+@import '../global/functions';
+
+.store-details.grid {
+    gap: $ax16 $ax24;
+    margin-top: $ax24;
+
+    @include media-query($s-down) {
+        gap: $ax16;
+        margin-top: $ax16;
+    }
+
+    .grid__item {
+        width: calc(50% - $ax24 / 2);
+        max-width: calc(50% - $ax24 / 2);
+
+        @include media-query($s-down) {
+            width: 100%;
+            max-width: 100%;
+        }
+    }
+}

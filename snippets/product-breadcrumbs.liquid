@@ -1,0 +1,49 @@
+{% comment %} <div class='product__breadcrumbs color-grey text-body-sm'>
+      <a href="{{ routes.root_url }}" class="color-grey underline-on-hover">Home</a>
+      {% if collection.handle %}
+        /
+        <a href="{{ collection.url }}" class="color-grey underline-on-hover">{{ collection.title }}</a>
+      {% endif %}
+      / {{ product.title }}
+</div> {% endcomment %}
+
+{% if product.title contains "SET SURPRISE" %}
+  <nav class="product__breadcrumbs color-grey text-body-sm" role="navigation">
+    <ul class="product__breadcrumbs--list h5 flex list-unstyled">
+      <li class="product__breadcrumbs--item">
+        <a class="product__breadcrumbs--link color-grey underline-on-hover" href="{{ routes.root_url }}">Home</a>
+      </li>
+      <li class="product__breadcrumbs--item">
+        &nbsp;/&nbsp;<a class="product__breadcrumbs--link color-grey underline-on-hover tt-capitalize" href="{{ "https://setactive.co/pages/set-surprise" }}">SET Surprise</a>
+      </li>
+    </ul>
+  </nav>
+{% else %}
+  <nav class="product__breadcrumbs color-grey text-body-sm" role="navigation">
+    {% for tag in product.tags %}
+      {% if tag contains "fabriccollection" %}
+        {% assign fabri_collection = tag | split: "=" %}
+        {% assign fabri_collection = fabri_collection[1] | replace: "{", "" | replace: "}", "" %}
+      {% endif %}
+      {% if tag contains "stylecollection" %}
+        {% assign style_collection = tag | split: "=" %}
+        {% assign style_collection = style_collection[1] | replace: "{", "" | replace: "}", "" %}
+      {% endif %}
+    {% endfor %}
+    <ul class="product__breadcrumbs--list color-grey text-body-sm list-unstyled flex">
+      <li class="product__breadcrumbs--item">
+        <a class="product__breadcrumbs--link color-grey underline-on-hover" href="{{ routes.root_url }}">Home</a>
+      </li>
+      {% if fabri_collection %}
+        <li class="product__breadcrumbs--item">
+          &nbsp;/&nbsp;<a class="product__breadcrumbs--link color-grey underline-on-hover tt-capitalize" href="{{ collections[fabri_collection].url }}">{{ collections[fabri_collection].title | downcase }}</a>
+        </li>
+      {% endif %}
+      {% if style_collection %}
+        <li class="product__breadcrumbs--item">
+          &nbsp;/&nbsp;<a class="product__breadcrumbs--link color-grey underline-on-hover tt-capitalize" href="{{ collections[style_collection].url }}">{{ collections[style_collection].title | downcase }}</a>
+        </li>
+      {% endif %}
+    </ul>
+  </nav>
+{% endif %}

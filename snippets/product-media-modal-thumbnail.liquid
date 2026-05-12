@@ -1,0 +1,17 @@
+{% liquid
+
+    if media.media_type == 'video' or media.media_type == 'external_video'
+        assign image = media.preview_image
+    else
+        assign image = media
+    endif
+
+    if variant_image
+      assign media_class = 'global-media-settings product__media-item--variant'
+    else
+      assign media_class = 'global-media-settings'
+    endif
+    assign custom_attributes = 'data-media-id="' | append: media.id | append: '"'
+
+    render 'ucoast-media', media: image, custom_attributes: custom_attributes, wrapper_class: media_class, starting_width: '50'
+%}

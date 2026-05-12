@@ -1,0 +1,30 @@
+<style>
+    #shopify-section-{{ section.id }} {
+      padding: 0 {% render 'ucoast-ax', value: 24 %};
+    }
+
+    @media (max-width: 767px) {
+      #shopify-section-{{ section.id }} {
+        padding: 0 {% render 'ucoast-ax', value: 16 %};
+      }
+    }
+
+    #shopify-section-{{ section.id }} > * {
+      border-radius: var(--tb-radius);
+      overflow: hidden;
+    }
+
+    #shopify-section-{{ section.id }}.announcement-bar-section {
+      padding: {% render 'ucoast-ax', value: 16 %} {% render 'ucoast-ax', value: 24 %} 0;
+    }
+
+    @media (max-width: 767px) {
+      #shopify-section-{{ section.id }}.announcement-bar-section {
+        padding: {% render 'ucoast-ax', value: 16 %} {% render 'ucoast-ax', value: 16 %} 0;
+      }
+    }
+
+    #shopify-section-{{ section.id }}.announcement-bar-section > * {
+      border-radius: calc(var(--tb-radius) / 2);
+    }
+</style>

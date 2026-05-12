@@ -1,0 +1,206 @@
+@import '../global/variables';
+@import '../global/functions';
+
+.product-popup-modal {
+  box-sizing: border-box;
+  opacity: 0;
+  visibility: hidden;
+  z-index: -1;
+  overflow: auto;
+  position: fixed;
+
+  @include media-query($m-down) {
+    background: rgba(#{$schemaColorForeground}, 0.2);
+    height: 100dvh;
+    top: 0;
+  }
+}
+
+.product-popup-modal[open] {
+  opacity: 1;
+  visibility: visible;
+  z-index: 1002;
+  background-color: #{$schemaColorOverlayBackground};
+}
+
+.product-popup-modal__content {
+  border: $ax1 solid rgb(#{$schemaColorForeground});
+
+  @include media-query($m-down) {
+    border-radius: #{$popupCornerRadius};
+    background-color: rgb(#{$schemaColorBackground});
+    overflow: auto;
+    height: auto;
+    left: 50%;
+    top: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    margin-top: 0;
+    margin-bottom: 0;
+    width: calc(100vw - #{$ax40});
+    padding: $ax50 $ax20 $ax30;
+    border-style: solid;
+    border-width: #{$popupBorderWidth};
+    box-shadow: $comboPopupContentShadow;
+
+    h2 {
+      margin-top: 0;
+    }
+  }
+
+  @include media-query($m-up) {
+    background-color: rgb(#{$schemaColorBackground});
+    height: calc(100% - #{ax(60)});
+    width: calc(100% - #{ax(60)});
+    left: $ax30;
+    top: $ax30;
+    padding: $ax30;
+    display: flex;
+    align-items: center;
+  }
+}
+
+.product-popup-modal__content.focused {
+  box-shadow: $comboBoxShadow2, $comboPopupShadow;
+}
+
+.product-popup-modal__content:focus-visible {
+  box-shadow: $comboBoxShadow2, $comboPopupShadow;
+}
+
+.product-popup-modal__content img {
+  max-width: 100%;
+}
+
+.product-popup-modal__opener {
+  display: inline-block;
+}
+
+.product-popup-modal__button {
+  padding-left: 0;
+}
+
+.product-popup-modal__content-info {}
+
+.product-popup-modal__content-info>* {
+  height: auto;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 100%;
+  width: 100%;
+}
+
+.product-popup-modal__toggle {
+  background-color: rgb(#{$schemaColorBackground});
+  color: rgba(#{$schemaColorForeground}, 1);
+  cursor: pointer;
+  padding: #{$ax24};
+  top: 0;
+  right: 0;
+  position: absolute;
+  border: none;
+
+  svg {
+    width: $ax9;
+    height: auto;
+    margin: 0;
+  }
+}
+
+.product-popup-modal__toggle:hover {
+  color: rgba(#{$schemaColorForeground}, 0.75);
+}
+
+.product-popup-modal--waitlist {
+  .product-popup-modal__content {
+    width: ax(442);
+    max-width: calc(100% - $ax32);
+    padding: 0;
+    margin: 0;
+    height: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    flex-direction: column;
+    border: none;
+
+    @include media-query($s-down) {
+      max-width: 100%;
+      top: auto;
+      bottom: 0;
+      transform: unset;
+      left: 0;
+      width: 100%;
+    }
+
+    .product-popup-modal__content-header {
+      padding: $ax16;
+      border-bottom: $ax1 solid rgb(#{$schemaColorShadow});
+      width: 100%;
+
+      .product-popup-modal__toggle {
+        width: $ax20;
+        height: $ax20;
+        padding: 0;
+        background-color: transparent;
+        border: none;
+        cursor: pointer;
+        color: rgb(#{$schemaColorForeground});
+        position: static;
+
+        .icon {
+          width: $ax20;
+          height: $ax20;
+        }
+
+      }
+    }
+
+    .product-popup-modal__content-info {
+      padding: $ax24 0 0;
+
+      h2,
+      p,
+      .field {
+        margin-bottom: $ax16;
+        padding: 0 $ax16;
+      }
+
+      h2 {
+        margin-bottom: $ax5;
+      }
+
+      .field__input {
+        border: #{$ax1} solid rgb(#{$schemaColorSecondaryButtonBorder});
+        padding: $ax12 $ax16;
+        margin: 0;
+        font-size: $ax16;
+        line-height: $ax24;
+        border-radius: $ax24;
+
+        &::placeholder {
+          color: rgb(#{$schemaColorSecondaryButtonBorder});
+        }
+      }
+
+      .waitlist__button {
+        margin: 0;
+      }
+    }
+
+    .product-popup-modal__content-footer {
+      border-top: $ax1 solid rgb(#{$schemaColorSecondaryButtonBorder});
+      padding: $ax24 $ax16;
+    }
+  }
+}
+
+@include media-query($s-down) {
+  .product-popup-modal--waitlist .product-popup-modal__content {
+    transform: translateY(100%);
+    transition: transform var(--duration-default) ease,visibility var(--duration-default) ease;
+  }
+  .product-popup-modal--waitlist[open] .product-popup-modal__content {
+    transform: translateY(0);
+  }
+}

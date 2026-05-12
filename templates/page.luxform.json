@@ -1,0 +1,536 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "rich_text_Xn7L6e": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_wgX6cY": {
+          "type": "heading",
+          "settings": {
+            "heading": "<strong>Meet Luxform®</strong>",
+            "heading_size": "h1",
+            "subheading": false
+          }
+        },
+        "text_qjAVjc": {
+          "type": "text",
+          "settings": {
+            "text": "<p>An exercise in luxury. </p>"
+          }
+        },
+        "button_TKiyrX": {
+          "type": "button",
+          "settings": {
+            "button_label": "This Way to Luxury",
+            "button_link": "shopify://collections/luxform",
+            "button_style": "button--primary"
+          }
+        }
+      },
+      "block_order": [
+        "heading_wgX6cY",
+        "text_qjAVjc",
+        "button_TKiyrX"
+      ],
+      "disabled": true,
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "full_width": true,
+        "space_above": 4,
+        "mobile_space_above": -1
+      }
+    },
+    "hero_7VB4AD": {
+      "type": "hero",
+      "blocks": {
+        "media_UJy7QG": {
+          "type": "media",
+          "settings": {
+            "ceontent_position": "align-center justify-center",
+            "wrap_width": 700,
+            "mobile_wrap_percent": 100,
+            "eyebrow": "",
+            "title": "<strong>Meet Luxform®</strong>",
+            "heading_size": "h1",
+            "text": "An exercise in luxury.",
+            "bottom_description": false,
+            "timer_label": "",
+            "button_label": "Shop Now",
+            "button_link": "shopify://collections/luxform",
+            "button_style_secondary": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false,
+            "button_at_bottom": false,
+            "image": "shopify://shop_images/luxform_education_page_2590c929-0e83-41cb-99d3-82b608bb1469.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": false,
+            "image_overlay_opacity": 36,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "media_UJy7QG"
+      ],
+      "name": "Hero",
+      "settings": {
+        "color_scheme": "scheme-2557bd81-e4bb-4cd9-801c-7cfbd40c972c",
+        "rounded": true,
+        "height": "medium",
+        "height_mobile": "medium",
+        "slider_visual": "dots progress",
+        "auto_rotate": false,
+        "pause_on_hover": false,
+        "change_slides_speed": 5,
+        "image_behavior": "none",
+        "accessibility_info": "Slideshow about our brand",
+        "space_above": 2,
+        "mobile_space_above": -1
+      }
+    },
+    "fabric_banner_ra7QUV": {
+      "type": "fabric-banner",
+      "disabled": true,
+      "settings": {
+        "title": "<strong>Meet Luxform®</strong>",
+        "heading_size": "h1",
+        "text": "<p>An exercise in luxury.</p>",
+        "image": "shopify://shop_images/fabric_guide.png"
+      }
+    },
+    "fabric_columns_Y3DFr8": {
+      "type": "fabric-columns",
+      "blocks": {
+        "spec_gyeiQF": {
+          "type": "spec",
+          "settings": {
+            "color_scheme": "background-2",
+            "title": "<strong>Details</strong>",
+            "heading_size": "h3",
+            "description": "<p>Our most luxurious and smoothing fabric with medium/high compression.</p>",
+            "first_slider_title": "Performance",
+            "first_slider_label_1": "Compression",
+            "first_slider_1": 4,
+            "first_slider_label_2": "Breathability",
+            "first_slider_2": 2,
+            "first_slider_label_3": "Weight",
+            "first_slider_3": 4,
+            "second_slider_title": "Activity",
+            "second_slider_label_1": "Cardio",
+            "second_slider_1": 4,
+            "second_slider_label_2": "Pilates",
+            "second_slider_2": 4,
+            "second_slider_label_3": "Barre",
+            "second_slider_3": 5
+          }
+        },
+        "image_Gfaexj": {
+          "type": "image",
+          "settings": {
+            "title": "<strong>Feels like</strong>",
+            "heading_size": "h3",
+            "description": "<p>A perfectly slicked back bun.</p>",
+            "image": "shopify://shop_images/luxform_3.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "image_nyJyeP": {
+          "type": "image",
+          "settings": {
+            "title": "<strong>Looks like</strong>",
+            "heading_size": "h3",
+            "description": "<p>You can do literally anything and look good doing it.</p>",
+            "image": "shopify://shop_images/luxform_2.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "image_aUTtpc": {
+          "type": "image",
+          "settings": {
+            "title": "<strong>We love it for</strong>",
+            "heading_size": "h3",
+            "description": "<p>Pilates, yoga, barre, sculpt classes, cardio or styled athleisure looks.</p>",
+            "image": "shopify://shop_images/luxform_1.png",
+            "x_position_desktop": 64,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "spec_gyeiQF",
+        "image_Gfaexj",
+        "image_nyJyeP",
+        "image_aUTtpc"
+      ],
+      "name": "Luxform®",
+      "settings": {
+        "color_scheme": "",
+        "rounded": false,
+        "title": "{{ metaobjects.fabrics.luxform.display_name.value }}",
+        "heading_size": "h2",
+        "description": "<p>{{ metaobjects.fabrics.luxform.display_name.value }}</p>",
+        "enable_scrollbar": false,
+        "space_above": 4,
+        "mobile_space_above": -1
+      }
+    },
+    "multicolumn_nmcA8w": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_wcXyiU": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "luxform",
+            "subtitle": "",
+            "title": "Lux Stitch Bra",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/SA-25-WR012__LUXSTITCHBRA__Onyx_0006.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_JEbB4N": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "luxform",
+            "subtitle": "",
+            "title": "Lux Bolero",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/SA-25-WR014__LUXBOLERO__Onyx_0023.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_48f8et": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "luxform",
+            "subtitle": "",
+            "title": "Lux High-Rise Leggings",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/SA-25-WR006__LUXHIGH-RISELEGGINGS__ONyx_0027.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_iB9gk9": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "luxform",
+            "subtitle": "",
+            "title": "Lux Stitch Bra",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/SA-25-WR012__LUXSTITCHBRA__Ruby_0011.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_hWqxaN": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "luxform",
+            "subtitle": "",
+            "title": "Lux Bolero",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/SA-25-WR014__LUXBOLERO__Ruby_0019.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_VhDgPQ": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "luxform",
+            "subtitle": "",
+            "title": "Lux High-Rise Leggings",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/SA-25-WR006__LUXHIGH-RISELEGGINGS__Ruby_0029.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "column_wcXyiU",
+        "column_JEbB4N",
+        "column_48f8et",
+        "column_iB9gk9",
+        "column_hWqxaN",
+        "column_VhDgPQ"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "rounded": false,
+        "title": "<strong>Shop Luxform®</strong>",
+        "heading_size": "h3",
+        "image_width": "full",
+        "image_ratio": "portrait",
+        "columns_desktop": 6,
+        "swipe_on_desktop": false,
+        "column_alignment": "left",
+        "content_overlay": false,
+        "enable_hover": false,
+        "content_position": "center",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "enable_scrollbar": false,
+        "space_above": 2,
+        "mobile_space_above": -1
+      }
+    },
+    "multicolumn_tiDPgh": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_BKULta": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "<strong>Bras + Tops</strong>",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/homepage_column_2_active_bras_tops_-1_044ec3ee-c58b-481f-9e88-6c408022dc20.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_Anixbh": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "<strong>Bottoms</strong>",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/homepage_column_2_active_bottoms_-1_6c316490-78f6-4d24-9758-044e4e1b119e.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "column_BKULta",
+        "column_Anixbh"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "color_scheme": "scheme-2557bd81-e4bb-4cd9-801c-7cfbd40c972c",
+        "rounded": true,
+        "title": "",
+        "heading_size": "subheading",
+        "image_width": "full",
+        "image_ratio": "square",
+        "columns_desktop": 2,
+        "swipe_on_desktop": false,
+        "column_alignment": "center",
+        "content_overlay": true,
+        "enable_hover": false,
+        "content_position": "bottom",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "enable_scrollbar": false,
+        "space_above": 2,
+        "mobile_space_above": -1
+      }
+    },
+    "press_logos_hcyWMX": {
+      "type": "press-logos",
+      "blocks": {
+        "item_YtaDhy": {
+          "type": "item",
+          "settings": {
+            "title": "",
+            "text": "<p>\"Luxform® has exceeded all expectations! The material is buttery soft while maintaining quality to be breathable and most importantly, comfortable!\"</p>",
+            "icon": "shopify://shop_images/heart-icon-thats-just-a-simple-black-outline.png",
+            "logo_size": 140
+          }
+        },
+        "item_heQLcV": {
+          "type": "item",
+          "settings": {
+            "title": "",
+            "text": "<p>\"The most comfortable workout set I have tried on. Luxform® has the perfect amount of stretch and silkiness.\"</p>",
+            "icon": "shopify://shop_images/heart-icon-thats-just-a-simple-black-outline.png",
+            "logo_size": 140
+          }
+        },
+        "item_hyFjfj": {
+          "type": "item",
+          "settings": {
+            "title": "",
+            "text": "<p>\"I think Luxform® offers the perfect balance of support and flexibility, making it versatile for both high-intensity workouts and casual wear.\"</p>",
+            "icon": "shopify://shop_images/heart-icon-thats-just-a-simple-black-outline.png",
+            "logo_size": 140
+          }
+        },
+        "item_FpMDaW": {
+          "type": "item",
+          "settings": {
+            "title": "",
+            "text": "<p>\"I love the way Luxform® snatches me in but in a comfortable manner. IT's the perfect thickness for Pilates, not too thin or thick. The most flattering set I've gotten.\"</p>",
+            "icon": "shopify://shop_images/heart-icon-thats-just-a-simple-black-outline.png",
+            "logo_size": 140
+          }
+        },
+        "item_kL6BfD": {
+          "type": "item",
+          "settings": {
+            "title": "",
+            "text": "<p>\"Luxform® strikes the perfect alance between comfort and performance; it feels snatched and athletic while still being cozy enough to wear to class or while running errands.\"</p>",
+            "icon": "shopify://shop_images/heart-icon-thats-just-a-simple-black-outline.png",
+            "logo_size": 140
+          }
+        },
+        "item_dn7jwC": {
+          "type": "item",
+          "settings": {
+            "title": "",
+            "text": "",
+            "logo_size": 140
+          }
+        }
+      },
+      "block_order": [
+        "item_YtaDhy",
+        "item_heQLcV",
+        "item_hyFjfj",
+        "item_FpMDaW",
+        "item_kL6BfD",
+        "item_dn7jwC"
+      ],
+      "name": "Press Logos",
+      "settings": {
+        "color_scheme": "",
+        "title": "THE REVIEWS ARE IN",
+        "heading_size": "subheading",
+        "space_above": 2,
+        "mobile_space_above": -1
+      }
+    }
+  },
+  "order": [
+    "rich_text_Xn7L6e",
+    "hero_7VB4AD",
+    "fabric_banner_ra7QUV",
+    "fabric_columns_Y3DFr8",
+    "multicolumn_nmcA8w",
+    "multicolumn_tiDPgh",
+    "press_logos_hcyWMX"
+  ]
+}

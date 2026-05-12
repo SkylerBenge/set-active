@@ -1,0 +1,1535 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "fabric_banner_ra7QUV": {
+      "type": "fabric-banner",
+      "blocks": {
+        "button_wDExTR": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "button_label": "Sculptflex®",
+            "button_link": "{{ metaobjects.fabrics.sculptflex.display_name.value }}",
+            "button_style": "button--secondary"
+          }
+        },
+        "button_B9iQJe": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "button_label": "Formcloud®",
+            "button_link": "Formcloud®",
+            "button_style": "button--secondary"
+          }
+        },
+        "button_G3F6zj": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "button_label": "Sportbody®",
+            "button_link": "Sportbody®",
+            "button_style": "button--secondary"
+          }
+        },
+        "button_LgbDLT": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "button_label": "Airluxe",
+            "button_link": "Airluxe",
+            "button_style": "button--secondary"
+          }
+        },
+        "button_gP7xMN": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "button_label": "Airluxe™",
+            "button_link": "Airluxe™",
+            "button_style": "button--secondary"
+          }
+        },
+        "button_aU3bfW": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "button_label": "Other Fabrics",
+            "button_link": "Other Fabrics",
+            "button_style": "button--secondary"
+          }
+        }
+      },
+      "block_order": [
+        "button_wDExTR",
+        "button_B9iQJe",
+        "button_G3F6zj",
+        "button_LgbDLT",
+        "button_gP7xMN",
+        "button_aU3bfW"
+      ],
+      "settings": {
+        "title": "<strong>Fabric Guide</strong>",
+        "heading_size": "h3",
+        "text": "<p>From getting active, to actively chilling on the couch. Our activewear goes there.</p>",
+        "image": "shopify://shop_images/20260319_SET_ACTIVE_13691_FORMCLOUD_WEB.jpg"
+      }
+    },
+    "fabric_columns_NzbYBw": {
+      "type": "fabric-columns",
+      "blocks": {
+        "spec_Q48jze": {
+          "type": "spec",
+          "settings": {
+            "color_scheme": "background-2",
+            "title": "<strong>Details</strong>",
+            "heading_size": "h3",
+            "description": "<p>Our most luxurious and smoothing fabric with medium/high compression.</p>",
+            "first_slider_title": "Performance",
+            "first_slider_label_1": "Compression",
+            "first_slider_1": 4,
+            "first_slider_label_2": "Breathability",
+            "first_slider_2": 2,
+            "first_slider_label_3": "Weight",
+            "first_slider_3": 3,
+            "second_slider_title": "Activity",
+            "second_slider_label_1": "Barre",
+            "second_slider_1": 4,
+            "second_slider_label_2": "Sculpt Class",
+            "second_slider_2": 5,
+            "second_slider_label_3": "Strength Training",
+            "second_slider_3": 3
+          }
+        },
+        "image_qd8BCX": {
+          "type": "image",
+          "settings": {
+            "title": "<strong>Feels like</strong>",
+            "heading_size": "h3",
+            "description": "<p>A perfectly slicked back bun (you got on the first try).</p>",
+            "video": "shopify://files/videos/Kayla Web Finals01972132.mp4",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "image_UkWYFd": {
+          "type": "image",
+          "settings": {
+            "title": "<strong>Looks like</strong>",
+            "heading_size": "h3",
+            "description": "<p>You can do literally anything and look good doing it.</p>",
+            "video": "shopify://files/videos/Lux5.mp4",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "image_m3xeFa": {
+          "type": "image",
+          "settings": {
+            "title": "<strong>We love it for</strong>",
+            "heading_size": "h3",
+            "description": "<p>Pilates, yoga, barre, sculpt classes, cardio or styled athleisure looks.</p>",
+            "video": "shopify://files/videos/Lux3.mp4",
+            "x_position_desktop": 64,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "spec_Q48jze",
+        "image_qd8BCX",
+        "image_UkWYFd",
+        "image_m3xeFa"
+      ],
+      "name": "Luxform®",
+      "settings": {
+        "color_scheme": "",
+        "rounded": false,
+        "title": "{{ metaobjects.fabrics.luxform.display_name.value }}",
+        "heading_size": "h2",
+        "description": "",
+        "enable_scrollbar": false,
+        "space_above": 4,
+        "mobile_space_above": -1
+      }
+    },
+    "multicolumn_34QTX8": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_CYgDA6": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "luxform",
+            "subtitle": "",
+            "title": "Lux Rise Bra",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/SA-25-WR016A_Lux_Rise_Bra_Black_Front_0018_WEB_4cd8ee97-3de5-4a4c-b1e1-a670aeaff01d.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_gC4e6U": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "luxform",
+            "subtitle": "",
+            "title": "Lux High-Rise Leggings",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/SA-25-WR006__LUXHIGH-RISELEGGINGS__ONyx_0027.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_hU7qky": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "luxform",
+            "subtitle": "",
+            "title": "Lux Studio Tank",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/SA-25-WR025A_Lux_Studio_Tank_Black_Front_0062_WEB_5ddcd558-d740-40bd-ba55-6632654d52f1.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_AENKfV": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "luxform",
+            "subtitle": "",
+            "title": "Lux Shorts",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/SA-25-WR004_LUX_SHORTS_Onyx_Front_0136_693b8018-ace7-4654-8701-d3076f2259d7.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_pGdBNh": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "luxform",
+            "subtitle": "",
+            "title": "Lux Gym Bra",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/SA-25-WR020_Lux_Gym_Bra_Black_Front_0028_WEB_b3ba875b-be1a-4826-a425-19d5007f9506.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_pTXW6B": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "luxform",
+            "subtitle": "",
+            "title": "Lux Straight High-Rise Leggings",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/SA-25-WR023_LUX_STRAIGHT_HIGH-RISE_LEGGINGS_Onyx_Front_0158_91dd57a0-9284-448b-aa5e-c447534e8375.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "column_CYgDA6",
+        "column_gC4e6U",
+        "column_hU7qky",
+        "column_AENKfV",
+        "column_pGdBNh",
+        "column_pTXW6B"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "rounded": false,
+        "title": "<strong>Shop Luxform®</strong>",
+        "heading_size": "h3",
+        "image_width": "full",
+        "image_ratio": "portrait",
+        "columns_desktop": 6,
+        "swipe_on_desktop": false,
+        "column_alignment": "left",
+        "content_overlay": false,
+        "enable_hover": false,
+        "content_position": "center",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "enable_scrollbar": false,
+        "space_above": 2,
+        "mobile_space_above": -1
+      }
+    },
+    "fabric_columns_X7nmqa": {
+      "type": "fabric-columns",
+      "blocks": {
+        "spec_xRk9Ak": {
+          "type": "spec",
+          "settings": {
+            "color_scheme": "background-2",
+            "title": "<strong>Details</strong>",
+            "heading_size": "h3",
+            "description": "<p>Our buttery-soft, lightly brushed fabric with medium compression.</p>",
+            "first_slider_title": "Performance",
+            "first_slider_label_1": "Compression",
+            "first_slider_1": 2,
+            "first_slider_label_2": "Breathability",
+            "first_slider_2": 1,
+            "first_slider_label_3": "Weight",
+            "first_slider_3": 4,
+            "second_slider_title": "Activity",
+            "second_slider_label_1": "Pilates",
+            "second_slider_1": 5,
+            "second_slider_label_2": "Low-Impact Strength",
+            "second_slider_2": 3,
+            "second_slider_label_3": "Travel & Errands",
+            "second_slider_3": 4
+          }
+        },
+        "image_bQbQXH": {
+          "type": "image",
+          "settings": {
+            "title": "<strong>Feels like</strong>",
+            "heading_size": "h3",
+            "description": "<p>Smoooooth as butter.</p>",
+            "video": "shopify://files/videos/Formcloud1.mp4",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "image_hUkiLR": {
+          "type": "image",
+          "settings": {
+            "title": "<strong>Looks like</strong>",
+            "heading_size": "h3",
+            "description": "<p>You could walk to grab coffee, hit pilates, then cozy up on the couch and forget you're still in activewear. </p>",
+            "video": "shopify://files/videos/Formcloud3.mp4",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "image_DJkNKx": {
+          "type": "image",
+          "settings": {
+            "title": "<strong>We love it for</strong>",
+            "heading_size": "h3",
+            "description": "<p>Literally everything.</p>",
+            "video": "shopify://files/videos/Formcloud5.mp4",
+            "x_position_desktop": 64,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "spec_xRk9Ak",
+        "image_bQbQXH",
+        "image_hUkiLR",
+        "image_DJkNKx"
+      ],
+      "name": "Formcloud®",
+      "settings": {
+        "color_scheme": "",
+        "rounded": false,
+        "title": "<strong>{{ metaobjects.fabrics.formcloud.display_name.value }}</strong>",
+        "heading_size": "h2",
+        "description": "<p>{{ metaobjects.fabrics.formcloud.short_description.value }}</p>",
+        "enable_scrollbar": false,
+        "space_above": 4,
+        "mobile_space_above": -1
+      }
+    },
+    "multicolumn_fiDApz": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_KYm9MG": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "formcloud",
+            "subtitle": "",
+            "title": "Cloud Tribute Tank",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/SA-26-UFC023A_CLOUD_TRIBUTE_TANK_Onyx_Front_0054_ec5a80d1-cb57-451e-83e2-7c226ed3a28f.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_Rp4tqh": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "formcloud",
+            "subtitle": "",
+            "title": "Cloud Shorts",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/CLOUD-ONYX-SHORTS.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_xzDTKp": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "formcloud",
+            "subtitle": "",
+            "title": "Cloud Move Bra",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/SA-25-UFC020_Cloud_Move_Bra_Black_Front_0015_WEB_69381d5a-f270-4b2d-9619-7ac941433b9b.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_dPj9di": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "formcloud",
+            "subtitle": "",
+            "title": "Cloud Straight High-Rise Leggings",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/SA-25-WR023_LUX_STRAIGHT_HIGH-RISE_LEGGINGS_Onyx_Front_0158_91dd57a0-9284-448b-aa5e-c447534e8375.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_aR4gj9": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "formcloud",
+            "subtitle": "",
+            "title": "Cloud Training Bra",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/SA-25-UFC002_Cloud_Training_Bra_Black_Front_0008_WEB_01f63ea5-d587-4d50-9646-a208b189e575.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_qcpKxz": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "formcloud",
+            "subtitle": "",
+            "title": "Cloud High-Rise Leggings",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/CLOUD-ONYX-HIGH_RISE_LEGGINGS.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "column_KYm9MG",
+        "column_Rp4tqh",
+        "column_xzDTKp",
+        "column_dPj9di",
+        "column_aR4gj9",
+        "column_qcpKxz"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "rounded": false,
+        "title": "<strong>Shop Formcloud®</strong>",
+        "heading_size": "h3",
+        "image_width": "full",
+        "image_ratio": "portrait",
+        "columns_desktop": 6,
+        "swipe_on_desktop": false,
+        "column_alignment": "left",
+        "content_overlay": false,
+        "enable_hover": false,
+        "content_position": "center",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "enable_scrollbar": false,
+        "space_above": 2,
+        "mobile_space_above": -1
+      }
+    },
+    "fabric_columns_D6NV8e": {
+      "type": "fabric-columns",
+      "blocks": {
+        "spec_PQxizR": {
+          "type": "spec",
+          "settings": {
+            "color_scheme": "background-2",
+            "title": "<strong>Details</strong>",
+            "heading_size": "h3",
+            "description": "<p>Our sleek and cooling, advanced performance fabric with medium-high compression.</p>",
+            "first_slider_title": "Performance",
+            "first_slider_label_1": "Compression",
+            "first_slider_1": 3,
+            "first_slider_label_2": "Breathability",
+            "first_slider_2": 3,
+            "first_slider_label_3": "Weight",
+            "first_slider_3": 2,
+            "second_slider_title": "Activity",
+            "second_slider_label_1": "Cardio",
+            "second_slider_1": 4,
+            "second_slider_label_2": "Spin",
+            "second_slider_2": 5,
+            "second_slider_label_3": "Heated Workout",
+            "second_slider_3": 3
+          }
+        },
+        "image_mQ4bcj": {
+          "type": "image",
+          "settings": {
+            "title": "<strong>Feels like</strong>",
+            "heading_size": "h3",
+            "description": "<p>A cool, misty ocean breeze on a warm day.</p>",
+            "video": "shopify://files/videos/Kayla Web Finals02033406.mp4",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "image_eyX8gA": {
+          "type": "image",
+          "settings": {
+            "title": "<strong>Looks like</strong>",
+            "heading_size": "h3",
+            "description": "<p>You're an Olympian. A super chic one.</p>",
+            "video": "shopify://files/videos/Sporty2.mp4",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "image_qD36EC": {
+          "type": "image",
+          "settings": {
+            "title": "<strong>We love it for</strong>",
+            "heading_size": "h3",
+            "description": "<p>Heated workouts, spin, weight training.</p>",
+            "video": "shopify://files/videos/Sporty1.mp4",
+            "x_position_desktop": 64,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "spec_PQxizR",
+        "image_mQ4bcj",
+        "image_eyX8gA",
+        "image_qD36EC"
+      ],
+      "name": "Sportbody®",
+      "settings": {
+        "color_scheme": "",
+        "rounded": false,
+        "title": "<strong>{{ metaobjects.fabrics.sportbody.display_name.value }}</strong>",
+        "heading_size": "h2",
+        "description": "<p>{{ metaobjects.fabrics.sportbody.short_description.value }}</p>",
+        "enable_scrollbar": false,
+        "space_above": 4,
+        "mobile_space_above": -1
+      }
+    },
+    "multicolumn_gLGDWB": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_cH6yzt": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "sportbody",
+            "subtitle": "",
+            "title": "Sporty Scoop Bra",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/SPORTY-ONYX-SCOOP_BRA.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_c7KmRn": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "sportbody",
+            "subtitle": "",
+            "title": "Sporty High-Rise Leggings",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/SA-25-SP199A_Sporty_Leggings_Black_Front_0103.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_VPfrVA": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "sportbody",
+            "subtitle": "",
+            "title": "Sporty Gym Tank",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/SA-26-SP242_SPORTY_GYM_TANK_Onyx_Front_0051_a35e3fad-f3c8-4b47-94f7-893b8fc2958e.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_D79Pqm": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "sportbody",
+            "subtitle": "",
+            "title": "Sporty Shorts",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/SPORTY-ONYX-SHORTS.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_yyXz7f": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "sportbody",
+            "subtitle": "",
+            "title": "Sporty Drill Bra",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/SA-25-SP211_Sporty_Drill_Bra_Black_Front_0059.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_Ber7pV": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "sportbody",
+            "subtitle": "",
+            "title": "Sporty Straight High-Rise Legging",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/SA-26-SP267_SPORTY_STRAIGHT_HIGH-RISE_LEGGINGS_Onyx_Front_0150_b04f86c7-d709-4a64-ac69-6f10eb0fe148.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "column_cH6yzt",
+        "column_c7KmRn",
+        "column_VPfrVA",
+        "column_D79Pqm",
+        "column_yyXz7f",
+        "column_Ber7pV"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "rounded": false,
+        "title": "<strong>Shop Sportbody®</strong>",
+        "heading_size": "h3",
+        "image_width": "full",
+        "image_ratio": "portrait",
+        "columns_desktop": 6,
+        "swipe_on_desktop": false,
+        "column_alignment": "left",
+        "content_overlay": false,
+        "enable_hover": false,
+        "content_position": "center",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "enable_scrollbar": false,
+        "space_above": 2,
+        "mobile_space_above": -1
+      }
+    },
+    "fabric_columns_Y3DFr8": {
+      "type": "fabric-columns",
+      "blocks": {
+        "spec_gyeiQF": {
+          "type": "spec",
+          "settings": {
+            "color_scheme": "background-2",
+            "title": "<strong>Details</strong>",
+            "heading_size": "h3",
+            "description": "<p>Our weightless and breathable, most technical fabric with medium compression, antimicrobial, and UPF 50+ properties.</p>",
+            "first_slider_title": "Performance",
+            "first_slider_label_1": "Compression",
+            "first_slider_1": 3,
+            "first_slider_label_2": "Breathability",
+            "first_slider_2": 4,
+            "first_slider_label_3": "Weight",
+            "first_slider_3": 1,
+            "second_slider_title": "Activity",
+            "second_slider_label_1": "Hot Yoga",
+            "second_slider_1": 5,
+            "second_slider_label_2": "Hiking",
+            "second_slider_2": 4,
+            "second_slider_label_3": "Running",
+            "second_slider_3": 3
+          }
+        },
+        "image_Gfaexj": {
+          "type": "image",
+          "settings": {
+            "title": "<strong>Feels like</strong>",
+            "heading_size": "h3",
+            "description": "<p>Lighter than a feather.</p>",
+            "video": "shopify://files/videos/Breathe1.mp4",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "image_nyJyeP": {
+          "type": "image",
+          "settings": {
+            "title": "<strong>Looks like</strong>",
+            "heading_size": "h3",
+            "description": "<p>Walking into a workout class and everyone thinking you're the instructor. </p>",
+            "video": "shopify://files/videos/Breathe3.mp4",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "image_aUTtpc": {
+          "type": "image",
+          "settings": {
+            "title": "<strong>We love it for</strong>",
+            "heading_size": "h3",
+            "description": "<p>Hiking, pilates, farmers market runs.</p>",
+            "video": "shopify://files/videos/Breathe4.mp4",
+            "x_position_desktop": 64,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "spec_gyeiQF",
+        "image_Gfaexj",
+        "image_nyJyeP",
+        "image_aUTtpc"
+      ],
+      "name": "Breathe",
+      "settings": {
+        "color_scheme": "",
+        "rounded": false,
+        "title": "Breathe",
+        "heading_size": "h2",
+        "description": "",
+        "enable_scrollbar": false,
+        "space_above": 4,
+        "mobile_space_above": -1
+      }
+    },
+    "multicolumn_nmcA8w": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_wcXyiU": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "breathe",
+            "subtitle": "",
+            "title": "Breathe Scoop Bra",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/BREATHE-ONYX-SCOOP_BRA_b1fcbe10-723e-472a-9ee3-1bc9bb24dd40.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_cDXz9y": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "breathe",
+            "subtitle": "",
+            "title": "Breathe High-Rise Leggings",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/BREATHE-ONYX-HIGH_RISE_LEGGINGS.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_qwzdPp": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "breathe",
+            "subtitle": "",
+            "title": "Breathe Base Bra",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/SA-24-BT004_Breathe_Base_Bra_Black_Front_0033.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_pLHimi": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "breathe",
+            "subtitle": "",
+            "title": "Breathe Shorts",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/BREATHE-ONYX-MINI_SHORTS.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_48f8et": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "breathe",
+            "subtitle": "",
+            "title": "Breathe Under Bra",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/SA-25-BT059_BREATHE_UNDER_BRA_Onyx_Front_0058_fb2a1260-4acd-43a6-9115-415c65375397.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_JEbB4N": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "breathe",
+            "subtitle": "",
+            "title": "Breathe Straight High-Rise Leggings",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/SA-25-BT071_BREATHE_STRAIGHT_HIGH-RISE_LEGGINGS_Onyx_Front_0162_032832b6-d1a2-49b8-9da6-051d2448dd3e.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "column_wcXyiU",
+        "column_cDXz9y",
+        "column_qwzdPp",
+        "column_pLHimi",
+        "column_48f8et",
+        "column_JEbB4N"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "rounded": false,
+        "title": "<strong>Shop Breathe</strong>",
+        "heading_size": "h3",
+        "image_width": "full",
+        "image_ratio": "portrait",
+        "columns_desktop": 6,
+        "swipe_on_desktop": false,
+        "column_alignment": "left",
+        "content_overlay": false,
+        "enable_hover": false,
+        "content_position": "center",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "enable_scrollbar": false,
+        "space_above": 2,
+        "mobile_space_above": -1
+      }
+    },
+    "fabric_columns_a8rQjg": {
+      "type": "fabric-columns",
+      "blocks": {
+        "spec_rqcFth": {
+          "type": "spec",
+          "settings": {
+            "color_scheme": "background-2",
+            "title": "<strong>Details</strong>",
+            "heading_size": "h3",
+            "description": "<p>Our highest compression, seamless and sculpting ribbed fabric.</p>",
+            "first_slider_title": "Performance",
+            "first_slider_label_1": "Compression",
+            "first_slider_1": 5,
+            "first_slider_label_2": "Breathability",
+            "first_slider_2": 3,
+            "first_slider_label_3": "Weight",
+            "first_slider_3": 5,
+            "second_slider_title": "Activity",
+            "second_slider_label_1": "HIIT",
+            "second_slider_1": 4,
+            "second_slider_label_2": "Cardio",
+            "second_slider_2": 3,
+            "second_slider_label_3": "Hiking",
+            "second_slider_3": 3
+          }
+        },
+        "image_CDGpMK": {
+          "type": "image",
+          "settings": {
+            "title": "<strong>Feels like</strong>",
+            "heading_size": "h3",
+            "description": "<p>The definition of snatched.</p>",
+            "video": "shopify://files/videos/Fabric Guide Higher Res00956698.mp4",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "image_DBVyAt": {
+          "type": "image",
+          "settings": {
+            "title": "<strong>Looks like</strong>",
+            "heading_size": "h3",
+            "description": "<p>You’re about to lift heavy and feel good doing it.</p>",
+            "video": "shopify://files/videos/sculpt.mp4",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "image_FgRJj6": {
+          "type": "image",
+          "settings": {
+            "title": "<strong>We love it for</strong>",
+            "heading_size": "h3",
+            "description": "<p>HIIT and cardio.</p>",
+            "image": "shopify://shop_images/SET-ACTIVE-MAY-71.jpg",
+            "video": "shopify://files/videos/Fabric Guide Higher Res00961767.mp4",
+            "x_position_desktop": 64,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "spec_rqcFth",
+        "image_CDGpMK",
+        "image_DBVyAt",
+        "image_FgRJj6"
+      ],
+      "disabled": true,
+      "name": "Sculptflex®",
+      "settings": {
+        "color_scheme": "",
+        "rounded": false,
+        "title": "<strong>{{ metaobjects.fabrics.sculptflex.display_name.value }}</strong>",
+        "heading_size": "h2",
+        "description": "<p>{{ metaobjects.fabrics.sculptflex.short_description.value }}</p>",
+        "enable_scrollbar": false,
+        "space_above": 4,
+        "mobile_space_above": -1
+      }
+    },
+    "multicolumn_FWi3EA": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_Ut8mRx": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "sculptflex",
+            "subtitle": "",
+            "title": "Power Hold Bra",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/POWER-ONYX-HOLD_BRA.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_wVTJ6K": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "sculptflex",
+            "subtitle": "",
+            "title": "Power Leggings",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/POWER-ONYX-HIGH_RISE_LEGGINGS.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_CJzVfX": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "sculptflex",
+            "subtitle": "",
+            "title": "Power Racer Bra",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/POWER-ONYX-RACER_BRA.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_VQbLWg": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "sculptflex",
+            "subtitle": "",
+            "title": "Power Shorts",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/POWER-ONYX-SHORTS.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_fywiFz": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "sculptflex",
+            "subtitle": "",
+            "title": "Power Hold Bra",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/POWER-ESPRESSO-HOLD_BRA.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_VGEBPm": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "sculptflex",
+            "subtitle": "",
+            "title": "Power Leggings",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/POWER-ESPRESSO-HIGH_RISE_LEGGINGS.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "column_Ut8mRx",
+        "column_wVTJ6K",
+        "column_CJzVfX",
+        "column_VQbLWg",
+        "column_fywiFz",
+        "column_VGEBPm"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "rounded": false,
+        "title": "<strong>Shop Sculptflex®</strong>",
+        "heading_size": "h3",
+        "image_width": "full",
+        "image_ratio": "portrait",
+        "columns_desktop": 6,
+        "swipe_on_desktop": false,
+        "column_alignment": "left",
+        "content_overlay": false,
+        "enable_hover": false,
+        "content_position": "center",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "enable_scrollbar": false,
+        "space_above": 2,
+        "mobile_space_above": -1
+      }
+    },
+    "fabric_other_columns_rHC6YP": {
+      "type": "fabric-other-columns",
+      "blocks": {
+        "column_fywkQX": {
+          "type": "column",
+          "settings": {
+            "title": "<strong>Lightweight Sweats</strong>",
+            "heading_size": "h3",
+            "description": "<p>Light as a feather, airy cotton sweats fabric.<br/><br/>Warm enough for winter, breathable enough not to overheat.</p>",
+            "link": "shopify://collections/lightweight-sweats",
+            "first_slider_label": "Breathability",
+            "first_slider_value": 4,
+            "second_slider_label": "Weight",
+            "second_slider_value": 1,
+            "image": "shopify://shop_images/lightweight_sweats_desktop.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 10,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_3NNQ9R": {
+          "type": "column",
+          "settings": {
+            "title": "<strong>Ribbed Modal</strong>",
+            "heading_size": "h3",
+            "description": "<p>Smoothing and stretchy, ribbed modal fabric. <br/><br/>Perfect amount of stretch adds compression without ever feeling too tight.</p>",
+            "link": "shopify://collections/ribbed-modal",
+            "first_slider_label": "Breathability",
+            "first_slider_value": 3,
+            "second_slider_label": "Weight",
+            "second_slider_value": 4,
+            "image": "shopify://shop_images/ribbed_modal_desktop.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 10,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_TqwDTA": {
+          "type": "column",
+          "settings": {
+            "title": "<strong>Classic Cotton</strong>",
+            "heading_size": "h3",
+            "description": "<p>Comfortable, everyday cotton fabric.<br/><br/>Dressed up or down, perfect for daily wear.</p>",
+            "link": "shopify://collections/classic-cotton",
+            "first_slider_label": "Breathability",
+            "first_slider_value": 5,
+            "second_slider_label": "Weight",
+            "second_slider_value": 1,
+            "image": "shopify://shop_images/classic_cotton_desktop.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 10,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_k4Ut4c": {
+          "type": "column",
+          "settings": {
+            "title": "<strong>Heavy Cotton</strong>",
+            "heading_size": "h3",
+            "description": "<p>Soft and substantial, heavyweight cotton fabric.<br/><br/>When you need pants with a little extra “oomph” to ‘em.</p>",
+            "link": "shopify://collections/heavy-cotton",
+            "first_slider_label": "Breathability",
+            "first_slider_value": 3,
+            "second_slider_label": "Weight",
+            "second_slider_value": 4,
+            "image": "shopify://shop_images/heavy_cotton_desktop.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 10,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_73MTnA": {
+          "type": "column",
+          "settings": {
+            "title": "<strong>Socks</strong>",
+            "heading_size": "h3",
+            "description": "<p>Cozy and durable sock fabric with the perfect amount of stretch and snug.<br/><br/>We refuse to wear any other socks.</p>",
+            "link": "shopify://collections/set-socks",
+            "first_slider_label": "Breathability",
+            "first_slider_value": 3,
+            "second_slider_label": "Weight",
+            "second_slider_value": 5,
+            "image": "shopify://shop_images/accessories_desktop.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 10,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "column_fywkQX",
+        "column_3NNQ9R",
+        "column_TqwDTA",
+        "column_k4Ut4c",
+        "column_73MTnA"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "background-2",
+        "rounded": false,
+        "title": "<strong>Our other fabrics</strong>",
+        "heading_size": "h2",
+        "image_ratio": "portrait",
+        "columns_desktop": 4,
+        "swipe_on_desktop": true,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "enable_scrollbar": true,
+        "space_above": 4,
+        "mobile_space_above": -1
+      }
+    }
+  },
+  "order": [
+    "fabric_banner_ra7QUV",
+    "fabric_columns_NzbYBw",
+    "multicolumn_34QTX8",
+    "fabric_columns_X7nmqa",
+    "multicolumn_fiDApz",
+    "fabric_columns_D6NV8e",
+    "multicolumn_gLGDWB",
+    "fabric_columns_Y3DFr8",
+    "multicolumn_nmcA8w",
+    "fabric_columns_a8rQjg",
+    "multicolumn_FWi3EA",
+    "fabric_other_columns_rHC6YP"
+  ]
+}

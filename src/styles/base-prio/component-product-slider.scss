@@ -1,0 +1,238 @@
+@import '../global/variables';
+@import '../global/functions';
+$block: 'product-slider';
+#{$block} {
+	--slide-spacing: #{$ax8};
+	.embla__viewport {
+		overflow: hidden;
+		padding-bottom: $ax1;
+	}
+	.embla__container {
+		backface-visibility: hidden;
+		display: flex;
+		touch-action: pan-y;
+    margin: 0 #{$ax24};
+
+        @include media-query($s-down) {
+            margin: 0 #{$ax8};
+        }
+	}
+	.embla__slide,
+	.grid__item {
+		flex-grow: 1;
+		width: calc(19% - var(--slide-spacing));
+        max-width: calc(19% - var(--slide-spacing));
+		min-width: 0;
+		padding-left: var(--slide-spacing);
+		position: relative;
+        
+        &:first-child {
+            margin-left: calc(var(--slide-spacing)* -1);
+        }
+        
+        @include media-query($s-down) {
+            width: ax(290);
+		    max-width: ax(290);
+            .product-card-wrapper {
+                .card__inner {
+                    .card__media {
+                        overflow: hidden !important;
+                    }
+                }
+            }
+
+            &:first-child {
+                    margin-left: 0;
+                }
+        }
+	}
+
+    @include media-query($s-up) {
+        &[data-desktop-slider="false"] {
+            .embla__container {
+                transform: translate3d(0, 0, 0) !important;
+                column-gap: #{$ax8};
+                -moz-column-gap: #{$ax8};
+                -webkit-column-gap: #{$ax8};
+                row-gap: #{$ax8};
+                -moz-row-gap: #{$ax8};
+                -webkit-row-gap: #{$ax8};
+                flex-wrap: wrap;
+                height: auto !important;
+                margin-right: #{$ax24};
+            }
+
+            .embla__slide,
+	        .grid__item {
+                width: calc(20% - #{$ax7});
+                max-width: calc(20% - #{$ax7});
+                padding-left: 0;
+            }
+        }
+
+        &[data-desktop-slider="false"][data-desktop-show="1"] {
+            .embla__slide,
+	        .grid__item {
+                width: 100%;
+                max-width: 100%;
+            }
+        }
+
+        &[data-desktop-slider="false"][data-desktop-show="2"] {
+            .embla__slide,
+	        .grid__item {
+                width: calc(50% - #{$ax4});
+                max-width: calc(50% - #{$ax4});
+            }
+        }
+
+        &[data-desktop-slider="false"][data-desktop-show="3"] {
+            .embla__slide,
+	        .grid__item {
+                width: calc(33.33% - #{$ax6});
+                max-width: calc(33.33% - #{$ax6});
+            }
+        }
+
+        &[data-desktop-slider="false"][data-desktop-show="4"] {
+            .embla__slide,
+	        .grid__item {
+                width: calc(25% - #{$ax6});
+                max-width: calc(25% - #{$ax6});
+            }
+        }
+
+        &[data-desktop-slider="true"][data-desktop-show="1"] {
+            .embla__slide,
+	        .grid__item {
+                width: 100%;
+                max-width: 100%;
+                padding-left: 0;
+            }
+        }
+
+        &[data-desktop-slider="true"][data-desktop-show="2"] {
+            .embla__slide,
+	        .grid__item {
+                width: calc(50% - var(--slide-spacing));
+                max-width: calc(50% - var(--slide-spacing));
+            }
+        }
+
+        &[data-desktop-slider="true"][data-desktop-show="3"] {
+            .embla__slide,
+	        .grid__item {
+                width: calc(33.33% - var(--slide-spacing));
+                max-width: calc(33.33% - var(--slide-spacing));
+            }
+        }
+
+        &[data-desktop-slider="true"][data-desktop-show="4"] {
+            .embla__slide,
+	        .grid__item {
+                width: calc(24.863% - var(--slide-spacing));
+                max-width: calc(24.863% - var(--slide-spacing));
+            }
+        }
+
+        .embla__dots {
+            display: none;
+        }
+
+        .embla__scrollbar {
+            display: none;
+        }
+    }
+
+    @include media-query($s-down) {
+        &[data-mobile-slider="true"] {
+            display: block;
+
+            &[data-mobile-show="2"] {
+                .embla__slide,
+                .grid__item {
+                    max-width: calc(50% - #{$ax4});
+                    width: calc(50% - #{$ax4});
+                }
+            }
+
+            .embla__dots {
+                display: flex;
+                align-items: center;
+                margin-top: $ax32;
+
+                .embla__dot {
+                    height: $ax2;
+                    background-color: #D6D6D6;
+                    border: none;
+                    border-radius: 0;
+                    padding: 0;
+                    margin: 0;
+
+                    &.embla__dot--selected {
+                        background-color: #000000;
+                    }
+                }
+            }
+
+            .embla__scrollbar {
+                margin-top: $ax32;
+                height: $ax2;
+                background-color: #D6D6D6;
+                width: 100%;
+
+                .embla__scrollbar__track {
+                    width: 100%;
+                    height: 100%;
+
+                    .embla__scrollbar__thumb {
+                        height: 100%;
+                        background-color: #000000;
+                        position: relative;
+                        width: ax(100);
+                        display: block;
+                    }
+                }
+            }
+        }
+
+        &[data-mobile-slider="false"] {
+            .embla__container {
+                transform: translate3d(0, 0, 0) !important;
+                display: flex;
+                height: auto !important;
+                flex-wrap: wrap;
+                column-gap: #{$ax8};
+                -moz-column-gap: #{$ax8};
+                -webkit-column-gap: #{$ax8};
+                row-gap: #{$ax8};
+                -moz-row-gap: #{$ax8};
+                -webkit-row-gap: #{$ax8};
+                margin: 0;
+                padding: 0 #{$ax8};
+            }
+
+            .embla__slide,
+            .grid__item {
+                width: 100%;
+                max-width: 100%;
+                padding: 0;
+            }
+
+            &[data-mobile-show="2"] {
+                .embla__slide,
+                .grid__item {
+                    max-width: calc(50% - #{$ax4});
+                    width: calc(50% - #{$ax4});
+                }
+            }
+
+            .embla__dots {
+                display: none;
+            }
+            .embla__scrollbar {
+                display: none;
+            }
+        }
+    }
+}

@@ -1,0 +1,143 @@
+{% if block.settings.cta_url != blank and block.settings.cta_text != blank %}
+    <a href="{{ block.settings.cta_url }}" class="mega-menu__cta underline-on-hover-child no-underline">
+      {% liquid
+        capture object_position_vars
+          render 'object-position-vars', settings: block.settings
+        endcapture
+      %}
+      {% render 'art-direction',
+        desktop_image: block.settings.image,
+        desktop_video: block.settings.video,
+        mobile_image: block.settings.mobile_image,
+        mobile_video: block.settings.mobile_video,
+        wrapper_class: 'mega-menu__cta-media w-100 relative block',
+        media_class: 'absolute left-0 top-0 w-100 h-100 object-cover',
+        object_position_vars: object_position_vars,
+        mobile_size: 'lg',
+        desktop_size: 'lg',
+        overlay_opacity: block.settings.image_overlay_opacity,
+        loading: 'eager'
+      %}
+
+      <div class="mega-menu__cta-link color-foreground hover-child no-underline">
+        <span class="mega-menu__cta-text">{{ block.settings.cta_text }}</span>
+      </div>
+    </a>
+{% endif %}
+
+{% schema %}
+  {
+    "name": "CTA Block",
+    "tag": "li",
+    "class": "mega-menu__cta-wrapper",
+    "settings": [
+      {
+        "type": "text",
+        "id": "cta_text",
+        "label": "Text"
+      },
+      {
+        "type": "url",
+        "id": "cta_url",
+        "label": "URL"
+      },
+      {
+        "type": "header",
+        "content": "Desktop/Default Media"
+      },
+      {
+        "type": "image_picker",
+        "id": "image",
+        "label": "Image"
+      },
+      {
+        "type": "video",
+        "id": "video",
+        "label": "Video"
+      },
+      {
+        "type": "range",
+        "id": "x_position_desktop",
+        "label": "Horizontal Crop",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 50,
+        "unit": "%"
+      },
+      {
+        "type": "range",
+        "id": "y_position_desktop",
+        "label": "Vertical Crop",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 50,
+        "unit": "%"
+      },
+      {
+        "type": "checkbox",
+        "id": "override_shopify_position_desktop",
+        "label": "Override Shopify Focal Points",
+        "default": true,
+        "info": "Replaces Shopify Focal Points for desktop only. Make sure to adjust on mobile separately, even if only a desktop image/video is assigned. If the media is a video, focal points do not work, and the settings above will be applied regardless of this setting."
+      },
+      {
+        "type": "range",
+        "id": "image_overlay_opacity",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "%",
+        "label": "t:sections.image-banner.settings.image_overlay_opacity.label",
+        "default": 0
+      },
+      {
+        "type": "header",
+        "content": "Mobile Overrides"
+      },
+      {
+        "type": "image_picker",
+        "id": "mobile_image",
+        "label": "Image (Mobile)"
+      },
+      {
+        "type": "video",
+        "id": "mobile_video",
+        "label": "Video (Mobile)"
+      },
+      {
+        "type": "range",
+        "id": "x_position_mobile",
+        "label": "Horizontal Crop",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 50,
+        "unit": "%"
+      },
+      {
+        "type": "range",
+        "id": "y_position_mobile",
+        "label": "Vertical Crop",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 50,
+        "unit": "%"
+      },
+      {
+        "type": "checkbox",
+        "id": "override_shopify_position_mobile",
+        "label": "Override Shopify Focal Points",
+        "default": true,
+        "info": "Replaces Shopify Focal Points for mobile. If the media is a video, focal points do not work, and the settings above will be applied regardless of this setting."
+      }
+    ],
+    "presets": [
+      {
+        "name": "Call to Action"
+      }
+    ]
+  }
+{% endschema %}

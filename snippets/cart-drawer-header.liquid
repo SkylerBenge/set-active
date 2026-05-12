@@ -1,0 +1,11 @@
+<div class="drawer__header relative flex justify-between align-center">
+    <h2 class="drawer__heading subheading">{{ 'sections.cart.title' | t: count: cart.item_count }}</h2>
+    <button
+        class="relative flex justify-start align-center semantic-button"
+        type="button"
+        onclick="this.closest('cart-drawer').close()"
+        aria-label="{{ 'accessibility.close' | t }}">
+        {% render 'brand-icon'
+        , icon: 'close' %}
+    </button>
+</div>

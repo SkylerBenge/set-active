@@ -1,0 +1,28 @@
+@import '../global/variables';
+@import '../global/functions';
+
+$block: 'led-banner';
+
+led-banner {
+	display: block;
+}
+
+.#{$block} {
+	width: 100%;
+	overflow: hidden;
+
+	&__canvas {
+		display: block;
+		width: 100%;
+		// 9 rows * (6px dot + 2px gap) = 72px desktop, 9 * (4px + 1.5px) = 49.5px mobile
+		// JS sets exact height; min-height prevents layout shift before init
+		min-height: 50px;
+		background: linear-gradient(0deg, #111, #222);
+		box-shadow:
+			0px 0px 2px 0px #aaa inset,
+			0px -1px 2px 0px #aaa inset,
+			2px -5px 5px 0px #111 inset,
+			0px -5px 5px 0px #111 inset,
+			2px 5px 5px 0px #111;
+	}
+}

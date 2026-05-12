@@ -1,0 +1,38 @@
+@import '../global/variables.scss';
+@import '../global/functions.scss';
+$block: 'marquee-slider';
+.#{$block} {
+  overflow: hidden;
+  &__wrapper {
+    white-space: nowrap;
+    overflow: hidden;
+    width: max-content;
+    height: ax(42);
+
+    @include media-query($m-up) {
+      height: ax(62);
+    }
+  }
+  &__item {
+    white-space: nowrap;
+    padding-right: ax(40);
+
+    @include media-query($m-up) {
+      padding-right: ax(125);
+    }
+  }
+  &__title {
+    margin-bottom: $ax40;
+    @include media-query($s-up) {
+      margin-bottom: $ax30;
+    }
+  }
+  &.p-section-background {
+    padding-top: ax(30);
+    padding-bottom: ax(65);
+    @include media-query($s-up) {
+      padding-top: ax(65);
+      padding-bottom: ax(65);
+    }
+  }
+}

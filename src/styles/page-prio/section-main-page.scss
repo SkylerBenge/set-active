@@ -1,0 +1,104 @@
+@import '../global/variables';
+@import '../global/functions';
+.page-title {
+	margin-top: 0;
+}
+
+.main-page-title {
+	margin-bottom: #{$ax16};
+}
+
+.page-placeholder-wrapper {
+	display: flex;
+	justify-content: center;
+}
+
+.page-placeholder {
+	width: ax(525);
+	height: ax(525);
+}
+
+.main-page-section.page-width {
+	max-width: ax(764);
+}
+
+@include media-query($s-up) {
+	.main-page-title {
+		margin-bottom: #{$ax24};
+	}
+}
+
+.page-content {
+	.page-table {
+		overflow-x: auto;
+		overflow-y: hidden;
+		&::-webkit-scrollbar {
+			height: #{$ax2};
+			background-color: rgb(#{$schemaColorBackground});;
+			border-radius: 0;
+		}
+
+		&::-webkit-scrollbar-thumb {
+			background-color: rgb(#{$schemaColorForeground});;
+			border-radius: 0;
+			height: #{$ax2};
+			border-radius: 0;
+			cursor: grab;
+
+			&:active {
+				cursor: grabbing;
+			}
+		}
+
+		&::-webkit-scrollbar:vertical {
+			display: none;
+		}
+
+		&::-webkit-scrollbar-track {
+			border-radius: 0;
+		}
+		table {
+			width: auto !important;
+    		min-width: 100%;
+			border: $ax1 solid rgb(#{$schemaColorShadow});
+			border-width: $ax1;
+			border-style: solid;
+			box-shadow: none;
+			th, td {
+				padding: $ax16;
+				text-align: center;
+				font-size: $ax12;
+				border: $ax1 solid rgb(#{$schemaColorShadow});
+
+				@include media-query($s-down) {
+					padding: $ax12 $ax16;
+				}
+			}
+		}
+	}
+
+	&:not(.no-table-padding) {
+		.page-table {
+			background-color: #F4F4F2;
+			padding: $ax16;
+
+			table {
+				border: 1px solid #{$schemaColorGrey};
+				th, td {
+					border: 1px solid #{$schemaColorGrey};
+
+					@include media-query($s-down) {
+						text-align: left;
+					}
+				}
+			}
+		}
+	}
+	p {
+		margin: $ax16 0;
+
+		strong {
+			margin-top: $ax32;
+		}
+	}
+}

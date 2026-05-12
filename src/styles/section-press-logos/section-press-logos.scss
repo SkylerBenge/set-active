@@ -1,0 +1,65 @@
+@import '../global/variables.scss';
+@import '../global/functions.scss';
+$block: 'press-logos';
+.#{$block} {
+  overflow: hidden;
+  &__wrapper {
+    white-space: nowrap;
+    overflow: hidden;
+    width: max-content;
+    align-items: stretch;
+  }
+  &__item {
+    white-space: nowrap;
+    padding-right: #{$ax8};
+    width: ax(290);
+    height: auto;
+    display: inline-flex;
+
+    @include media-query($m-up) {
+        width: ax(450);
+    }
+  }
+  &__item-wrapper {
+    padding: ax(32);
+    border: 1px solid #C2BDB4;
+    background-color: rgb(#{$schemaColorCardBackground});
+    @include media-query($m-up) {
+        padding: ax(48);
+    }
+  }
+  &__item-content {
+    margin-top: ax(32);
+    padding: ax(32) 0;
+    white-space: normal;
+  }
+  &__item-title {
+    margin: 0 0 ax(4);
+  }
+  &__item-text {
+    margin: 0;
+  }
+  &__icon {
+    width: auto !important;
+    display: block;
+    height: calc(#{$ax20} * var(--logo-size) * .01) !important;
+    position: relative !important;
+    @include media-query($s-up) {
+      height: calc(#{$ax30} * var(--logo-size) * .01) !important;
+    }
+  }
+  &__title {
+    margin-bottom: $ax50;
+    @include media-query($s-up) {
+      margin-bottom: $ax50;
+    }
+  }
+  &.p-section-background {
+    padding-top: ax(30);
+    padding-bottom: ax(65);
+    @include media-query($s-up) {
+      padding-top: ax(65);
+      padding-bottom: ax(65);
+    }
+  }
+}

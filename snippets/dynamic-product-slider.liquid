@@ -1,0 +1,40 @@
+{% assign unique_id = section.id | append: collection.id %}
+{% if collection.all_products_count <= columns_desktop and swipe_on_desktop %}
+  {% assign swipe_on_desktop = false %}
+{% endif %}
+<product-slider
+  data-collection-url="{{ collection.url }}"
+  data-unique-id="{{ unique_id }}"
+  {% if defer == true %}
+  data-uc-animate
+  {% endif %}
+  data-collection-id="{{ collection.id }}"
+  data-mobile-slider="{{ swipe_on_mobile | json }}"
+  data-desktop-slider="{{ swipe_on_desktop | json }}"
+  data-desktop-show="{{ columns_desktop }}"
+  data-mobile-show="{{ columns_mobile }}"
+  data-scrollbar="{{ scrollbar | json }}"
+  class="embla product-slider">
+  <div class="product-slider__viewport embla__viewport">
+    <ul class="list-unstyled embla__container product-slider__container" data-dynamic-content>
+      {% unless defer == true %}
+        {% render 'dynamic-product-list'
+          ,		collection: collection
+          , 	enable_defer: false
+          , 	slider: true
+          , 	show_quick_add: show_quick_add
+          , 	show_secondary_image: show_secondary_image
+          , 	section_id: unique_id
+          , 	products_to_show: products_to_show
+        %}
+      {% endunless %}
+    </ul>
+  </div>
+  <div class="page-width">
+    <div class="embla__scrollbar">
+      <div class="embla__scrollbar__track">
+        <div class="embla__scrollbar__thumb"></div>
+      </div>
+    </div>
+  </div>
+</product-slider>

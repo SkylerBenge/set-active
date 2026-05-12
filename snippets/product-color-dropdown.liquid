@@ -1,0 +1,34 @@
+{% if product.metafields.custom.product_group.value %}
+    <div class="select">
+        {%- assign swatch = product.metafields.seed.color_swatch.value -%}
+        {%- if swatch == blank -%}
+            {%- assign variant_color = product.selected_or_first_available_variant.option1 -%}
+            {%- if variant_color != blank -%}
+              {%- paginate shop.metaobjects.color.values by 300 -%}
+                {%- assign swatch = shop.metaobjects.color.values | where: 'name', variant_color | first -%}
+              {%- endpaginate -%}
+            {%- endif -%}
+        {%- endif -%}
+        <select
+        class="select__select color-dropdown disable-variant-change" value="{{ swatch.name }}">
+        {%- for _product in product.metafields.custom.product_group.value.products.value -%}
+            {%- assign swatch = _product.metafields.seed.color_swatch.value -%}
+            {%- if swatch == blank -%}
+                {%- assign variant_color = _product.selected_or_first_available_variant.option1 -%}
+                {%- if variant_color != blank -%}
+                  {%- paginate shop.metaobjects.color.values by 300 -%}
+                    {%- assign swatch = shop.metaobjects.color.values | where: 'name', variant_color | first -%}
+                  {%- endpaginate -%}
+                {%- endif -%}
+        {%- endif -%}
+            {%- if swatch != blank -%}
+                <option value="{{ swatch.name }}" data-handle="{{ _product.handle }}" {% if _product.id == product.id %}selected{% endif %}>{{ swatch.name }}</option>
+            {%- endif -%}
+        {%- endfor -%}
+        </select>
+        <span class="svg-wrapper">
+        {% render 'brand-icon'
+            , icon: 'caret' %}
+        </span>
+    </div>
+{% endif %}

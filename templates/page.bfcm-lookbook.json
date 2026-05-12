@@ -1,0 +1,299 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "space_above": 3,
+        "mobile_space_above": -1
+      }
+    },
+    "hero_3PT9pU": {
+      "type": "hero",
+      "blocks": {
+        "media_wtCNeG": {
+          "type": "media",
+          "settings": {
+            "ceontent_position": "align-start justify-end",
+            "wrap_width": 440,
+            "mobile_wrap_percent": 100,
+            "eyebrow": "",
+            "title": "<strong>2025 BFCM Guidebook</strong>",
+            "heading_size": "h1",
+            "text": "",
+            "bottom_description": false,
+            "timer_label": "",
+            "button_label": "Button label",
+            "button_link": "",
+            "button_style_secondary": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false,
+            "button_at_bottom": false,
+            "image": "shopify://shop_images/Landing_page_desktop_5e4cf64c-5ad9-4840-a1d0-71aae9261931.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 25,
+            "mobile_image": "shopify://shop_images/Landing_page_mobile_7dd46ea9-9fcf-433a-9105-35cd391b22cf.png",
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "media_wtCNeG"
+      ],
+      "name": "Hero",
+      "settings": {
+        "color_scheme": "scheme-2557bd81-e4bb-4cd9-801c-7cfbd40c972c",
+        "rounded": true,
+        "height": "small",
+        "height_mobile": "small",
+        "slider_visual": "dots progress",
+        "auto_rotate": false,
+        "pause_on_hover": false,
+        "change_slides_speed": 5,
+        "image_behavior": "none",
+        "accessibility_info": "Slideshow about our brand",
+        "space_above": 0,
+        "mobile_space_above": -1
+      }
+    },
+    "lookbook_slider_HgViBg": {
+      "type": "lookbook-slider",
+      "blocks": {
+        "item_hh9p4e": {
+          "type": "item",
+          "settings": {
+            "product": "breathe-contour-bra-ember",
+            "collection": "",
+            "cta_link": "",
+            "text": "Shop Now",
+            "horizontal_position": 72,
+            "vertical_position": 24
+          }
+        }
+      },
+      "block_order": [
+        "item_hh9p4e"
+      ],
+      "name": "Lookbook slider",
+      "settings": {
+        "items": [
+          "lookbook-1",
+          "lookbook-3",
+          "lookbook-2",
+          "lookbook-4",
+          "lookbook-5",
+          "lookbook-6",
+          "lookbook-7",
+          "lookbook-8"
+        ],
+        "color_scheme": "background-2",
+        "rounded": true,
+        "space_above": 2,
+        "mobile_space_above": -1
+      }
+    },
+    "lookbook_slider_fcC7LA": {
+      "type": "lookbook-slider",
+      "blocks": {
+        "item_8kcGqV": {
+          "type": "item",
+          "settings": {
+            "left_image": "shopify://shop_images/12_2107bc09-d2c3-4d77-a6cf-3aa46b6fa3d3.jpg",
+            "right_image": "shopify://shop_images/11_DROP_2_89002471-f325-4e25-bc54-af35c7a6e3ab.jpg",
+            "product": "breathe-contour-bra-ember",
+            "collection": "",
+            "cta_link": "",
+            "text": "Shop Now",
+            "horizontal_position": 38,
+            "vertical_position": 79
+          }
+        }
+      },
+      "block_order": [
+        "item_8kcGqV"
+      ],
+      "disabled": true,
+      "name": "Preview",
+      "settings": {
+        "items": [],
+        "color_scheme": "background-2",
+        "rounded": true,
+        "space_above": 2,
+        "mobile_space_above": -1
+      }
+    },
+    "multicolumn_GQGLky": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_ycxx8t": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "Between Extremes",
+            "title": "<strong>Boiling Point</strong>",
+            "heading_size": "h2",
+            "text": "",
+            "link_label": "Shop the Collection",
+            "link": "shopify://collections/between-extremes-boiling-point",
+            "link_style": "button button--outline",
+            "image": "shopify://shop_images/HOT_DESKTOP.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 23,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_tcbnmV": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "Between Extremes",
+            "title": "<strong>Freezing Point</strong>",
+            "heading_size": "h2",
+            "text": "",
+            "link_label": "Shop the Collection",
+            "link": "shopify://collections/between-extremes-freezing-point",
+            "link_style": "button button--outline",
+            "image": "shopify://shop_images/COLD_DESKTOP.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 22,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "column_ycxx8t",
+        "column_tcbnmV"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "color_scheme": "scheme-2557bd81-e4bb-4cd9-801c-7cfbd40c972c",
+        "rounded": true,
+        "title": "",
+        "heading_size": "subheading",
+        "image_width": "full",
+        "image_ratio": "square",
+        "columns_desktop": 2,
+        "swipe_on_desktop": false,
+        "column_alignment": "center",
+        "content_overlay": true,
+        "enable_hover": false,
+        "content_position": "bottom",
+        "background_style": "primary",
+        "button_label": "",
+        "button_link": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "enable_scrollbar": true,
+        "space_above": 2,
+        "mobile_space_above": -1
+      }
+    },
+    "collapsible_content_ik4aXd": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_nbUznp": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Do you offer price adjustments?",
+            "icon": "none",
+            "row_content": "<p>No, we cannot adjust pricing after an order has been placed. </p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_6DCHCX": {
+          "type": "collapsible_row",
+          "name": "What is your domestic return policy?",
+          "settings": {
+            "heading": "What is your domestic return policy?",
+            "icon": "none",
+            "row_content": "<p><em>Any orders placed between 11/21/2025 - 12/2/2025 (our Black Friday, Cyber Monday period) are nonrefundable. Your item(s) may be exchanged for a different item or online store credit until 1/20/2026 </em><a href=\"https://returns.setactive.co/#/\"><em>HERE</em></a><em>. Items on our “Sale” page are FINAL SALE and are not eligible for return or exchange. This return policy will be enforced on orders placed 11/21/2025 at 12:00 am PST – 12/2/2025 at 11:59 pm PST.</em></p><p>Outside of Black Friday + Cyber Monday (<em>11/21/2025 at 12:00 am PST – 12/2/2025 at 11:59 pm PST)</em>, all full priced items may be exchanged or returned for a  refund until January 20, 2026. Should you wish to exchange your order or receive store credit, you have until 1/20/2026 to initiate your return. Once you have submitted your return request, you have 7 days to ship back your item(s). Please note that items may only be exchanged once; if your exchange arrives and you are still unhappy with it, you may return it for a refund or store credit. A $6.95 fee will be deducted from your refund unless you are exchanging or returning for store credit.</p><p>If you request an exchange, your item(s) is not guaranteed to be in stock and will only be reserved for you once your return has been dropped off and scanned by your shipping carrier. We suggest dropping off your return ASAP to increase the likelihood that your requested exchange item(s) is still in stock. If your requested item(s) is no longer in stock, you will automatically receive store credit for your return. </p><p>Please note: We will only accept items that are new and unworn. If the returned item(s) shows any signs of wear or damage beyond (reasonable) repair, one of our customer service representatives will contact you directly regarding your reimbursement or store credit. If you ordered a full SET and wish to return only one piece, you will be responsible for the full price of the piece you keep and will be refunded the difference.</p><p>Shipping fees are non-refundable.</p><p>All sale items are non-refundable and are not eligible for exchange.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_3cqAFB": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What is your international return policy?",
+            "icon": "none",
+            "row_content": "<p><em>Black Friday + Cyber Monday orders are nonrefundable. International orders placed during our Black Friday + Cyber Monday sale are exchange for store credit only. This return policy will be enforced on orders placed 11/21/2025 at 12:00 am PST – 12/2/2025 at 11:59 pm PST. Items on our “Sale” page are FINAL SALE and are not eligible for return or exchange. </em></p><p>Outside of Black Friday + Cyber Monday, international orders are eligible for return within 21 days of the delivery of your order. To process and verify your return, please visit our portal here:<a href=\"https://returns.setactive.co/#/\">https://returns.setactive.co/#/</a> At this time, we are unable to offer free returns for international orders so please ship your items to our warehouse using any prepaid and trackable return method to the address listed below.</p><p>Mail To:<br/><strong>Scale 3PL<br/>14752 Delta Ln<br/>Huntington Beach, CA<br/>United States, 92647</strong></p><p>Be sure to include your order number and name as a reference inside your package.</p><p>If you’d like to exchange your item, please send it back as a return and place a new order.</p><p><span style=\"text-decoration:underline\">Please note</span>: We will only accept items that are new and unworn. If the returned item(s) shows any signs of wear or damage beyond (reasonable) repair, one of our customer service representatives will contact you directly regarding your reimbursement or store credit. If you ordered a full SET and wish to return only one piece, you will be responsible for the full price of the piece you keep and will be refunded the difference. Shipping fees as well as duties + taxes are non-refundable when you exchange, return, or if you reject your package. Thank you for understanding.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_WQTbx9": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can rewards be used for BFCM orders?",
+            "icon": "none",
+            "row_content": "<p>Yes, all orders are eligible for rewards use. </p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_Hixxta": {
+          "type": "collapsible_row",
+          "disabled": true,
+          "settings": {
+            "heading": "Lorem ipsum dolor sit amet consectetur?",
+            "icon": "none",
+            "row_content": "",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_nbUznp",
+        "collapsible_row_6DCHCX",
+        "collapsible_row_3cqAFB",
+        "collapsible_row_WQTbx9",
+        "collapsible_row_Hixxta"
+      ],
+      "name": "t:sections.collapsible_content.presets.name",
+      "settings": {
+        "caption": "",
+        "heading": "<strong>FAQ</strong>",
+        "heading_size": "h3",
+        "heading_alignment": "left",
+        "layout": "section",
+        "color_scheme": "",
+        "container_color_scheme": "background-1",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "space_above": 4,
+        "mobile_space_above": 2
+      }
+    }
+  },
+  "order": [
+    "main",
+    "hero_3PT9pU",
+    "lookbook_slider_HgViBg",
+    "lookbook_slider_fcC7LA",
+    "multicolumn_GQGLky",
+    "collapsible_content_ik4aXd"
+  ]
+}

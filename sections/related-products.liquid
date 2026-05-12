@@ -1,0 +1,391 @@
+{% if section.settings.image_shape == 'blob' %}
+	{% render 'ucoast-style-tag', file: 'css-optional-mask-blobs' %}
+{%- endif -%}
+
+{%- liquid
+	capture spacing
+		render 'ucoast-spacing', settings: section.settings
+	endcapture
+	capture color_scheme
+		render 'ucoast-scheme-classes', color_scheme: section.settings.color_scheme
+	endcapture
+	if section.index > 2
+		assign loading = 'lazy'
+	else
+		assign loading = 'eager'
+	endif
+-%}
+
+<div class="{{ color_scheme }} gradient no-js-hidden {{ spacing }} hidden related-products-container">
+	{% if template.name == 'product' %}
+		{% if section.settings.product_source == 'recommendations' %}
+			<product-recommendations
+				class="related-products isolate content-module{% render 'ucoast-animate', animation: 'slide-in' %}"
+				data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.products_to_show }}"
+				data-detail="{{ 'now' | date: '%Y%m%d' }} - Product Recommendations" data-location="{{ template.name }}"
+			>
+		{% else %}
+			<div
+				class="related-products isolate content-module{% render 'ucoast-animate', animation: 'slide-in' %}"
+				data-detail="{{ 'now' | date: '%Y%m%d' }} - Recently Viewed" data-location="{{ template.name }}"
+			>
+		{% endif %}
+	{% else %}
+		<div
+			class="related-products isolate content-module{% render 'ucoast-animate', animation: 'slide-in' %}"
+			data-detail="{{ 'now' | date: '%Y%m%d' }} - Recently Viewed" data-location="{{ template.name }}"
+		>
+	{% endif %}
+	{% assign render_content = false %}
+	{% if template.name == 'product' %}
+		{% if section.settings.product_source == 'recommendations' and recommendations.performed and recommendations.products_count > 0 %}
+			{% assign render_content = true %}
+		{% elsif section.settings.product_source == 'recently_viewed' and cart.attributes._viewed_product_handles %}
+			{% assign render_content = true %}
+		{% endif %}
+	{% elsif template.name != 'product' and cart.attributes._viewed_product_handles %}
+		{% assign render_content = true %}
+	{% endif %}
+	{% if render_content %}
+		<h2 class="slider-title {{ section.settings.heading_size }}">
+			{{ section.settings.heading }}
+		</h2>
+		{% assign unique_id = section.id %}
+		{% assign swipe_on_mobile = section.settings.swipe_on_mobile %}
+		{% assign swipe_on_desktop = section.settings.swipe_on_desktop %}
+		{% assign columns_desktop = section.settings.columns_desktop %}
+		{% assign columns_mobile = section.settings.columns_mobile %}
+		<product-slider
+			data-unique-id="{{ unique_id }}"
+			data-collection-id="{{ collection.id }}"
+			data-mobile-slider="{{ swipe_on_mobile | json }}"
+			data-desktop-slider="{{ swipe_on_desktop | json }}"
+			data-desktop-show="{{ columns_desktop }}"
+			data-mobile-show="{{ columns_mobile }}"
+			data-disable-auto-height
+			class="embla product-slider"
+		>
+			<div class="product-slider__viewport embla__viewport">
+				<ul
+					class="list-unstyled embla__container product-slider__container"
+					data-dynamic-content
+				>
+					{% if template.name == 'product' and section.settings.product_source == 'recommendations' %}
+						{% for recommendation in recommendations.products %}
+							{%- if forloop.index == 4 -%}
+								{% assign loading = 'lazy' %}
+							{%- endif -%}
+							<li
+								class="grid__item{% render 'ucoast-animate', animation: 'slide-in' %}  embla__slide"
+								data-cascade
+								style="--animation-order: {{ forloop.index }};"
+                                data-product-id="{{ recommendation.id }}"
+							>
+								{% render 'card-product',
+									card_product: recommendation,
+									media_aspect_ratio: section.settings.image_ratio,
+									image_shape: section.settings.image_shape,
+									show_secondary_image: section.settings.show_secondary_image,
+									show_vendor: section.settings.show_vendor,
+									show_rating: section.settings.show_rating,
+									show_quick_add: section.settings.show_quick_add
+								%}
+							</li>
+						{% endfor %}
+					{% else %}
+						{% assign count = 0 %}
+						{% for handle in cart.attributes._viewed_product_handles %}
+							{% liquid
+								if handle == product.handle
+									continue
+								endif
+								assign history_product = all_products[handle]
+								if history_product.metafields.seo.hidden == 1 or history_product.id == blank
+									continue
+								endif
+								assign count = count | plus: 1
+								assign has_view_history = true
+							%}
+
+							<li
+								class="grid__item embla__slide"
+								data-cascade
+								style="--animation-order: {{ forloop.index }};"
+                                data-product-id="{{ history_product.id }}"
+							>
+								{% render 'card-product',
+									card_product: history_product,
+									media_aspect_ratio: section.settings.image_ratio,
+									image_shape: section.settings.image_shape,
+									show_secondary_image: section.settings.show_secondary_image,
+									show_vendor: section.settings.show_vendor,
+									show_rating: section.settings.show_rating,
+									show_quick_add: section.settings.show_quick_add
+								%}
+							</li>
+							{% if count >= section.settings.products_to_show %}
+								{% break %}
+							{% endif %}
+						{%- endfor -%}
+					{% endif %}
+				</ul>
+			</div>
+			<div class="page-width">
+				<div class="embla__scrollbar">
+					<div class="embla__scrollbar__track">
+						<div class="embla__scrollbar__thumb"></div>
+					</div>
+				</div>
+			</div>
+		</product-slider>
+	{% endif %}
+	{% if template.name == 'product' %}
+		{% if section.settings.product_source == 'recommendations' %}
+			</product-recommendations>
+		{% else %}
+			</div>
+		{% endif %}
+	{% else %}
+		</div>
+	{% endif %}
+	{% if section.settings.image_shape == 'arch' %}
+		{% render 'mask-arch' %}
+	{%- endif -%}
+</div>
+
+{% schema %}
+	{
+		"name": "t:sections.related-products.name",
+		"tag": "section",
+		"class": "section",
+		"settings": [
+			{
+				"type": "color_scheme",
+				"id": "color_scheme",
+				"label": "t:sections.all.colors.label",
+				"info": "t:sections.image-banner.settings.color_scheme.info",
+				"default": "background-1"
+			},
+			{
+				"type": "paragraph",
+				"content": "t:sections.related-products.settings.paragraph__1.content"
+			},
+			{
+				"type": "inline_richtext",
+				"id": "heading",
+				"default": "You may also like",
+				"label": "t:sections.related-products.settings.heading.label"
+			},
+			{
+				"type": "select",
+				"id": "heading_size",
+				"options": [
+					{
+						"value": "subheading",
+						"label": "Subheading"
+					},
+					{
+						"value": "h3",
+						"label": "t:sections.all.heading_size.options__1.label"
+					},
+					{
+						"value": "h2",
+						"label": "t:sections.all.heading_size.options__2.label"
+					},
+					{
+						"value": "h1",
+						"label": "t:sections.all.heading_size.options__3.label"
+					}
+				],
+				"default": "subheading",
+				"label": "t:sections.all.heading_size.label"
+			},
+			{
+				"type": "range",
+				"id": "products_to_show",
+				"min": 2,
+				"max": 10,
+				"step": 1,
+				"default": 8,
+				"label": "t:sections.related-products.settings.products_to_show.label"
+			},
+			{
+				"type": "select",
+				"id": "product_source",
+				"options": [
+					{
+						"value": "recommendations",
+						"label": "Product recommendations"
+					},
+					{
+						"value": "recently_viewed",
+						"label": "Recently viewed products"
+					}
+				],
+				"default": "recommendations",
+				"label": "Product source for product pages"
+			},
+			{
+				"type": "range",
+				"id": "columns_desktop",
+				"min": 1,
+				"max": 5,
+				"step": 1,
+				"default": 4,
+				"label": "t:sections.related-products.settings.columns_desktop.label"
+			},
+			{
+				"type": "checkbox",
+				"id": "swipe_on_desktop",
+				"label": "Enable swipe on desktop",
+				"default": true
+			},
+			{
+				"type": "checkbox",
+				"id": "show_quick_add",
+				"label": "Enable quick add",
+				"default": false
+			},
+			{
+				"type": "header",
+				"content": "t:sections.related-products.settings.header__2.content"
+			},
+			{
+				"type": "select",
+				"id": "image_ratio",
+				"options": [
+					{
+						"value": "adapt",
+						"label": "t:sections.related-products.settings.image_ratio.options__1.label"
+					},
+					{
+						"value": "portrait",
+						"label": "t:sections.related-products.settings.image_ratio.options__2.label"
+					},
+					{
+						"value": "square",
+						"label": "t:sections.related-products.settings.image_ratio.options__3.label"
+					}
+				],
+				"default": "adapt",
+				"label": "t:sections.related-products.settings.image_ratio.label"
+			},
+			{
+				"type": "select",
+				"id": "image_shape",
+				"options": [
+					{
+						"value": "default",
+						"label": "t:sections.all.image_shape.options__1.label"
+					},
+					{
+						"value": "arch",
+						"label": "t:sections.all.image_shape.options__2.label"
+					},
+					{
+						"value": "blob",
+						"label": "t:sections.all.image_shape.options__3.label"
+					},
+					{
+						"value": "chevronleft",
+						"label": "t:sections.all.image_shape.options__4.label"
+					},
+					{
+						"value": "chevronright",
+						"label": "t:sections.all.image_shape.options__5.label"
+					},
+					{
+						"value": "diamond",
+						"label": "t:sections.all.image_shape.options__6.label"
+					},
+					{
+						"value": "parallelogram",
+						"label": "t:sections.all.image_shape.options__7.label"
+					},
+					{
+						"value": "round",
+						"label": "t:sections.all.image_shape.options__8.label"
+					}
+				],
+				"default": "default",
+				"label": "t:sections.all.image_shape.label",
+				"info": "t:sections.all.image_shape.info"
+			},
+			{
+				"type": "checkbox",
+				"id": "show_secondary_image",
+				"default": false,
+				"label": "t:sections.related-products.settings.show_secondary_image.label"
+			},
+			{
+				"type": "checkbox",
+				"id": "show_vendor",
+				"default": false,
+				"label": "t:sections.related-products.settings.show_vendor.label"
+			},
+			{
+				"type": "checkbox",
+				"id": "show_rating",
+				"default": false,
+				"label": "t:sections.related-products.settings.show_rating.label",
+				"info": "t:sections.related-products.settings.show_rating.info"
+			},
+			{
+				"type": "header",
+				"content": "t:sections.related-products.settings.header_mobile.content"
+			},
+			{
+				"type": "select",
+				"id": "columns_mobile",
+				"default": "2",
+				"label": "t:sections.related-products.settings.columns_mobile.label",
+				"options": [
+					{
+						"value": "1",
+						"label": "t:sections.related-products.settings.columns_mobile.options__1.label"
+					},
+					{
+						"value": "2",
+						"label": "t:sections.related-products.settings.columns_mobile.options__2.label"
+					}
+				]
+			},
+			{
+				"type": "checkbox",
+				"id": "swipe_on_mobile",
+				"default": true,
+				"label": "t:sections.multicolumn.settings.swipe_on_mobile.label"
+			},
+			{
+				"type": "header",
+				"content": "t:sections.all.spacing"
+			},
+			{
+				"type": "range",
+				"id": "space_above",
+				"label": "Space Above",
+				"info": "Set to -1 to disable space above",
+				"min": 0,
+				"max": 10,
+				"default": 4,
+				"unit": "spc",
+				"step": 1
+			},
+			{
+				"type": "range",
+				"id": "mobile_space_above",
+				"label": "Mobile Space Above",
+				"min": -1,
+				"max": 10,
+				"step": 1,
+				"default": -1,
+				"info": "Leave as '-1' to use the same value as the desktop setting."
+			}
+		],
+		"presets": [
+			{
+				"name": "t:sections.related-products.name"
+			}
+		]
+	}
+{% endschema %}

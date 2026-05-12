@@ -1,0 +1,356 @@
+@import '../global/variables';
+@import '../global/functions';
+
+.quick-add-modal__content.global-settings-popup {
+    --modal-height-offset: 0;
+    width: ax(462);
+    // min-width: ax(316);
+    max-height: 100vh;
+    height: 100vh;
+    right: 0;
+    margin: 0;
+    left: unset;
+    transform: none;
+    max-width: 100%;
+
+    // TODO: Remove this once we have a better solution for mobile
+    @include media-query($s-down) {
+        max-width: ax(316);
+        width: 100%;
+    }
+}
+
+.quick-add {
+    position: absolute;
+    grid-row-start: 4;
+    z-index: 3;
+    width: calc(100% - #{$ax32});
+    left: 16px;
+    bottom: 16px;
+
+    @include media-query($m-up) {
+        display: none;
+    }
+}
+
+@include media-query($m-up) {
+    .card__inner:hover .quick-add {
+        display: block;
+        animation: slideIn var(--duration-extra-long) var(--ease-out-slow) forwards;
+    }
+}
+
+.card--card .quick-add {
+    margin: 0 #{$ax13} #{$ax10};
+}
+
+.quick-add-modal {
+    box-sizing: border-box;
+    opacity: 0;
+    position: fixed;
+    visibility: hidden;
+    z-index: -1;
+    margin: 0 auto;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(#{$schemaColorForeground}, 0.2);
+    height: 100%;
+}
+
+.quick-add-modal[open] {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1001;
+}
+
+.quick-add-modal .scroll-trigger.scroll-trigger {
+    animation: none;
+    opacity: 1;
+}
+
+.quick-add-modal__content {
+    --modal-height-offset: 0;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: var(--modal-height-offset) auto 0;
+    width: 100%;
+    background-color: rgb(#{$schemaColorBackground});
+    overflow: hidden;
+    max-width: #{$pageWidth};
+    width: calc(100% - #{$ax30});
+}
+
+.quick-add-modal__content img {
+    max-width: 100%;
+}
+
+.quick-add-modal__content-info {
+    --modal-padding: 0;
+    padding-right: #{$ax44};
+    display: flex;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: var(--modal-padding);
+    height: 100%;
+
+    .product__breadcrumbs {
+        display: none;
+    }
+}
+
+.quick-add-modal__content-info>* {
+    height: auto;
+    margin: 0 auto;
+    max-width: 100%;
+    width: 100%;
+}
+
+@include media-query($s-down) {
+    .quick-add-modal__content {
+        bottom: var(--modal-height-offset);
+    }
+
+    .quick-add-modal__content-info>* {
+        max-height: 100%;
+    }
+
+    quick-add-modal .product--mobile-columns .product__media-item {
+        width: calc(100% - #{$ax30} - #{$xSpacingMobile});
+    }
+}
+
+.quick-add-modal__toggle {
+    background-color: transparent;
+    border: none;
+    border-radius: 50%;
+    color: rgba(#{$schemaColorForeground}, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: #{$ax4};
+    z-index: 5;
+    width: #{$ax20};
+    position: fixed;
+    top: #{$ax16};
+    right: #{$ax16};
+}
+
+.quick-add-modal__toggle:hover {
+    color: rgba(#{$schemaColorForeground}, 0.75);
+}
+
+.quick-add-modal__toggle .icon {
+    height: auto;
+    margin: 0;
+    width: #{$ax12};
+}
+
+quick-add-modal .product:not(.featured-product) .product__view-details {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: fit-content;
+    margin: 0 auto;
+}
+
+quick-add-modal .product__info-container .product-form {
+    margin: $ax24 0;
+}
+
+quick-add-modal .quick-add-hidden,
+quick-add-modal .product__modal-opener:not(.product__modal-opener--image) {
+    display: none !important;
+}
+
+quick-add-modal .slider {
+    overflow: visible;
+}
+
+quick-add-modal .product__column-sticky .product__media-list {
+    display: flex;
+    -webkit-overflow-scrolling: touch;
+    flex-wrap: inherit;
+    margin-bottom: 0;
+    overflow-x: auto;
+    position: relative;
+    scroll-behavior: smooth;
+    scroll-padding-left: 0;
+    scroll-snap-type: x mandatory;
+    gap: $ax4 !important;
+    scrollbar-width: unset;
+    overflow-y: hidden;
+	-ms-overflow-style: unset;
+
+    &::-webkit-scrollbar {
+        height: #{$ax2};
+        background-color: #D6D6D6;
+        border-radius: 0;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background-color: #525252;
+        border-radius: 0;
+        height: #{$ax2};
+        border-radius: 0;
+        cursor: grab;
+
+        &:active {
+            cursor: grabbing;
+        }
+    }
+
+    &::-webkit-scrollbar:vertical {
+        display: none;
+    }
+
+    &::-webkit-scrollbar-track {
+        border-radius: 0;
+    }
+}
+
+quick-add-modal .product__column-sticky .product__media-list .product-media-container {
+    border: none !important;
+}
+
+quick-add-modal .product__media-list .deferred-media {
+    display: block;
+    width: 100%;
+}
+
+quick-add-modal .product__column-sticky {
+    top: 0;
+    position: relative;
+}
+
+quick-add-modal .page-width {
+    padding: 0;
+}
+
+quick-add-modal .product__title>h1 {
+    display: none;
+}
+
+quick-add-modal .product__title>a {
+    display: block;
+    text-decoration: none;
+}
+
+quick-add-modal .product__title>a:hover {
+    color: rgb(#{$schemaColorForeground});
+}
+
+quick-add-modal .product-form__buttons {
+    max-width: initial;
+}
+
+.quick-add__submit {
+    padding: #{$ax8};
+    min-width: 100%;
+    box-sizing: border-box;
+
+    @include media-query($m-down) {
+        min-width: 0 !important;
+        min-height: 0 !important;
+        width: auto !important;
+        height: auto !important;
+        border-radius: #{$ax32} !important;
+        padding: #{$ax10} !important;
+        margin-left: auto !important;
+
+        &::after,
+        &::before,
+        span:not(.plus-icon) {
+            display: none !important;
+        }
+
+        .plus-icon {
+            width: #{$ax12};
+            height: #{$ax12};
+        }
+    }
+}
+
+quick-add-modal .product-media-container.constrain-height {
+    --viewport-offset: calc((var(--modal-height-offset) + var(--modal-padding) + #{$popupBorderWidth}) * 2);
+}
+
+@include media-query($s-up) {
+    .quick-add-modal__content {
+        --modal-height-offset: #{ax(100)};
+        margin-top: var(--modal-height-offset);
+        width: 80%;
+        max-height: calc(100% - var(--modal-height-offset) * 2);
+        overflow-y: auto;
+    }
+
+    quick-add-modal .quick-add-modal__toggle {
+        top: #{$ax20};
+        right: #{$ax20};
+    }
+
+    quick-add-modal .product:not(.product--no-media) .product__media-wrapper {
+        max-width: 45%;
+        width: calc(45% - #{$xSpacingDesktop} / 2);
+    }
+
+    quick-add-modal .product:not(.product--no-media) .product__info-wrapper {
+        padding-left: #{$ax40};
+        max-width: 54%;
+        width: calc(54% - #{$xSpacingDesktop} / 2);
+    }
+
+    quick-add-modal .product--columns .product__media-item:not(.product__media-item--single):not(:only-child) {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    quick-add-modal .thumbnail-slider .thumbnail-list.slider--tablet-up {
+        display: none;
+    }
+
+    quick-add-modal .product-media-container.constrain-height {
+        --constrained-min-height: 400px;
+    }
+}
+
+@include media-query($m-up) {
+    .quick-add-modal__content {
+        width: 70%;
+    }
+}
+
+.quick-add-modal {
+    .product.grid {
+        display: block;
+        .product__media-wrapper,
+        .product__info-wrapper {
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+
+        .product__info-wrapper {
+            padding: $ax16;
+            margin: 0;
+            @include media-query($s-up) {
+                padding: $ax24 $ax16;
+            }
+        }
+
+        .product-media-container {
+            margin: 0 !important;
+        }
+    }
+
+    .product__media-list .product__media-item {
+        width: calc(80% - $ax4) !important;
+        max-width: calc(80% - $ax4) !important;
+        @include media-query($s-up) {
+            width: calc(65% - $ax4) !important;
+            max-width: calc(65% - $ax4) !important;
+        }
+    }
+}

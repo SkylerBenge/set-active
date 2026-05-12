@@ -1,0 +1,270 @@
+@import './variables.scss';
+@import './functions.scss';
+
+.text-body,
+.text-body-sm,
+.text-body-xs,
+.text-body-lg {
+    letter-spacing: 0;
+    line-height: calc(1 + 0.5 / #{$fontBodyScale});
+    font-family: #{$fontBodyFamily};
+    font-style: #{$fontBodyStyle};
+    font-weight: #{$fontBodyWeight};
+    color: rgb(#{$schemaColorForeground});
+}
+
+.text-body {
+    @include clampSize(14, 16);
+}
+
+.text-body-sm {
+    @include clampSize(12, 14);
+}
+
+.text-body-xs {
+    @include clampSize(10, 12);
+}
+
+.text-body-lg {
+    @include clampSize(16, 18);
+}
+
+.subheading {
+    @include clampSize(16, 18);
+    font-family: #{$fontHeadingFamily};
+    font-style: #{$fontHeadingStyle};
+    font-weight: #{$fontHeadingWeight};
+    // letter-spacing: calc(#{$fontHeadingScale} * #{ax(.6)});
+    color: rgb(#{$schemaColorForeground});
+    line-height: calc(1 + 0.55 / max(1, #{$fontHeadingScale}));
+    word-break: break-word;
+}
+
+.text-large {
+    @include clampSize(18, 21);
+    // letter-spacing: 0.04em;
+    line-height: calc(1 + 0.8 / #{$fontBodyScale});
+    font-family: #{$fontBodyFamily};
+    font-style: #{$fontBodyStyle};
+    font-weight: #{$fontBodyWeight};
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+.h0,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5 {
+    font-family: #{$fontHeadingFamily};
+    font-style: #{$fontHeadingStyle};
+    font-weight: #{$fontHeadingWeight};
+    letter-spacing: 0;
+    color: rgb(#{$schemaColorForeground});
+    line-height: calc(1 + 0.25 / max(1, #{$fontHeadingScale}));
+    word-break: break-word;
+}
+
+.hxl {
+    @include clampSize(50, 62);
+}
+
+.h0 {
+    @include clampSize(40, 52);
+}
+
+h1,
+.h1 {
+    @include clampSize(36, 48);
+}
+
+h2,
+.h2 {
+    @include clampSize(24, 30);
+}
+
+h3,
+.h3 {
+    @include clampSize(20, 20);
+}
+
+h4,
+.h4 {
+    font-family: #{$fontHeadingFamily};
+    font-style: #{$fontHeadingStyle};
+    @include clampSize(16, 18);
+}
+
+h5,
+.h5 {
+    @include clampSize(12, 13);
+}
+
+h6,
+.h6 {
+    color: rgba(#{$schemaColorForeground}, 0.75);
+    margin-block-start: 1.67em;
+    margin-block-end: 1.67em;
+}
+
+blockquote {
+    font-style: italic;
+    color: rgba(#{$schemaColorForeground}, 0.75);
+    border-left: #{$ax2} solid rgba(#{$schemaColorForeground}, 0.2);
+    padding-left: #{$ax10};
+}
+
+.caption {
+    @include clampSize(12, 14);
+    // letter-spacing: 0.07em;
+    line-height: calc(1 + 0.7 / #{$fontBodyScale});
+}
+
+.caption-with-letter-spacing {
+    font-size: #{$ax10};
+    letter-spacing: 0.13em;
+    line-height: calc(1 + 0.2 / #{$fontBodyScale});
+    text-transform: uppercase;
+}
+
+.caption-with-letter-spacing--medium {
+    font-size: #{$ax12};
+    letter-spacing: 0.1334em;
+}
+
+.caption-with-letter-spacing--large {
+    font-size: #{$ax14};
+    letter-spacing: 0.01286em;
+}
+
+.caption-large,
+.customer .field input,
+.customer select,
+.field__input,
+.form__label,
+.select__select {
+    line-height: calc(1 + 0.5 / #{$fontBodyScale});
+    letter-spacing: 0.0308em;
+        font-family: #{$fontBodyFamily};
+        font-style: #{$fontBodyStyle};
+        font-weight: #{$fontBodyWeight};
+}
+
+.field__input {
+    letter-spacing: 0;
+}
+
+.customer .field input,
+.field__input {
+    border-bottom: 1px solid rgba(#{$schemaColorForeground}, 0.08);
+}
+
+.color-foreground {
+    color: rgb(#{$schemaColorForeground});
+}
+
+.color-accent {
+    color: rgb(#{$schemaColorAccent});
+}
+
+.color-success {
+    color: rgb(#{$schemaColorSuccess});
+}
+
+.color-grey {
+    color: #{$schemaColorGrey};
+}
+
+table:not([class]) {
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: #{$ax14};
+    border-style: hidden;
+    box-shadow: 0 0 0 1px rgba(#{$schemaColorForeground}, 0.2);
+    /* draws the table border  */
+}
+
+table:not([class]) td,
+table:not([class]) th {
+    padding: 1em;
+    border: 1px solid rgba(#{$schemaColorForeground}, 0.2);
+}
+
+a:empty:not(.empty),
+ul:empty:not(.empty),
+dl:empty:not(.empty),
+div:empty:not(.empty),
+section:empty:not(.empty),
+article:empty:not(.empty),
+p:empty:not(.empty),
+h1:empty:not(.empty),
+h2:empty:not(.empty),
+h3:empty:not(.empty),
+h4:empty:not(.empty),
+h5:empty:not(.empty),
+h6:empty:not(.empty) {
+    display: none;
+}
+
+.link,
+.customer a {
+    cursor: pointer;
+    display: inline-block;
+    border: none;
+    box-shadow: none;
+    color: rgb(#{$schemaColorLink});
+    background-color: transparent;
+    font-size: #{$ax14};
+    font-family: inherit;
+}
+
+.link--text {
+    color: rgb(#{$schemaColorForeground});
+}
+
+.link--text:hover {
+    color: rgba(#{$schemaColorForeground}, 0.75);
+}
+
+.link-with-icon {
+    display: inline-flex;
+    font-size: #{$ax14};
+    font-weight: 600;
+    letter-spacing: 0.00714em;
+    text-decoration: none;
+    margin-bottom: #{$ax45};
+    white-space: nowrap;
+}
+
+.link-with-icon .icon {
+    width: #{$ax15};
+    margin-left: #{$ax10};
+}
+
+a:not([href]) {
+    cursor: not-allowed;
+}
+
+.select {
+    .select__select {
+        min-height: 0;
+        padding: $ax12 $ax36 $ax12 $ax16;
+        border: 1px solid #{$schemaColorGrey};
+        border-radius: $ax24;
+        font-size: $ax12;
+        margin-bottom: 0;
+        background-color: transparent;
+        color: rgb(#{$schemaColorForeground});
+    }
+
+    .icon-caret {
+        width: $ax12;
+        height: auto;
+        right: $ax16;
+        top: calc(50% - $ax6);
+    }
+}

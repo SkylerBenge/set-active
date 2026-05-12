@@ -1,0 +1,65 @@
+@import "../global/variables";
+@import "../global/functions";
+
+.newsletter-form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    position: relative;
+}
+
+.newsletter-form__field-wrapper {
+    width: 100%;
+}
+
+.newsletter-form__field-wrapper .field__input {
+    padding-right: ax(100);
+}
+
+.newsletter-form__field-wrapper .field__input:focus-visible {
+    box-shadow: none;
+    outline: unset;
+    outline-offset: unset;
+}
+
+.newsletter-form__field-wrapper .field {
+    z-index: 0;
+}
+
+.newsletter-form__message {
+    justify-content: center;
+    margin-bottom: 0;
+}
+
+.newsletter-form__message--success {
+    margin-top: #{$ax20};
+}
+
+.newsletter-form__button {
+    width: auto;
+    margin: 0;
+    right: 0;
+    top: 0;
+    height: auto;
+    z-index: 2;
+    padding: ax(16);
+    @include clampSize(14, 16);
+    font-weight: #{$fontHeadingWeight};
+}
+
+.newsletter-form__button .icon {
+    width: #{$ax15};
+}
+
+@include media-query($s-up) {
+    .newsletter-form {
+        align-items: flex-start;
+        max-width: ax(378);
+    }
+
+    .newsletter-form__message {
+        justify-content: flex-start;
+    }
+}

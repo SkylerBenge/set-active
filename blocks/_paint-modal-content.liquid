@@ -1,0 +1,28 @@
+<div class="paint-popup-content">
+    <button
+        id="ModalClose-paint-set-popup"
+        type="button"
+        class="flex align-center justify-center z-2 absolute paint-popup-close"
+        aria-label="{{ 'accessibility.close' | t }}">
+        {% render 'brand-icon', icon: 'close' %}
+    </button>
+    {% content_for 'blocks' %}
+</div>
+
+{% schema %}
+    {
+        "tag": null,
+        "name": "Paint Modal Content",
+        "settings": [],
+        "blocks": [
+            {
+                "type": "_paint-canvas"
+            }
+        ],
+        "presets": [
+            {
+                "name": "Paint Modal Content"
+            }
+        ]
+    }
+{% endschema %}

@@ -1,0 +1,165 @@
+{% if product.metafields.custom.product_group.value.products %}
+{% for _product in product.metafields.custom.product_group.value.products.value %}
+    {% assign section_id = 'build-set-' | append: position | append: '-' | append: section.id | append: '--' | append: _product.id %}
+    {%- assign product_form_id = 'product-form-' | append: section_id -%}
+    <product-info
+        id="ProductInfo-{{ section_id }}"
+        data-section="{{ section_id }}"
+        data-url="{{ _product.url }}"
+        class="product__info-container {% render 'ucoast-animate', animation: 'fade-in' %} {% if _product.id != product.id %}hidden{% endif %}"
+        data-product-id="{{ _product.id }}">
+        {% if _product.id == product.id and position == 1 %}
+            <p class="product__text inline-richtext color-grey text-body-sm">
+                Currently Viewing
+            </p>
+        {% endif %}
+        {% comment %} {% render 'product-sales', card_product: _product %} {% endcomment %}
+        {%- liquid
+            assign build_set_product_tag_value = _product.metafields.custom.tag.value | downcase | strip
+            assign build_set_product_tag_label = blank
+            if build_set_product_tag_value contains "limited edition"
+                assign build_set_product_tag_label = "Limited Edition"
+            elsif build_set_product_tag_value contains "pre-order" or build_set_product_tag_value contains "preorder"
+                assign build_set_product_tag_label = "Pre-order"
+            elsif build_set_product_tag_value contains "back-ordered"
+                assign build_set_product_tag_label = "Back-ordered"
+            endif
+        -%}
+        {% if build_set_product_tag_label != blank %}
+            <p class="card__tag color-accent text-body-sm">
+                <a
+                    href="{{ _product.url | within: collection }}"
+                    class="full-unstyled-link"
+                >
+                    {{ build_set_product_tag_label }}
+                </a>
+            </p>
+        {% endif %}
+
+        {%- liquid
+            assign build_set_fabric_reference_text = _product.metafields.custom.fabric_reference | metafield_text: field: 'display_name' | downcase | strip
+            assign hide_build_set_fabric_reference = false
+            if build_set_fabric_reference_text contains 'airluxe'
+                assign hide_build_set_fabric_reference = true
+            endif
+        -%}
+        {% if _product.metafields.custom.fabric_reference and hide_build_set_fabric_reference == false %}
+            <p class="card__fabric text-body-sm">
+                <a
+                    href="{{ _product.url | within: collection }}"
+                    class="full-unstyled-link"
+                >
+                    <strong>
+                        {{- _product.metafields.custom.fabric_reference | metafield_text: field: 'display_name' -}}
+                    </strong>
+                </a>
+            </p>
+        {% endif %}
+        <div class="product__title" {{ block.shopify_attributes }}>
+            <h2 class="text-body-sm">{% render 'product_title', product: _product %}</h2>
+            {%- render 'price'
+                , product: _product
+                , use_variant: true
+                , show_badges: false
+                , price_class: 'text-body-sm'
+            -%}
+        </div>
+        {% render 'product-variant-picker'
+            ,	product: _product
+            , 	product_form_id: product_form_id
+            ,   section_id: section_id
+            , 	current_variant: current_variant
+            , 	update_url: false
+            ,   section: section
+        %}
+        {%- render 'product-block-buy-buttons'
+            , 	product: _product
+            , 	product_form_id: product_form_id
+            , 	section_id: section_id
+            , 	show_pickup_availability: true
+            , 	current_variant: current_variant
+        -%}
+    </product-info>
+{% endfor %}
+{% else %}
+    {% assign section_id = 'build-set-' | append: position | append: '-' | append: section.id | append: '--' | append: product.id %}
+    {%- assign product_form_id = 'product-form-' | append: section_id -%}
+    <product-info
+        id="ProductInfo-{{ section_id }}"
+        data-section="{{ section_id }}"
+        data-url="{{ product.url }}"
+        class="product__info-container {% render 'ucoast-animate', animation: 'fade-in' %}"
+        data-product-id="{{ product.id }}">
+        {% if position == 1 %}
+            <p class="product__text inline-richtext color-grey text-body-sm">
+                Currently Viewing
+            </p>
+        {% endif %}
+        {% comment %} {% render 'product-sales', card_product: _product %} {% endcomment %}
+        {%- liquid
+            assign main_build_set_product_tag_value = product.metafields.custom.tag.value | downcase | strip
+            assign main_build_set_product_tag_label = blank
+            if main_build_set_product_tag_value contains "limited edition"
+                assign main_build_set_product_tag_label = "Limited Edition"
+            elsif main_build_set_product_tag_value contains "pre-order" or main_build_set_product_tag_value contains "preorder"
+                assign main_build_set_product_tag_label = "Pre-order"
+            elsif main_build_set_product_tag_value contains "back-ordered"
+                assign main_build_set_product_tag_label = "Back-ordered"
+            endif
+        -%}
+        {% if main_build_set_product_tag_label != blank %}
+            <p class="card__tag color-accent text-body-sm">
+                <a
+                    href="{{ product.url | within: collection }}"
+                    class="full-unstyled-link"
+                >
+                    {{ main_build_set_product_tag_label }}
+                </a>
+            </p>
+        {% endif %}
+
+        {%- liquid
+            assign primary_build_set_fabric_reference_text = product.metafields.custom.fabric_reference | metafield_text: field: 'display_name' | downcase | strip
+            assign hide_primary_build_set_fabric_reference = false
+            if primary_build_set_fabric_reference_text contains 'airluxe'
+                assign hide_primary_build_set_fabric_reference = true
+            endif
+        -%}
+        {% if product.metafields.custom.fabric_reference and hide_primary_build_set_fabric_reference == false %}
+            <p class="card__fabric text-body-sm">
+                <a
+                    href="{{ product.url | within: collection }}"
+                    class="full-unstyled-link"
+                >
+                    <strong>
+                        {{- product.metafields.custom.fabric_reference | metafield_text: field: 'display_name' -}}
+                    </strong>
+                </a>
+            </p>
+        {% endif %}
+        <div class="product__title" {{ block.shopify_attributes }}>
+            <h2 class="text-body-sm">{% render 'product_title', product: product %}</h2>
+            {%- render 'price'
+                , product: product
+                , use_variant: true
+                , show_badges: false
+                , price_class: 'text-body-sm'
+            -%}
+        </div>
+        {% render 'product-variant-picker'
+            ,	product: product
+            , 	product_form_id: product_form_id
+            ,   section_id: section_id
+            , 	current_variant: current_variant
+            , 	update_url: false
+            ,   section: section
+        %}
+        {%- render 'product-block-buy-buttons'
+            , 	product: product
+            , 	product_form_id: product_form_id
+            , 	section_id: section_id
+            , 	show_pickup_availability: true
+            , 	current_variant: current_variant
+        -%}
+    </product-info>
+{% endif %}

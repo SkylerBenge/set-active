@@ -1,0 +1,300 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "tags_yd7Wpg": {
+          "type": "tags",
+          "settings": {
+            "text_style": "body",
+            "use_accent_color": true
+          }
+        },
+        "text_eViiEy": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "{{ product.metafields.custom.tag | metafield_text }}",
+            "text_style": "body",
+            "use_accent_color": true
+          }
+        },
+        "vendor": {
+          "type": "text",
+          "settings": {
+            "text": "<strong>{{ product.metafields.custom.fabric_reference | metafield_text: field: 'display_name' }}</strong>",
+            "text_style": "body",
+            "use_accent_color": false
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "rating_Angnpk": {
+          "type": "rating",
+          "settings": {}
+        },
+        "discounts_EaLcBF": {
+          "type": "discounts",
+          "settings": {
+            "discounts": [
+              "sock-quantity-discount"
+            ]
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button"
+          }
+        },
+        "size_guide_nEpnaF": {
+          "type": "size_guide",
+          "settings": {
+            "heading": "Size Guide",
+            "short_content": "{{ product.metafields.custom.pdp_accordion_1_content | metafield_tag }}",
+            "content": "{{ product.metafields.seed.size_guide_page_ref.value }}"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": true,
+            "preorder_title": "",
+            "preorder_message": "",
+            "show_preorder_checkbox": false,
+            "preorder_box_color_scheme": ""
+          }
+        },
+        "boxed_text_HQ8KrE": {
+          "type": "boxed-text",
+          "settings": {
+            "text": "Free domestic shipping on orders $175+ and free international shipping on orders $250+. <a href=\"/pages/shipping\" title=\"Shipping\">Learn More</a>"
+          }
+        },
+        "boxed_text_grx7K7": {
+          "type": "boxed-text",
+          "disabled": true,
+          "settings": {
+            "text": ""
+          }
+        },
+        "upsell_tjGLrQ": {
+          "type": "upsell",
+          "settings": {
+            "block_heading": "Pair With",
+            "product_list": "{{ product.metafields.seed.complete_your_set.value }}",
+            "enable_color": false,
+            "image_ratio": "portrait",
+            "picker_type": "dropdown"
+          }
+        },
+        "collapsible_tab_DCC8G6": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "The Details",
+            "icon": "none",
+            "content": "{{ product.metafields.custom.pdp_accordion_2_content | metafield_tag }}",
+            "page": ""
+          }
+        },
+        "collapsible_tab_kQ3WNj": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Size & Fit",
+            "icon": "none",
+            "content": "{{ product.metafields.custom.pdp_accordion_1_content | metafield_tag }}",
+            "page": ""
+          }
+        },
+        "collapsible_tab_4LUbX7": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Fabric & Care",
+            "icon": "none",
+            "content": "{{ product.metafields.custom.pdp_accordion_4_content | metafield_tag }}{{ product.metafields.custom.pdp_accordion_3_content | metafield_tag }}",
+            "page": ""
+          }
+        },
+        "build_a_set_XABpBA": {
+          "type": "build_a_set",
+          "settings": {
+            "color_scheme": "accent-2",
+            "heading": "<strong>Build a Set</strong>",
+            "heading_size": "h3",
+            "description": "<p><strong>SETs are kind of our thing.</strong> To take the guesswork out of getting dressed, we pulled you a few pieces that are even better together. <strong>Consider it your cheat sheet for looking effortlessly put-together.</strong></p>",
+            "button_label": "Build My Look",
+            "image": "shopify://shop_images/build-a-set.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "tags_yd7Wpg",
+        "text_eViiEy",
+        "vendor",
+        "title",
+        "price",
+        "rating_Angnpk",
+        "discounts_EaLcBF",
+        "variant_picker",
+        "size_guide_nEpnaF",
+        "buy_buttons",
+        "boxed_text_HQ8KrE",
+        "boxed_text_grx7K7",
+        "upsell_tjGLrQ",
+        "collapsible_tab_DCC8G6",
+        "collapsible_tab_kQ3WNj",
+        "collapsible_tab_4LUbX7",
+        "build_a_set_XABpBA"
+      ],
+      "settings": {
+        "color_scheme": "scheme-934764a1-9615-4019-b9b3-48a731d9ba00",
+        "enable_sticky_info": true,
+        "media_size": "large",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "gallery_layout": "columns",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "mobile_thumbnails": "hide",
+        "hide_variants": true,
+        "enable_video_looping": true,
+        "space_above": 0,
+        "mobile_space_above": -1
+      }
+    },
+    "1743048191324154ad": {
+      "type": "apps",
+      "blocks": {
+        "archive_instagram_tiktok_ugc_product_feed_BNUk3g": {
+          "type": "shopify://apps/archive-instagram-tiktok-ugc/blocks/product_feed/3bf10f27-2525-4f37-94f5-dedb92556f19",
+          "settings": {
+            "feedId": "48706f9a-3c90-4098-abf4-8a332b9c991c"
+          }
+        }
+      },
+      "block_order": [
+        "archive_instagram_tiktok_ugc_product_feed_BNUk3g"
+      ],
+      "settings": {
+        "section_id": "",
+        "include_margins": true,
+        "custom_class": "",
+        "heading": "",
+        "heading_size": "subheading",
+        "space_above": 3,
+        "mobile_space_above": -1
+      }
+    },
+    "featured_collection_ftReyJ": {
+      "type": "featured-collection",
+      "blocks": {
+        "collection_YE784a": {
+          "type": "collection",
+          "settings": {
+            "title": "More in {{ product.metafields.seed.color_swatch.value.name.value }}",
+            "collection": "{{ product.metafields.seed.color_swatch.value.collection_link.value }}",
+            "color_swatch": "{{ product.metafields.seed.color_swatch.value.hex.value }}",
+            "color_swatch_name": "{{ product.metafields.seed.color_swatch.value.name.value }}",
+            "heading_size": "subheading"
+          }
+        }
+      },
+      "block_order": [
+        "collection_YE784a"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "products_to_show": 8,
+        "columns_desktop": 4,
+        "swipe_on_desktop": true,
+        "show_quick_add": true,
+        "image_ratio": "portrait",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "enable_scrollbar": true,
+        "space_above": 5,
+        "mobile_space_above": -1
+      }
+    },
+    "related_products_AnqmxV": {
+      "type": "related-products",
+      "settings": {
+        "color_scheme": "",
+        "heading": "Recently Viewed",
+        "heading_size": "subheading",
+        "products_to_show": 8,
+        "product_source": "recently_viewed",
+        "columns_desktop": 4,
+        "swipe_on_desktop": true,
+        "show_quick_add": true,
+        "image_ratio": "portrait",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "space_above": 5,
+        "mobile_space_above": -1
+      }
+    },
+    "1743048453f0ad0566": {
+      "type": "apps",
+      "blocks": {
+        "okendo_reviews_widget_hhECnd": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{ product }}",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_reviews_widget_hhECnd"
+      ],
+      "settings": {
+        "section_id": "reviews",
+        "include_margins": true,
+        "custom_class": "",
+        "heading": "Reviews ({{ product.metafields[\"app--1576377--reviews\"].review_count.value }})",
+        "heading_size": "subheading",
+        "space_above": 5,
+        "mobile_space_above": -1
+      }
+    }
+  },
+  "order": [
+    "main",
+    "1743048191324154ad",
+    "featured_collection_ftReyJ",
+    "related_products_AnqmxV",
+    "1743048453f0ad0566"
+  ]
+}

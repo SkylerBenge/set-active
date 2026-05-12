@@ -1,0 +1,328 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "announcement_mtYTnE": {
+          "type": "announcement",
+          "disabled": true,
+          "settings": {
+            "text": "Order with 2 Day Shipping for arrival by 12/24!",
+            "link": "shopify://collections/activewear",
+            "link_text": "Shop Now"
+          }
+        },
+        "announcement-bar-0": {
+          "type": "announcement",
+          "disabled": true,
+          "settings": {
+            "text": "Due to anticipated high order volume, please allow an additional 5–7 business days for processing—including express orders.",
+            "link": "shopify://collections/new",
+            "link_text": ""
+          }
+        },
+        "announcement_EDV6ei": {
+          "type": "announcement",
+          "settings": {
+            "text": "Free U.S. Shipping on Orders $175+ | Free International Shipping on Orders $250+",
+            "link": "shopify://collections/new",
+            "link_text": "Shop Now"
+          }
+        }
+      },
+      "block_order": [
+        "announcement_mtYTnE",
+        "announcement-bar-0",
+        "announcement_EDV6ei"
+      ],
+      "settings": {
+        "color_scheme": "scheme-8a81a26d-a436-44bc-92d5-aeabc1ed0bd8",
+        "rounded": true,
+        "show_line_separator": false,
+        "show_social": false,
+        "auto_rotate": false,
+        "change_slides_speed": 3
+      }
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "mega_menu_group_f3mVRy": {
+          "type": "_mega_menu_group",
+          "settings": {
+            "title": "New",
+            "title_use_accent": false,
+            "top_level_url": "shopify://collections/new"
+          },
+          "blocks": {}
+        },
+        "mega_menu_group_kACCU9": {
+          "type": "_mega_menu_group",
+          "settings": {
+            "title": "Shop All",
+            "title_use_accent": false,
+            "top_level_url": "shopify://collections/all-products"
+          },
+          "blocks": {
+            "menu_block_kUq9eR": {
+              "type": "_menu_block",
+              "settings": {
+                "title": "Categories",
+                "menu": "shop-all-2025-site"
+              },
+              "blocks": {}
+            },
+            "menu_block_RPLk6q": {
+              "type": "_menu_block",
+              "settings": {
+                "title": "Collections",
+                "menu": "shop-all-collections-2025-site"
+              },
+              "blocks": {}
+            },
+            "menu_block_ULDr36": {
+              "type": "_menu_block",
+              "settings": {
+                "title": "Limited Edition",
+                "menu": "2025-site-limited-edition"
+              },
+              "blocks": {}
+            },
+            "cta_block_W8xxkm": {
+              "type": "_cta_block",
+              "settings": {
+                "cta_text": "Shop All",
+                "cta_url": "shopify://collections/all-products",
+                "image": "shopify://shop_images/navigation_-_shop_all_acefb543-3dc4-4f7e-a334-2726a88583b1.png",
+                "x_position_desktop": 50,
+                "y_position_desktop": 50,
+                "override_shopify_position_desktop": true,
+                "image_overlay_opacity": 0,
+                "x_position_mobile": 50,
+                "y_position_mobile": 50,
+                "override_shopify_position_mobile": true
+              },
+              "blocks": {}
+            },
+            "cta_block_MV3afA": {
+              "type": "_cta_block",
+              "settings": {
+                "cta_text": "Activewear",
+                "cta_url": "shopify://collections/activewear",
+                "image": "shopify://shop_images/navigation_-_activewear_5f7773da-d464-415c-a47c-fdacc14a7bb0.png",
+                "x_position_desktop": 50,
+                "y_position_desktop": 50,
+                "override_shopify_position_desktop": true,
+                "image_overlay_opacity": 0,
+                "x_position_mobile": 50,
+                "y_position_mobile": 50,
+                "override_shopify_position_mobile": true
+              },
+              "blocks": {}
+            },
+            "cta_block_UWHkmc": {
+              "type": "_cta_block",
+              "settings": {
+                "cta_text": "Gift Card",
+                "cta_url": "shopify://products/rise-ai-giftcard",
+                "image": "shopify://shop_images/navigation_-_GC.png",
+                "x_position_desktop": 50,
+                "y_position_desktop": 50,
+                "override_shopify_position_desktop": true,
+                "image_overlay_opacity": 10,
+                "x_position_mobile": 50,
+                "y_position_mobile": 50,
+                "override_shopify_position_mobile": true
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "menu_block_kUq9eR",
+            "menu_block_RPLk6q",
+            "menu_block_ULDr36",
+            "cta_block_W8xxkm",
+            "cta_block_MV3afA",
+            "cta_block_UWHkmc"
+          ]
+        },
+        "mega_menu_group_zmaFdk": {
+          "type": "_mega_menu_group",
+          "settings": {
+            "title": "Activewear",
+            "title_use_accent": false,
+            "top_level_url": "shopify://collections/activewear"
+          },
+          "blocks": {
+            "menu_block_WYVXw4": {
+              "type": "_menu_block",
+              "settings": {
+                "title": "Categories",
+                "menu": "activewear-categories-2025-site"
+              },
+              "blocks": {}
+            },
+            "menu_block_YH7hPp": {
+              "type": "_menu_block",
+              "settings": {
+                "title": "Shop by Color",
+                "menu": "shop-by-color-2026-site"
+              },
+              "blocks": {}
+            },
+            "menu_block_EmCTcE": {
+              "type": "_menu_block",
+              "disabled": true,
+              "settings": {
+                "title": "Fabric",
+                "menu": "activewear-fabric-2025-site"
+              },
+              "blocks": {}
+            },
+            "menu_block_e8f9eU": {
+              "type": "_menu_block",
+              "settings": {
+                "title": "New to SET?",
+                "menu": "activewear-new-to-set-2025-site"
+              },
+              "blocks": {}
+            },
+            "cta_block_hQVk4d": {
+              "type": "_cta_block",
+              "settings": {
+                "cta_text": "Luxform®",
+                "cta_url": "shopify://collections/luxform",
+                "image": "shopify://shop_images/navigation_-_lux_f54ea0a9-bd19-4df0-ad53-09455d3b4d4c.png",
+                "x_position_desktop": 50,
+                "y_position_desktop": 50,
+                "override_shopify_position_desktop": true,
+                "image_overlay_opacity": 0,
+                "x_position_mobile": 50,
+                "y_position_mobile": 50,
+                "override_shopify_position_mobile": true
+              },
+              "blocks": {}
+            },
+            "cta_block_GpTQ74": {
+              "type": "_cta_block",
+              "settings": {
+                "cta_text": "Fabric Guide",
+                "cta_url": "shopify://pages/fabric-faq",
+                "image": "shopify://shop_images/navigation_-_fabric_guide_a589d30e-3187-45ba-aa81-49eefe7683b5.png",
+                "x_position_desktop": 50,
+                "y_position_desktop": 50,
+                "override_shopify_position_desktop": true,
+                "image_overlay_opacity": 0,
+                "x_position_mobile": 50,
+                "y_position_mobile": 50,
+                "override_shopify_position_mobile": true
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "menu_block_WYVXw4",
+            "menu_block_YH7hPp",
+            "menu_block_EmCTcE",
+            "menu_block_e8f9eU",
+            "cta_block_hQVk4d",
+            "cta_block_GpTQ74"
+          ]
+        },
+        "mega_menu_group_g7kgwr": {
+          "type": "_mega_menu_group",
+          "settings": {
+            "title": "Sweats",
+            "title_use_accent": false,
+            "top_level_url": "shopify://collections/set-sweats"
+          },
+          "blocks": {}
+        },
+        "mega_menu_group_kwKxCd": {
+          "type": "_mega_menu_group",
+          "settings": {
+            "title": "Sale",
+            "title_use_accent": true,
+            "top_level_url": "shopify://collections/sale"
+          },
+          "blocks": {}
+        },
+        "mega_menu_group_ArUaEf": {
+          "type": "_mega_menu_group",
+          "disabled": true,
+          "settings": {
+            "title": "Gift Guides",
+            "title_use_accent": false,
+            "top_level_url": "shopify://pages/gift-guides"
+          },
+          "blocks": {}
+        },
+        "mega_menu_group_pamizY": {
+          "type": "_mega_menu_group",
+          "disabled": true,
+          "settings": {
+            "title": "SETMAS",
+            "title_use_accent": true,
+            "top_level_url": "shopify://collections/setmas"
+          },
+          "blocks": {
+            "menu_block_BTibnt": {
+              "type": "_menu_block",
+              "name": "Menu",
+              "settings": {
+                "title": "Shop by Day",
+                "menu": "setmas"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "menu_block_BTibnt"
+          ]
+        }
+      },
+      "block_order": [
+        "mega_menu_group_f3mVRy",
+        "mega_menu_group_kACCU9",
+        "mega_menu_group_zmaFdk",
+        "mega_menu_group_g7kgwr",
+        "mega_menu_group_kwKxCd",
+        "mega_menu_group_ArUaEf",
+        "mega_menu_group_pamizY"
+      ],
+      "settings": {
+        "rounded": true,
+        "logo_position": "middle-center",
+        "menu": "",
+        "menu_type_desktop": "mega",
+        "open_menu_on_hover": true,
+        "sticky_header_type": "on-scroll-up",
+        "show_line_separator": false,
+        "color_scheme": "background-1",
+        "menu_color_scheme": "background-1",
+        "enable_country_selector": false,
+        "enable_language_selector": false,
+        "mobile_logo_position": "left",
+        "margin_bottom": 0,
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "enable_menu_animation": true
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header"
+  ]
+}

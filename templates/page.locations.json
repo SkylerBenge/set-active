@@ -1,0 +1,60 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "store_4h3xBy": {
+      "type": "store",
+      "settings": {
+        "color_scheme": "",
+        "heading": "<strong>Shop SET IRL</strong>",
+        "heading_size": "h3",
+        "address": "<p>Los Angeles, CA<br/>8472B Melrose Place<br/>Los Angeles, CA 90069</p>",
+        "hours": "<p>Hours:<br/>Monday - Saturday: 10am-6pm<br/>Sunday: 11am-6pm</p>",
+        "contact": "<p>Contact:<br/>Phone: (323) 568-1208 Email: popup@setactive.co</p>",
+        "image_ratio": "adapt",
+        "image": "shopify://shop_images/store.png",
+        "x_position_desktop": 50,
+        "y_position_desktop": 50,
+        "override_shopify_position_desktop": true,
+        "image_overlay_opacity": 10,
+        "x_position_mobile": 50,
+        "y_position_mobile": 50,
+        "override_shopify_position_mobile": true,
+        "space_above": 3,
+        "mobile_space_above": -1
+      }
+    },
+    "store_Y8QeTk": {
+      "type": "store",
+      "settings": {
+        "color_scheme": "",
+        "heading": "",
+        "heading_size": "h3",
+        "address": "<p>New York, NY<br/>365 Bleecker St<br/>New York, NY 10014</p>",
+        "hours": "<p>Hours:<br/>Monday - Saturday: 11am-7pm<br/>Sunday: 12pm-6pm</p>",
+        "contact": "<p>Contact:<br/>Phone: (646) 762-1301<br/>Email: setnyc@setactive.co</p>",
+        "image_ratio": "adapt",
+        "x_position_desktop": 50,
+        "y_position_desktop": 50,
+        "override_shopify_position_desktop": true,
+        "image_overlay_opacity": 10,
+        "x_position_mobile": 50,
+        "y_position_mobile": 50,
+        "override_shopify_position_mobile": true,
+        "space_above": 2,
+        "mobile_space_above": -1
+      }
+    }
+  },
+  "order": [
+    "store_4h3xBy",
+    "store_Y8QeTk"
+  ]
+}

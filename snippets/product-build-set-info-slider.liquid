@@ -1,0 +1,13 @@
+<div class="product-info-slider">
+  {% for product in products %}
+    <div class="product-info-wrapper {% unless forloop.first %}hidden{% endunless %}">
+      {% render 'product-build-set-info'
+        ,	product: product
+        , 	product_form_id: product_form_id
+        , section_id: section_id
+        , 	current_variant: current_variant
+        , position: position
+      %}
+    </div>
+  {% endfor %}
+</div>

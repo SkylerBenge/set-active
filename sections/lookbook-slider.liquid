@@ -1,0 +1,289 @@
+{%- liquid
+  capture spacing
+    render 'ucoast-spacing', settings: section.settings
+  endcapture
+  capture color_scheme
+    render 'ucoast-scheme-classes', color_scheme: section.settings.color_scheme, disable_padding: true
+  endcapture
+  if section.index > 2
+    assign loading = 'lazy'
+  else
+    assign loading = 'eager'
+  endif
+-%}
+
+<style>
+    {%- if request.design_mode -%}
+        {% for block in section.blocks %}
+            {% assign vertical_position = block.settings.vertical_position %}
+            {% assign horizontal_position = block.settings.horizontal_position %}
+            {% assign vertical_position_mobile = block.settings.vertical_position_mobile %}
+            {% assign horizontal_position_mobile = block.settings.horizontal_position_mobile %}
+            #lookbook--{{ block.id }} {
+                top: calc({{ vertical_position }}% - {% render 'ucoast-ax', value: 16 %});
+                left: calc({{ horizontal_position }}% - {% render 'ucoast-ax', value: 16 %});
+            }
+        {% endfor %}
+    {%- endif -%}
+    {% assign item_index = 0 %}
+    {% for item in section.settings.items %}
+        {% for hotspot in item.hotspots.value %}
+            {% assign vertical_position = hotspot.position.value.vertical_position %}
+            {% assign horizontal_position = hotspot.position.value.horizontal_position %}
+            {% assign vertical_position_mobile = hotspot.position.value.vertical_position_mobile %}
+            {% assign horizontal_position_mobile = hotspot.position.value.horizontal_position_mobile %}
+            #lookbook--{{ item_index }} {
+                top: calc({{ vertical_position }}% - {% render 'ucoast-ax', value: 16 %});
+                left: calc({{ horizontal_position }}% - {% render 'ucoast-ax', value: 16 %});
+            }
+            {% assign item_index = item_index | plus: 1 %}
+        {% endfor %}
+    {% endfor %}
+</style>
+
+{% render 'section-rounded' %}
+{% render 'ucoast-style-tag', file: 'css-dir-section-lookbook' %}
+
+<div class="{{ spacing }} lookbook-slider {{ color_scheme }} gradient">
+    <div
+    class="isolate{% render 'ucoast-animate', animation: 'slide-in' %}"
+    {% if settings.animations_reveal_on_scroll %}
+    data-cascade
+    {% endif %}>
+        <div class="lookbook-slider-wrapper">
+            <embla-slider class="embla relative" data-mobile-slider="true" data-desktop-slider="true" data-desktop-show="1" data-mobile-show="1" data-duration="20" data-loop="true">
+                <div class="embla__viewport relative">
+                    <ul
+                        class="list-unstyled embla__container"
+                        role="list"
+                    >
+                    {%- if request.design_mode -%}
+                        {% for block in section.blocks %}
+                            {% if block.settings.left_image != blank and block.settings.right_image != blank %}
+                                <li class="embla__slide w-100 block" {{ block.shopify_attributes }}>
+                                    <div class="lookbook-slider-item" style="--aspect-ratio: {{ block.settings.left_image.aspect_ratio | times: 2 }};{{ block.settings.left_image.aspect_ratio }};">
+                                        {{ block.settings.left_image | image_url: width: 950 | image_tag: class: 'm-only-hide m-up-hide' }}
+                                        <div class="s-down-hide lookbook-slider-item-down {% if has_two_mobile_image %}has-two-images{% endif %}">
+                                            <div class="lookbook-slider-item__mobile-image">
+                                                {{ block.settings.left_image | image_url: width: 350 | image_tag }}
+                                            </div>
+                                            <div class="lookbook-slider-item__mobile-image">
+                                                {{ block.settings.right_image | image_url: width: 350 | image_tag }}
+                                            </div>
+                                        </div>
+                                        {% assign product = block.settings.product %}
+                                        {% if product != blank %}
+                                            <lookbook-item id="lookbook--{{ block.id }}">
+                                                {% assign collection = block.settings.collection %}
+                                                {% assign link = block.settings.link %}
+                                                {% assign text = block.settings.text %}
+                                                {% assign button_link = link %}
+                                                {% if button_link == blank %}
+                                                    {% assign button_link = collection.url %}
+                                                {% endif %}
+                                                {% if button_link == blank %}
+                                                    {% assign button_link = product.url %}
+                                                {% endif %}
+                                                {% if text == blank %}
+                                                    {% assign text = 'Shop Now' %}
+                                                {% endif %}
+                                                <button class="lookbook-trigger button button--secondary" type="button">
+                                                    {% render 'brand-icon', icon: 'plus' %}
+                                                </button>
+                                                <div class="lookbook-tooltip {% render 'ucoast-animate', animation: 'fade-in' %}">
+                                                    <p>{% render 'product_title', product: product %}</p>
+                                                    <p>{{ product.price | money }}</p>
+                                                    <p><a href="{{ button_link }}">{{ text }}</a></p>
+                                                </div>
+                                            </lookbook-item>
+                                        {% endif %}
+                                    </div>
+                                </li>
+                            {% endif %}
+                        {% endfor %}
+                    {%- endif -%}
+                    {% assign item_index = 0 %}
+                    {% for item in section.settings.items %}
+                        <li class="embla__slide w-100 block">
+                            <div class="lookbook-slider-item" style="--aspect-ratio: {{ item.mobile_image.value.aspect_ratio | times: 2 }};--aspect-ratio-down: {{ item.mobile_image.value.aspect_ratio }}">
+                                <div class="lookbook-slider-item-down has-two-images">
+                                    <div class="lookbook-slider-item__mobile-image">
+                                        {{ item.mobile_image | image_url: width: 1200 | image_tag }}
+                                    </div>
+                                    <div class="lookbook-slider-item__mobile-image">
+                                        {{ item.mobile_right_image | image_url: width: 1200 | image_tag }}
+                                    </div>
+                                </div>
+                                {% for hotspot in item.hotspots.value %}
+                                    {% assign product = all_products[hotspot.product] %}
+                                    {% assign collection = collections[hotspot.collection] %}
+                                    {% assign link = hotspot.cta_link %}
+                                    {% assign text = hotspot.cta_label %}
+                                    <lookbook-item id="lookbook--{{ item_index }}">
+                                        {% assign button_link = link %}
+                                        {% if button_link == blank %}
+                                            {% assign button_link = collection.url %}
+                                        {% endif %}
+                                        {% if button_link == blank %}
+                                            {% assign button_link = product.url %}
+                                        {% endif %}
+                                        {% if text == blank %}
+                                            {% assign text = 'Shop Now' %}
+                                        {% endif %}
+                                        <button class="lookbook-trigger button button--secondary" type="button">
+                                            {% render 'brand-icon', icon: 'plus' %}
+                                            <span class="patrol-sr-only">Expand lookbook</span>
+                                        </button>
+                                        <div class="lookbook-tooltip {% render 'ucoast-animate', animation: 'fade-in' %}">
+                                            <p>{% render 'product_title', product: product %}</p>
+                                            <p>{{ product.price | money }}</p>
+                                            <p><a href="{{ button_link }}">{{ text }}</a></p>
+                                        </div>
+                                    </lookbook-item>
+                                    {% assign item_index = item_index | plus: 1 %}
+                                {% endfor %}
+                            </div>
+                        </li>
+                    {% endfor %}
+                    </ul>
+                </div>
+                <button class="embla__prev embla__button" aria-label="Previous slide">
+                    {% render 'brand-icon'
+                    , icon: 'caret' %}
+                </button>
+                <button class="embla__next embla__button" aria-label="Next slide">
+                    {% render 'brand-icon'
+                    , icon: 'caret' %}
+                </button>
+            </embla-slider>
+        </div>
+    </div>
+</div>
+
+<style>.lookbook-slider-item__mobile-image img {
+    object-fit: contain !important;
+}</style>
+
+{% schema %}
+    {
+        "name": "Lookbook slider",
+        "settings": [
+            {
+                "type": "metaobject_list",
+                "id": "items",
+                "label": "Items",
+                "metaobject_type": "lookbook"
+            },
+            {
+                "type": "color_scheme",
+                "id": "color_scheme",
+                "label": "t:sections.all.colors.label",
+                "default": "background-1"
+            },
+            {
+                "type": "checkbox",
+                "id": "rounded",
+                "label": "Enable Rounded",
+                "default": false
+            },
+            {
+                "type": "header",
+                "content": "t:sections.all.spacing"
+            },
+            {
+                "type": "range",
+                "id": "space_above",
+                "label": "Space Above",
+                "info": "Set to -1 to disable space above",
+                "min": 0,
+                "max": 10,
+                "default": 4,
+                "unit": "spc",
+                "step": 1
+            },
+            {
+                "type": "range",
+                "id": "mobile_space_above",
+                "label": "Mobile Space Above",
+                "min": -1,
+                "max": 10,
+                "step": 1,
+                "default": -1,
+                "info": "Leave as '-1' to use the same value as the desktop setting."
+            }
+        ],
+        "blocks": [
+            {
+                "type": "item",
+                "name": "Item",
+                "limit": 1,
+                "settings": [
+                    {
+                        "type": "header",
+                        "content": "Header"
+                    },
+                    {
+                        "type": "image_picker",
+                        "id": "left_image",
+                        "label": "Left image"
+                    },
+                    {
+                        "type": "image_picker",
+                        "id": "right_image",
+                        "label": "Right image"
+                    },
+                    {
+                        "type": "header",
+                        "content": "Hotspot"
+                    },
+                    {
+                        "type": "product",
+                        "id": "product",
+                        "label": "Product"
+                    },
+                    {
+                        "type": "collection",
+                        "id": "collection",
+                        "label": "Collection"
+                    },
+                    {
+                        "type": "url",
+                        "id": "cta_link",
+                        "label": "URL"
+                    },
+                    {
+                        "type": "text",
+                        "id": "text",
+                        "label": "CTA Label",
+                        "default": "Shop Now"
+                    },
+                    {
+                        "type": "range",
+                        "id": "horizontal_position",
+                        "label": "Horizontal position",
+                        "min": 0,
+                        "max": 100,
+                        "step": 1,
+                        "unit": "%",
+                        "default": 50
+                    },
+                    {
+                        "type": "range",
+                        "id": "vertical_position",
+                        "label": "Vertical position",
+                        "min": 0,
+                        "max": 100,
+                        "step": 1,
+                        "unit": "%",
+                        "default": 50
+                    }
+                ]
+            }
+        ],
+        "presets": [
+            {
+                "name": "Lookbook slider"
+            }
+        ]
+    }
+{% endschema %}

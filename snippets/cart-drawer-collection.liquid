@@ -1,0 +1,219 @@
+<div class="cart-drawer-collection content-module" data-detail="{{ 'now' | date: '%Y%m%d' }} - Cart Upsells" data-location="Cart">
+    <div class="cart-drawer-collection__header subheading w-100">
+        {% if cart == empty %}
+            {{ 'sections.cart.cart_set_empty' | t }}
+        {% else %}
+            {{ 'sections.cart.cart_set' | t }}
+        {% endif %}
+    </div>
+    <div class="cart-drawer-collection__items flex flex-column w-100">
+        {% assign count = 0 %}
+        {% for product in settings.cart_drawer_collection.products %}
+            {% assign exist_product = cart.items | where: 'product_id', product.id | first %}
+            {% if product.available and count < 3 and exist_product == blank %}
+                {% assign count = count | plus: 1 %}
+                <div class="cart-drawer-collection__item flex w-100">
+                    <a class="cart-drawer-collection__image block" href="{{ product.url }}">
+                        {% render 'art-direction',
+                            desktop_media: product.featured_image,
+                            , wrapper_class: 'w-100 relative block'
+                            , media_class: 'absolute left-0 top-0 w-100 h-100 object-cover'
+                            , mobile_size: 'xs'
+                            , desktop_size: 'xs'
+                            , loading: 'lazy'
+                            , aspect_ratio: 'portrait'
+                        %}
+                    </a>
+                    <div class="cart-drawer-collection__information w-100">
+                        {% comment %} {% render 'product-sales', card_product: product %} {% endcomment %}
+                        {% if product.metafields.custom.tag.value contains 'Limited Edition' %}
+                            <p class="card__tag color-accent">
+                                <a
+                                    href="{{ product.url | within: collection }}"
+                                    class="full-unstyled-link"
+                                >
+                                    Limited Edition
+                                </a>
+                            </p>
+                        {% endif %}
+
+                        {%- liquid
+                            assign cart_collection_fabric_reference_text = product.metafields.custom.fabric_reference | metafield_text: field: 'display_name' | downcase | strip
+                            assign hide_cart_collection_fabric_reference = false
+                            if cart_collection_fabric_reference_text contains 'airluxe'
+                                assign hide_cart_collection_fabric_reference = true
+                            endif
+                        -%}
+                        {% if product.metafields.custom.fabric_reference and hide_cart_collection_fabric_reference == false %}
+                            <p class="card__fabric">
+                                <a
+                                    href="{{ product.url | within: collection }}"
+                                    class="full-unstyled-link"
+                                >
+                                    <strong>
+                                        {{- product.metafields.custom.fabric_reference | metafield_text: field: 'display_name' -}}
+                                    </strong>
+                                </a>
+                            </p>
+                        {% endif %}
+
+                        <p
+                            class="card__heading"
+                            {% if product.featured_media
+                                or settings.card_style == 'card'
+                            %}
+                                id="title-{{ section_id }}-{{ product.id }}"
+                            {% endif %}
+                        >
+                            <a
+                                href="{{ product.url | within: collection }}"
+                                id="CardLink-{{ section_id }}-{{ product.id }}"
+                                class="full-unstyled-link"
+                            >
+                            {% render 'product_title', product: product %}
+                            </a>
+                        </p>
+                        <cart-drawer-collection-form class="block w-100">
+                            <button class="button button--outline cart-drawer-collection__toggle">
+                                {{ 'sections.cart.select_size' | t }}
+                            </button>
+                            <div class="cart-drawer-collection__item-form">
+                                {% assign form_class = 'cart-drawer__variant-picker' %}
+                                {%- unless product.has_only_default_variant -%}
+                                    {% assign form_class = 'cart-drawer__variant-picker hidden' %}
+                                {%- endunless -%}
+                                <div class="{{ form_class }}">
+                                    {%- assign product_form_id = 'cart-drawer-collection-form-' | append: product.id -%}
+                                    {%- form 'product',
+                                        product,
+                                        id: product_form_id,
+                                        class: 'form',
+                                        novalidate: 'novalidate',
+                                        data-type: 'add-to-cart-form'
+                                    -%}
+                                        {% for disclaimer in shop.metaobjects.disclaimer.values %}
+                                            {% for tag in disclaimer.tags.value %}
+                                                {% if product.tags contains tag %}
+                                                            <input type="hidden" name="Disclaimer" value='{{ disclaimer.content | metafield_tag | strip_html | strip_newlines }}'>
+                                                    {% assign disclaimer_found = true %}
+                                                    {% break %}
+                                                {% endif %}
+                                            {% endfor %}
+                                            {% if disclaimer_found %}
+                                                {% break %}
+                                            {% endif %}
+                                        {% endfor %}
+                                        {%- unless product.has_only_default_variant -%}
+                                            {% assign option_index = 'option' %}
+                                            {% for  option in product.options_with_values %}
+                                                {% if option.name == 'Size' %}
+                                                    {% assign option_index = option_index | append: forloop.index %}
+                                                {% endif %}
+                                                {% assign option_i = 'option' %}
+                                                {% assign option_i = option_i | append: forloop.index %}
+                                                <input type="hidden" name="{{ option.name }}" value="{{ product.selected_or_first_available_variant[option_i] }}">
+                                            {% endfor %}
+                                            <label for="cart-drawer-collection-select--{{ product.id }}" class="text-body">
+                                                <strong>Size: </strong><span data-selected-value>{{ product.selected_or_first_available_variant[option_index] }}</span>
+                                            </label>
+                                            <div class="select hidden">
+                                                <select id="cart-drawer-collection-select--{{ product.id }}" class="select__select cart-drawer-collection__select" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                                                    {% for variant in product.variants %}
+                                                        <option value="{{ variant.id }}" data-size="{{ variant[option_index] }}" {% if variant == product.selected_or_first_available_variant %}selected{% endif %}>{{ variant[option_index] }}</option>
+                                                    {% endfor %}
+                                                </select>
+                                                <span class="svg-wrapper">
+                                                    {% render 'brand-icon'
+                                                    , icon: 'caret' %}
+                                                </span>
+                                            </div>
+                                            <div class="size-swatch">
+                                                {%- liquid
+                                                    assign variants_available_arr = product.variants | map: 'available'
+                                                    assign variants_option1_arr = product.variants | map: 'option1'
+                                                    assign variants_option2_arr = product.variants | map: 'option2'
+                                                    assign variants_option3_arr = product.variants | map: 'option3'
+                                                -%}
+                                                {% assign input_checked = false %}
+                                                {% for value in product.options_by_name.Size.values %}
+                                                    {%- liquid
+                                                        assign v = product.variants[forloop.index0]
+                                                        capture inventory_status
+                                                            render 'variant-availability', variant: v
+                                                        endcapture
+                                                        capture inventory_status_text
+                                                            render 'variant-availability', variant: v, output_translation: true
+                                                        endcapture
+                                                    -%}
+                                                <input type="radio" class="hidden cart-drawer-size__input {% if inventory_status != 'InStock' and inventory_status != 'PreOrder' %}disabled{% endif %}" name="{{ product.title | handleize }}--size" id="cart-drawer-size--{{ product.id }}-{{ value | handleize }}" value="{{ value }}" {% if inventory_status != 'OutOfStock' and input_checked == false %}checked{% endif %} data-status="{{ inventory_status }}" data-status-text="{{ inventory_status_text }}" data-variant-id="{{ v.id }}" data-product-id="{{ product.id }}">
+                                                    <label class="cart-drawer-size text-body-sm" for="cart-drawer-size--{{ product.id }}-{{ value | handleize }}">
+                                                        {{ value }}
+                                                    </label>
+                                                    {% if inventory_status != 'OutOfStock' %}
+                                                        {% assign input_checked = true %}
+                                                    {% endif %}
+                                                {% endfor %}
+                                            </div>
+                                        {%- else -%}
+                                            <input type="hidden" value="{{ product.selected_or_first_available_variant.id }}" name="id">
+                                        {%- endunless -%}
+                                        {%- liquid
+                                            assign current_variant = product.selected_or_first_available_variant
+                                            capture inventory_status
+                                                render 'variant-availability', variant: current_variant
+                                            endcapture
+                                            capture inventory_status_text
+                                                render 'variant-availability', variant: current_variant, output_translation: true
+                                            endcapture
+                                        -%}
+                                        <button
+                                        class="button button--outline add-to-cart"
+                                        data-title="{{ product.title }}"
+                                        data-size="{{ current_variant.option2 }}"
+                                        data-status="{{ inventory_status }}"
+                                        data-handle="{{ product.url }}"
+                                        {% if inventory_status == 'ComingSoon' %}
+                                            data-variant-id="{{ current_variant.id }}"
+                                            data-product-id="{{ product.id }}"
+                                        {% elsif inventory_status == 'OutOfStock' %}
+                                            data-oos-popup-trigger="{{ current_variant.id }}"
+                                        {% endif %}
+                                        >
+                                            <span data-uc-inventory-status-text>{{ inventory_status_text }}</span>
+                                            <div class="hidden" data-uc-loading-overlay-spinner>
+                                                <svg
+                                                    aria-hidden="true"
+                                                    focusable="false"
+                                                    class="spinner"
+                                                    viewBox="0 0 66 66"
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                >
+                                                    <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+                                                </svg>
+                                            </div>
+                                        </button>
+                                        {% for value in product.options_by_name.Size.values %}
+                                            {%- liquid
+                                                assign v = product.variants[forloop.index0]
+                                                capture inventory_status
+                                                    render 'variant-availability', variant: v
+                                                endcapture
+                                                capture inventory_status_text
+                                                    render 'variant-availability', variant: v, output_translation: true
+                                                endcapture
+                                            -%}
+                                            <a class="custom-wk-button hidden" href="{{ product.url }}?variant={{ v.id }}">
+                                                <span class="visually-hidden">{{ v.title }}</span>
+                                            </a>
+                                        {% endfor %}
+                                    {%- endform -%}
+                                </div>
+                            </div>
+                            <p class="cart-drawer-collection__item-error text-body-sm color-accent"></p>
+                        </cart-drawer-collection-form>
+                    </div>
+                </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+</div>

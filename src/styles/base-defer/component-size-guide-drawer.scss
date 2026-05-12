@@ -1,0 +1,90 @@
+@import "../global/variables";
+@import "../global/functions";
+
+size-guide-drawer.drawer {
+    z-index: 10002;
+    .drawer__inner {
+        width: ax(462);
+        .size-guide-drawer__inner {
+            padding: $ax24 $ax16;
+            border-top: $ax1 solid rgb(#{$schemaColorSecondaryButtonBorder});
+            flex: 1;
+            overflow-x: hidden;
+            overflow-y: auto;
+            width: 100%;
+
+            .size-guide-drawer__short-description {
+                width: calc(100% + $ax32);
+                margin-left: calc(-1 * $ax16);
+                padding: 0 $ax16 $ax24;
+                border-bottom: $ax1 solid rgb(#{$schemaColorSecondaryButtonBorder});
+                margin-bottom: $ax24;
+
+                & > div > *+*:last-child {
+                    margin-bottom: 0;
+                }
+            }
+
+            &::-webkit-scrollbar {
+                width: #{$ax3};
+            }
+              
+            &::-webkit-scrollbar-thumb {
+                background-color: rgba(#{$schemaColorForeground}, 0.7);
+                border-radius: ax(100);
+            }
+              
+            &::-webkit-scrollbar-track-piece {
+                margin-top: $ax31;
+            }
+        
+            p {
+                margin: 0 0 $ax16;
+                @include clampSize(14, 16);
+        
+                @include media-query($s-up) {
+                    margin: 0 0 $ax24;
+                }
+            }
+
+            .size-guide-table {
+                overflow-x: auto;
+                padding: $ax1 $ax1 $ax2;
+                &::-webkit-scrollbar {
+                    height: #{$ax6};
+                }
+                  
+                &::-webkit-scrollbar-thumb {
+                    background-color: rgba(#{$schemaColorForeground}, 0.7);
+                    border-radius: ax(100);
+                    height: #{$ax6};
+                    cursor: grab;
+
+                    &:active {
+                        cursor: grabbing;
+                    }
+                }
+                  
+                &::-webkit-scrollbar-track-piece {
+                    margin-top: $ax31;
+                }
+
+                &::-webkit-scrollbar:vertical {
+                    display: none;
+                }
+
+                table {
+                    table-layout: inherit;
+                    td {
+                        text-align: center;
+                        padding: $ax12 $ax16;
+                        @include media-query($s-up) {
+                            padding: $ax12 $ax24;
+                        }
+                        @include clampSize(12, 14);
+                    }
+                }
+            }
+        }
+    }
+}

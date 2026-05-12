@@ -1,0 +1,81 @@
+{% liquid
+  capture color_scheme
+    render 'ucoast-scheme-classes', color_scheme: block.settings.color_scheme, disable_padding: true
+  endcapture
+%}
+<div class="collection-hero-block hero-slider">
+    <div class="{{ color_scheme }} {% render 'ucoast-animate' %}">
+        <div
+            class="slideshow banner grid--1-col grid--1-col-tablet grid--1-col-desktop slider slider--everywhere scroll-trigger hero hero--height-{{ block.settings.height }} hero--height-{{ block.settings.height_mobile }} w-100 relative {% render 'ucoast-animate', animation: 'fade-in' %}">
+            {% liquid
+            capture object_position_vars
+                render 'object-position-vars', settings: block.settings
+            endcapture
+            %}
+            {% capture block_markup %}
+
+                {% render 'art-direction',
+                    desktop_image: hero.desktop_image,
+                    desktop_video: hero.desktop_video,
+                    mobile_image: hero.mobile_image,
+                    mobile_video: hero.mobile_video,
+                    wrapper_class: 'z-1',
+                    aspect_ratio: 'fill',
+                    object_position_vars: object_position_vars,
+                    mobile_size: mobile_size,
+                    desktop_size: desktop_size,
+                    overlay_opacity: block.settings.image_overlay_opacity,
+                    loading: 'lzay'
+                %}
+                <span class="banner-content--wrapper absolute top-0 left-0 w-100 h-100 absolute z-2 flex flex-column {{ block.settings.ceontent_position }}">
+                    {% assign position = 'start' %}
+                    {% if block.settings.ceontent_position == 'align-center justify-center' %}
+                        {% assign position = 'center' %}
+                    {% endif %}
+                    {% liquid
+                    capture content_variables
+                        render 'content-variables', position: position, wrap_width: block.settings.wrap_width, mobile_wrap_percent: block.settings.mobile_wrap_percent
+                    endcapture
+                    %}
+                    <span class="banner-content flex flex-column justify-start content-settings" style="{{ content_variables }}">
+                    {% if hero.heading != blank %}
+                        <h2 class="{{ block.settings.heading_size }} banner-content__title m-0">
+                            {{ hero.heading }}
+                        </h2>
+                    {% endif %}
+                    {% if block.settings.bottom_description and block.settings.ceontent_position != 'align-center justify-center' %}
+                        <div class="banner-content__bottom">
+                    {% endif %}
+                    {% if hero.description != blank %}
+                        <div class="banner-content__text text-body m-0">
+                            {{ hero.description | metafield_tag }}
+                        </div>
+                    {% endif %}
+                    {% if hero.button_link.value != blank or hero.second_button_link.value != blank %}
+                        <div class="banner-content__buttons {% if block.settings.button_at_bottom and block.settings.ceontent_position != 'align-center justify-center' %}banner-content__buttons-bottom{% endif %}">
+                            {% if hero.button_link.value != blank %}
+                                <a href="{{ hero.button_link.value.url }}" class="button banner-content__button{% if block.settings.button_style %} button--outline{% else %} button--primary{% endif %}">
+                                    <span>{{ hero.button_link.value.text }}</span>
+                                </a>
+                            {% endif %}
+                            {% if hero.second_button_link.value != blank %}
+                            <a href="{{ hero.second_button_link.value.url }}" class="button banner-content__button{% if block.settings.second_button_style %} button--outline{% else %} button--primary{% endif %}">
+                                <span>{{ hero.second_button_link.value.text }}</span>
+                            </a>
+                        {% endif %}
+                        </div>
+                    {% endif %}
+                    {% if block.settings.bottom_description and block.settings.ceontent_position != 'align-center justify-center' %}
+                        </div>
+                    {% endif %}
+                    </span>
+                </span>
+            {% endcapture %}
+            <div
+            class="slideshow__slide slider__slide grid__item grid--1-col h-100 relative"
+            {% if hero.button_link.value != blank and hero.second_button_link.value == blank %}data-url="{{ hero.button_link.value.url }}"{% endif %}>
+            {{ block_markup }}
+            </div>
+        </div>
+    </div>
+</div>

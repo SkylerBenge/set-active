@@ -1,0 +1,277 @@
+<search-drawer class="drawer fixed left-0 top-0 h-100 flex justify-end">
+  <div id="SearchDrawer" class="search-drawer">
+    <div data-uc-search-drawer-overlay class="search-drawer__overlay fixed top-0 right-0 bottom-0 left-0"></div>
+    <div
+      data-uc-search-drawer-inner
+      class="drawer__inner h-100 flex flex-column overflow-hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="{{ 'sections.cart.title' | t }}"
+      tabindex="-1">
+      <div class="search-drawer__header relative flex">
+        <a
+          href="{{ routes.root_url }}"
+          class="header__heading-link link link--text focus-inset m-only-hide m-up-hide"
+          style="width: {{ settings.logo_width }}px;line-height: 0;">
+          {%- if settings.logo != blank -%}
+            <div class="header__heading-logo-wrapper" style="--logo-ratio: {{ settings.logo.aspect_ratio }}">
+              {%- assign logo_alt = settings.logo.alt | default: shop.name | escape -%}
+              {% render 'ucoast-image'
+                , image: settings.logo
+                , image_class: 'header__heading-logo'
+                , alt: logo_alt
+                , loading: 'eager'
+                , starting_width: settings.logo_width %}
+            </div>
+          {%- else -%}
+            <span class="h2">{{ shop.name }}</span>
+          {%- endif -%}
+        </a>
+        <span class="text-body-lg s-down-hide">{{ 'general.search.search' | t }}</span>
+        <button
+          class="drawer__header absolute flex justify-center align-center semantic-button"
+          type="button"
+          onclick="this.closest('search-drawer').close()"
+          aria-label="{{ 'accessibility.close' | t }}">
+          {% render 'brand-icon'
+            , icon: 'close' %}
+        </button>
+      </div>
+      <div class="search-drawer__form">
+        <div class="search-drawer__input-field relative flex w-100">
+          <input
+            id="search-drawer-input"
+            type="text"
+            name="q"
+            class="search-drawer__input w-100"
+            placeholder=""
+            aria-label="{{ 'general.search.search' | t }}"
+            value="">
+          <label class="hidden" for="search-drawer-input">{{ 'general.search.search' | t }}</label>
+          <button class="search-drawer__input-clear hidden" aria-label="{{ 'general.search.reset' | t }}">Clear</button>
+          {% render 'brand-icon'
+            , icon: 'search' %}
+        </div>
+      </div>
+      <div class="search-drawer__inner">
+        <div class="search-results hidden"></div>
+        <div class="instant-search">
+          {% for block in section.blocks %}
+            {% case block.type %}
+              {% when 'recently_block' %}
+                {% if cart.attributes._viewed_search_terms.size > 0 %}
+                  <div class="search-drawer__link-list">
+                    {% if block.settings.heading != blank %}
+                      <h2 class="search-drawer__link-title">
+                        {{ block.settings.heading }}
+                      </h2>
+                    {% endif %}
+                    {% for handle in cart.attributes._viewed_search_terms %}
+                      <a class="search-drawer__link-item underline-on-hover-child no-underline" href="/search?q={{ handle | strip_html }}">
+                        <span>{{ handle }}</span>
+                      </a>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              {% when 'menu_block' %}
+                {% if block.settings.menu.links != blank %}
+                  <div class="search-drawer__link-list">
+                    {% if block.settings.heading != blank %}
+                      <h2 class="search-drawer__link-title">
+                        {{ block.settings.heading }}
+                      </h2>
+                    {% endif %}
+                    {% for link in block.settings.menu.links %}
+                      <a class="search-drawer__link-item underline-on-hover-child no-underline{% if link.object.metafields.custom.feature_in_menu == true %} color-accent{% endif %}" href="{{ link.url }}">
+                        <span>{{ link.title | escape }}</span>
+                      </a>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              {% when 'cta_block' %}
+              <a class="search-drawer__cta-block underline-on-hover-child no-underline relative" {% if block.settings.cta_link != blank %}href="{{ block.settings.cta_link }}"{% else %}role="link" aria-disabled="true"{% endif %}>
+                  {% liquid
+                    capture object_position_vars
+                      render 'object-position-vars', settings: block.settings
+                    endcapture
+                  %}
+                  {% render 'art-direction'
+                    , desktop_image: block.settings.image
+                    , desktop_video: block.settings.video
+                    , mobile_image: block.settings.mobile_image
+                    , mobile_video: block.settings.mobile_video
+                    , wrapper_class: 'search-drawer__cta-media w-100 relative block'
+                    , media_class: 'absolute left-0 top-0 w-100 h-100 object-cover'
+                    , object_position_vars: object_position_vars
+                    , mobile_size: 'md'
+                    , desktop_size: 'md'
+                    , overlay_opacity: block.settings.image_overlay_opacity
+                    , loading: 'eager'
+                    , aspect_ratio: 'portrait'
+                  %}
+                  <div class="search-drawer__cta-link-wrapper">
+                    <div class="search-drawer__cta-link color-foreground hover-child no-underline">
+                      <span class="search-drawer__cta-text">{{ block.settings.cta_text }}</span>
+                    </div>
+                  </div>
+                </a>
+            {% endcase %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</search-drawer>
+
+{% schema %}
+  {
+    "name": "Search Drawer",
+    "settings": [
+      {
+        "type": "color_scheme",
+        "id": "color_scheme",
+        "label": "t:sections.all.colors.label",
+        "info": "t:sections.image-banner.settings.color_scheme.info",
+        "default": "background-1"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "recently_block",
+        "name": "Recently Block",
+        "settings": [
+          {
+            "type": "inline_richtext",
+            "id": "heading",
+            "label": "Heading"
+          }
+        ],
+        "limit": 1
+      },
+      {
+        "type": "menu_block",
+        "name": "Menu Block",
+        "settings": [
+          {
+            "type": "inline_richtext",
+            "id": "heading",
+            "label": "Heading"
+          },
+          {
+            "type": "link_list",
+            "id": "menu",
+            "label": "Menu"
+          }
+        ]
+      },
+      {
+        "type": "cta_block",
+        "name": "CTA Block",
+        "settings": [
+          {
+            "type": "inline_richtext",
+            "id": "cta_text",
+            "label": "CTA Text"
+          },
+          {
+            "type": "url",
+            "id": "cta_link",
+            "label": "CTA Link"
+          },
+          {
+            "type": "header",
+            "content": "Desktop/Default Media"
+          },
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image"
+          },
+          {
+            "type": "video",
+            "id": "video",
+            "label": "Video"
+          },
+          {
+            "type": "range",
+            "id": "x_position_desktop",
+            "label": "Horizontal Crop",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "default": 50,
+            "unit": "%"
+          },
+          {
+            "type": "range",
+            "id": "y_position_desktop",
+            "label": "Vertical Crop",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "default": 50,
+            "unit": "%"
+          },
+          {
+            "type": "checkbox",
+            "id": "override_shopify_position_desktop",
+            "label": "Override Shopify Focal Points",
+            "default": true,
+            "info": "Replaces Shopify Focal Points for desktop only. Make sure to adjust on mobile separately, even if only a desktop image/video is assigned. If the media is a video, focal points do not work, and the settings above will be applied regardless of this setting."
+          },
+          {
+            "type": "range",
+            "id": "image_overlay_opacity",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "%",
+            "label": "t:sections.image-banner.settings.image_overlay_opacity.label",
+            "default": 0
+          },
+          {
+            "type": "header",
+            "content": "Mobile Overrides"
+          },
+          {
+            "type": "image_picker",
+            "id": "mobile_image",
+            "label": "Image (Mobile)"
+          },
+          {
+            "type": "video",
+            "id": "mobile_video",
+            "label": "Video (Mobile)"
+          },
+          {
+            "type": "range",
+            "id": "x_position_mobile",
+            "label": "Horizontal Crop",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "default": 50,
+            "unit": "%"
+          },
+          {
+            "type": "range",
+            "id": "y_position_mobile",
+            "label": "Vertical Crop",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "default": 50,
+            "unit": "%"
+          },
+          {
+            "type": "checkbox",
+            "id": "override_shopify_position_mobile",
+            "label": "Override Shopify Focal Points",
+            "default": true,
+            "info": "Replaces Shopify Focal Points for mobile. If the media is a video, focal points do not work, and the settings above will be applied regardless of this setting."
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

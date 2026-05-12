@@ -1,0 +1,324 @@
+{% liquid
+	capture spacing
+		render 'ucoast-spacing', settings: section.settings
+	endcapture
+	capture color_scheme
+		render 'ucoast-scheme-classes', color_scheme: section.settings.color_scheme
+	endcapture
+	capture color_scheme_buttons
+		render 'ucoast-scheme-classes', color_scheme: section.settings.color_scheme_buttons
+	endcapture
+%}
+{% render 'ucoast-style-tag', file: 'css-dir-typography-section' %}
+<div class="typography-section {{ color_scheme }}">
+	<div class="page-width {{ spacing }}">
+		<div class="s-down-hide">
+			<p class="text-body">Desktop</p>
+			<div class="grid grid--4-col-desktop grid--4-col-tablet grid--1-col">
+				<div class="grid__item flex flex-column justify-end">
+					<h1 class="h1">H1</h1>
+					<div class="text-body font-description">
+						<p>
+							ROM <br>
+							Regular <br>
+							Font size: 48px / 3rem <br>
+							Line height: 60px / 3.75rem <br>
+							Letter spacing: -2%
+						</p>
+					</div>
+				</div>
+				<div class="grid__item flex flex-column justify-end">
+					<h1 class="h2">H2</h1>
+					<div class="text-body font-description">
+						<p>
+							ROM <br>
+							Medium or Regular <br>
+							Font size: 30px / 1.875rem <br>
+							Line height: 38px / 2.375rem <br>
+							Letter spacing: 0%
+						</p>
+					</div>
+				</div>
+				<div class="grid__item flex flex-column justify-end">
+					<h1 class="h3">H3</h1>
+					<div class="text-body font-description">
+						<p>
+							ROM <br>
+							Medium or Regular <br>
+							Font size: 20px / 1.25rem <br>
+							Line height: 30px / 1.875rem <br>
+							Letter spacing: 0%
+						</p>
+					</div>
+				</div>
+				<div class="grid__item flex flex-column justify-end">
+					<h4 class="subheading">Subhead</h4>
+					<div class="text-body font-description">
+						<p>
+							ROM <br>
+							Regular <br>
+							Font size: 18px / 1.125rem <br>
+							Line height: 28px / 1.75rem <br>
+							Letter spacing: 0%
+						</p>
+					</div>
+				</div>
+				<div class="grid__item flex flex-column justify-end">
+					<p class="text-body">Body</p>
+					<div class="text-body font-description">
+						<p>
+							ROM <br>
+							Regular <br>
+							Font size: 16px / 1rem <br>
+							Line height: 24px / 1.5rem <br>
+							Letter spacing: 0%
+						</p>
+					</div>
+				</div>
+				<div class="grid__item flex flex-column justify-end">
+					<p class="text-body-sm">Small Body</p>
+					<div class="text-body font-description">
+						<p>
+							ROM <br>
+							Regular <br>
+							Font size: 14px / 0.875rem <br>
+							Line height: 20px / 1.25rem <br>
+							Letter spacing: 0%
+						</p>
+					</div>
+				</div>
+				<div class="grid__item flex flex-column justify-end">
+					<p class="text-body-xs">X-Small Body</p>
+					<div class="text-body font-description">
+						<p>
+							ROM <br>
+							Regular <br>
+							Font size: 12px / 0.75rem <br>
+							Line height: 18px / 1.125rem <br>
+							Letter spacing: 0%
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="m-only-hide m-up-hide">
+			<p class="text-body">Mobile</p>
+			<div class="grid grid--4-col-desktop grid--4-col-tablet grid--1-col">
+				<div class="grid__item flex flex-column justify-end">
+					<h1 class="h1">H1</h1>
+					<div class="text-body font-description">
+						<p>
+							ROM <br>
+							Regular <br>
+							Font size: 36px / 2.25rem <br>
+							Line height: 44px / 2.75rem <br>
+							Letter spacing: -2%
+						</p>
+					</div>
+				</div>
+				<div class="grid__item flex flex-column justify-end">
+					<h1 class="h2">H2</h1>
+					<div class="text-body font-description">
+						<p>
+							ROM <br>
+							Medium or Regular <br>
+							Font size: 24px / 1.5rem <br>
+							Line height: 32px / 2.rem <br>
+							Letter spacing: 0%
+						</p>
+					</div>
+				</div>
+				<div class="grid__item flex flex-column justify-end">
+					<h1 class="h3">H3</h1>
+					<div class="text-body font-description">
+						<p>
+							ROM <br>
+							Medium or Regular <br>
+							Font size: 20px / 1.25rem <br>
+							Line height: 30px / 1.875rem <br>
+							Letter spacing: 0%
+						</p>
+					</div>
+				</div>
+				<div class="grid__item flex flex-column justify-end">
+					<h4 class="subheading">Subhead</h4>
+					<div class="text-body font-description">
+						<p>
+							ROM <br>
+							Regular <br>
+							Font size: 16px / 1.rem <br>
+							Line height: 24px / 1.5rem <br>
+							Letter spacing: 0%
+						</p>
+					</div>
+				</div>
+				<div class="grid__item flex flex-column justify-end">
+					<p class="text-body">Body</p>
+					<div class="text-body font-description">
+						<p>
+							ROM <br>
+							Regular <br>
+							Font size: 14px / 0.875rem <br>
+							Line height: 20px / 1.25rem <br>
+							Letter spacing: 0%
+						</p>
+					</div>
+				</div>
+				<div class="grid__item flex flex-column justify-end">
+					<p class="text-body-sm">Small Body</p>
+					<div class="text-body font-description">
+						<p>
+							ROM <br>
+							Regular <br>
+							Font size: 12px / 0.75rem <br>
+							Line height: 18px / 1.125rem <br>
+							Letter spacing: 0%
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="typography-section {{ color_scheme_buttons }}">
+	<div class="page-width {{ spacing }}">
+		<div>
+			<p class="text-body">Buttons</p>
+			<div class="grid grid--2-col">
+				{% comment %} Primary buttons {% endcomment %}
+				<div class="grid__item">
+					<a href="{{ shop.url }}" class="button button--primary">Button</a>
+				</div>
+				<div class="grid__item">
+					<a
+						role="link"
+						aria-disabled="true"
+						class="button button--primary"
+						>Button</a
+					>
+				</div>
+				{% comment %} Outline buttons {% endcomment %}
+				<div class="grid__item">
+					<a href="{{ shop.url }}" class="button button--outline button--small"
+						>Button</a
+					>
+				</div>
+				<div class="grid__item">
+					<a
+						role="link"
+						aria-disabled="true"
+						class="button button--outline button--small"
+						>Button</a
+					>
+				</div>
+				{% comment %} Default buttons {% endcomment %}
+				<div class="grid__item">
+					<a href="{{ shop.url }}" class="button button--secondary button--small"
+						>Button</a
+					>
+				</div>
+				<div class="grid__item">
+					<a
+						role="link"
+						aria-disabled="true"
+						class="button button--secondary button--small"
+						>Button</a
+					>
+				</div>
+			</div>
+			<div class="grid grid--2-col">
+				{% comment %} Primary small buttons {% endcomment %}
+				<div class="grid__item">
+					<a href="{{ shop.url }}" class="button button--primary">Button</a>
+				</div>
+				<div class="grid__item">
+					<a
+						role="link"
+						aria-disabled="true"
+						class="button button--primary"
+						>Button</a
+					>
+				</div>
+				{% comment %} Outline small buttons {% endcomment %}
+				<div class="grid__item">
+					<a href="{{ shop.url }}" class="button button--outline button--small"
+						>Button</a
+					>
+				</div>
+				<div class="grid__item">
+					<a
+						role="link"
+						aria-disabled="true"
+						class="button button--outline button--small"
+						>Button</a
+					>
+				</div>
+				{% comment %} Default small buttons {% endcomment %}
+				<div class="grid__item">
+					<a href="{{ shop.url }}" class="button button--secondary button--small"
+						>Button</a
+					>
+				</div>
+				<div class="grid__item">
+					<a
+						role="link"
+						aria-disabled="true"
+						class="button button--secondary button--small"
+						>Button</a
+					>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+{% schema %}
+	{
+		"name": "Typography",
+		"tag": "section",
+		"class": "section",
+		"settings": [
+			{
+				"type": "color_scheme",
+				"id": "color_scheme",
+				"label": "t:sections.all.colors.label",
+				"default": "background-1"
+			},
+			{
+				"type": "color_scheme",
+				"id": "color_scheme_buttons",
+				"label": "Button section colors",
+				"default": "background-1"
+			},
+			{
+				"type": "header",
+				"content": "t:sections.all.spacing"
+			},
+			{
+				"type": "range",
+				"id": "space_above",
+				"label": "Space Above",
+				"info": "Set to -1 to disable space above",
+				"min": 0,
+				"max": 10,
+				"default": 4,
+				"unit": "spc",
+				"step": 1
+			},
+			{
+				"type": "range",
+				"id": "mobile_space_above",
+				"label": "Mobile Space Above",
+				"min": -1,
+				"max": 10,
+				"step": 1,
+				"default": -1,
+				"info": "Leave as '-1' to use the same value as the desktop setting."
+			}
+		],
+		"presets": [
+			{
+				"name": "Typography"
+			}
+		]
+	}
+{% endschema %}

@@ -1,0 +1,197 @@
+{% liquid
+	assign has_blocks = false
+	if block.blocks != blank and block.blocks.size > 0
+		assign has_blocks = true
+	endif
+%}
+
+{% capture header_block %}
+  {% content_for 'blocks' %}
+{% endcapture %}
+
+{% if has_blocks %}
+	<li class="m-down-hide">
+		{% liquid
+			assign active_block = false
+			if block.settings.top_level_url == request.path
+				assign active_block = true
+			endif
+		%}
+
+		<header-menu>
+			<div
+				id="Details-HeaderMenu-{{ block.id }}"
+				class="mega-menu"
+			>
+				<a
+					{{ block.shopify_attributes }}
+					{% if block.settings.top_level_url != blank %}
+						href="{{ block.settings.top_level_url }}"
+					{% else %}
+						role="link"
+					{% endif %}
+					id="HeaderMenu-{{ block.id }}"
+					aria-haspopup="true"
+					aria-controls="Details-HeaderMenu-{{ block.id }}"
+					{% if section.settings.open_menu_on_hover %}
+						data-summary-hover="on"
+					{% endif %}
+					class="header__menu-item link--text list-menu__item link focus-inset {% if active_block %} underline-always-child {% else %} underline-on-hover-child {% endif %}"
+				>
+					<span class="{% if block.settings.title_use_accent %}color-accent {% endif %} {% if active_block %} header__active-menu-item{% endif %}">
+						{{- block.settings.title | escape -}}
+					</span>
+				</a>
+				<div
+					id="MegaMenu-Content-{{ block.id }}"
+					class="mega-menu__content w-100 left-0 right-0 absolute color-{{ section.settings.menu_color_scheme }} gradient motion-reduce global-settings-popup"
+					tabindex="-1"
+				>
+					<div class="flex flex-wrap w-100 justify-start page-width">
+						<ul class="mega-menu__list page-width" role="list">
+							{{ header_block }}
+						</ul>
+					</div>
+				</div>
+			</div>
+		</header-menu>
+	</li>
+{% else %}
+	<li class="m-down-hide">
+		{% liquid
+			assign active_block = false
+			if block.settings.top_level_url == request.path
+				assign active_block = true
+			endif
+		%}
+		<a
+			{{ block.shopify_attributes }}
+			id="HeaderMenu-{{ block.id }}"
+			href="{{ block.settings.top_level_url }}"
+			class="header__menu-item list-menu__item link link--text focus-inset {% if active_block %} underline-always-child {% else %} underline-on-hover-child {% endif %}"
+			{% if active_block %}
+				aria-current="page"
+			{% endif %}
+			{% if section.settings.open_menu_on_hover %}
+				data-summary-hover="off"
+			{% endif %}
+		>
+			<span class="{% if block.settings.title_use_accent %}color-accent {% endif %} {% if active_block %}header__active-menu-item{% endif %}">
+				{{- block.settings.title | escape -}}
+			</span>
+		</a>
+	</li>
+{% endif %}
+
+<li class="m-up-hide">
+	{% liquid
+		assign active_block = false
+		if block.settings.top_level_url == request.path
+			assign active_block = true
+		endif
+	%}
+	{%- if has_blocks -%}
+		<details
+			id="Details-menu-drawer-menu-item-{{ block.id }}"
+			data-uc-drawer-sub-details="header-drawer"
+		>
+			<summary
+				id="HeaderDrawer-{{ block.id }}"
+				class="menu-drawer__menu-item list-menu__item link link--text focus-inset{% if active_block %} underline-always-child {% else %} underline-on-hover-child {% endif %}"
+				data-uc-drawer-sub-summary="header-drawer"
+			>
+				<span class="{% if block.settings.title_use_accent %}color-accent {% endif %} {% if active_block %} header__active-menu-item{% endif %}">
+					{{- block.settings.title | escape -}}
+				</span>
+				{% render 'brand-icon', icon: 'caret' %}
+			</summary>
+			<div
+				id="link-{{ block.id }}"
+				class="menu-drawer__submenu has-submenu gradient motion-reduce"
+				tabindex="-1"
+			>
+				<div class="menu-drawer__inner-submenu">
+					<button
+						class="menu-drawer__close-button link link--text focus-inset"
+						aria-expanded="true"
+					>
+						{% render 'brand-icon', icon: 'caret' %}
+						{{- block.settings.title | escape -}}
+					</button>
+					<ul
+						class="menu-drawer__menu list-menu"
+						role="list"
+						tabindex="-1"
+					>
+						{{ header_block }}
+					</ul>
+				</div>
+			</div>
+		</details>
+	{%- else -%}
+		{% liquid
+			assign active_block = false
+			if block.settings.top_level_url == request.path
+				assign active_block = true
+			endif
+		%}
+		<a
+			id="HeaderDrawer-{{ block.id }}"
+			href="{{ block.settings.top_level_url }}"
+			class="menu-drawer__menu-item list-menu__item link link--text focus-inset {% if active_block %} underline-always-child {% else %} underline-on-hover-child {% endif %}"
+			{% if active_block %}
+				aria-current="page"
+			{% endif %}
+		>
+			<span class="{% if block.settings.title_use_accent %}color-accent {% endif %} {% if active_block %}header__active-menu-item{% endif %}">
+				{{- block.settings.title | escape -}}
+			</span>
+		</a>
+	{%- endif -%}
+</li>
+
+{% schema %}
+	{
+		"name": "Mega Menu Group",
+		"tag": "li",
+		"settings": [
+			{
+				"type": "text",
+				"id": "title",
+				"label": "Title",
+				"default": "Menu Title"
+			},
+			{
+				"type": "checkbox",
+				"id": "title_use_accent",
+				"label": "Use Accent Color for Title",
+				"default": false
+			},
+			{
+				"type": "url",
+				"id": "top_level_url",
+				"label": "Top Level Url",
+				"info": "Only used if no blocks are added to this menu"
+			}
+		],
+		"blocks": [
+			{
+				"type": "@app"
+			},
+			{
+				"type": "_large_menu_block"
+			},
+			{
+				"type": "_menu_block"
+			},
+			{
+				"type": "_cta_block"
+			}
+		],
+		"presets": [
+			{
+				"name": "Mega Menu Group"
+			}
+		]
+	}
+{% endschema %}

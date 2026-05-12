@@ -1,0 +1,31 @@
+@import "../global/variables";
+@import "../global/functions";
+
+.list-social {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+@include media-query($s-down) {
+    .list-social {
+        justify-content: center;
+    }
+}
+
+.list-social__item .icon {
+    height: #{$ax20};
+    width: #{$ax20};
+}
+
+.list-social__link {
+    align-items: center;
+    display: flex;
+    padding: #{$ax6};
+    color: rgb(#{$schemaColorForeground});
+    margin-right: #{$ax16};
+}
+
+.list-social__link:hover .icon {
+    transform: scale(1.07);
+}

@@ -1,0 +1,16 @@
+# Dev theme: preview at https://setactive.co/?preview_theme_id=133392269397
+# Default environment is dev so `shopify theme dev` uses this theme without -e dev.
+
+[environments.default]
+store = "set-active"
+theme = "133392269397"
+live-reload = "off"
+
+[environments.dev]
+store = "set-active"
+theme = "133392269397"
+live-reload = "off"
+
+[environments.live]
+store = "set-active"
+live-reload = "off"

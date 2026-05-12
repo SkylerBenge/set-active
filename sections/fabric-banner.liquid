@@ -1,0 +1,186 @@
+{%- liquid
+	capture color_scheme
+		render 'ucoast-scheme-classes', color_scheme: section.settings.color_scheme, disable_padding: true
+	endcapture
+	if section.index > 2
+		assign loading = 'lazy'
+	else
+		assign loading = 'eager'
+	endif
+-%}
+
+{% render 'ucoast-style-tag', file: 'css-dir-section-fabric-banner' %}
+
+<div class="fabric-banner {{ color_scheme }} gradient">
+    <div
+		class="isolate{% render 'ucoast-animate', animation: 'slide-in' %}"
+		{% if settings.animations_reveal_on_scroll %}
+			data-cascade
+		{% endif %}
+	>
+        <div class="fabric-banner__container">
+            <div class="fabric-banner__content page-width">
+                {% if section.settings.title != blank %}
+                    {% assign use_h1 = false %}
+                    {% if section.index == 1 %}
+                        <h1 class="fabric-banner__heading {{ section.settings.heading_size }}">{{ section.settings.title }}</h1>
+                    {% else %}
+                        <h2 class="fabric-banner__heading {{ section.settings.heading_size }}">{{ section.settings.title }}</h2>
+                    {% endif %}
+                {% endif %}
+                {% if section.settings.text != blank %}
+                    <div class="fabric-banner__text rte">
+                        {{ section.settings.text }}
+                    </div>
+                {% endif %}
+                {% assign buttons = section.blocks | where: 'type', 'button' %}
+                {% if buttons.size > 0 %}
+                    <div class="fabric-banner__buttons">
+                        <div class="flex align-center">
+                            {% for button in buttons %}
+                                {% if button.settings.button_label != blank %}
+                                    <a
+                                        {% if button.settings.button_link == blank %}
+                                            role="link" aria-disabled="true"
+                                        {% else %}
+                                            href="#section-{{ button.settings.button_link | handleize }}"
+                                        {% endif %}
+                                        class="button {{ button.settings.button_style }}"
+                                    >
+                                        {{- button.settings.button_label | escape -}}
+                                    </a>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+            <div class="fabric-banner__media">
+                <div class="fabric-banner__image-wrapper s-down-hide" style="aspect-ratio: {{ section.settings.image.aspect_ratio }};">
+                    {% if section.settings.image %}
+                        {% render 'ucoast-image',
+                            image: section.settings.image,
+                            image_class: 'fabric-banner__image',
+                            starting_width: section.settings.image.width,
+                            alt: section.settings.title,
+                            loading: loading
+                        %}
+                    {% else %}
+                        {{ 'hero-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                    {% endif %}
+                </div>
+                {% assign mobile_image = section.settings.mobile_image | default: section.settings.image %}
+                <div class="fabric-banner__image-wrapper m-only-hide m-up-hide" style="aspect-ratio: {{ mobile_image.aspect_ratio }};">
+                    {% if mobile_image %}
+                        {% render 'ucoast-image',
+                            image: mobile_image,
+                            image_class: 'fabric-banner__image',
+                            starting_width: mobile_image.width,
+                            alt: section.settings.title,
+                            loading: loading
+                        %}
+                    {% else %}
+                        {{ 'hero-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% schema %}
+    {
+        "name": "Fabric Banner",
+        "settings": [
+            {
+                "type": "inline_richtext",
+                "id": "title",
+                "label": "Title",
+                "default": "<strong>Fabric Guide</strong>"
+            },
+            {
+                "type": "select",
+                "id": "heading_size",
+                "options": [
+                    {
+                    "value": "subheading",
+                    "label": "Subheading"
+                    },
+                    {
+                    "value": "h3",
+                    "label": "t:sections.all.heading_size.options__1.label"
+                    },
+                    {
+                    "value": "h2",
+                    "label": "t:sections.all.heading_size.options__2.label"
+                    },
+                    {
+                    "value": "h1",
+                    "label": "t:sections.all.heading_size.options__3.label"
+                    }
+                ],
+                "default": "h3",
+                "label": "t:sections.all.heading_size.label"
+            },
+            {
+                "type": "richtext",
+                "id": "text",
+                "label": "Text",
+                "default": "<p>From getting active, to actively chilling on the couch. Our activewear goes there.</p>"
+            },
+            {
+                "type": "image_picker",
+                "id": "image",
+                "label": "Image"
+            },
+            {
+                "type": "image_picker",
+                "id": "mobile_image",
+                "label": "Mobile Image"
+            }
+        ],
+        "blocks": [
+            {
+                "type": "button",
+                "name": "Button",
+                "settings": [
+                    {
+                        "type": "text",
+                        "id": "button_label",
+                        "label": "Button Label"
+                    },
+                    {
+                        "type": "text",
+                        "id": "button_link",
+                        "label": "Button Link"
+                    },
+                    {
+						"type": "select",
+						"id": "button_style",
+						"default": "button--primary",
+						"options": [
+							{
+								"value": "button--primary",
+								"label": "Primary"
+							},
+							{
+								"value": "button--secondary",
+								"label": "Secondary"
+							},
+							{
+								"value": "button--outline",
+								"label": "Outline"
+							}
+						],
+						"label": "Button Style"
+					}
+                ]
+            }
+        ],
+        "presets": [
+            {
+                "name": "Fabric Banner"
+            }
+        ]
+    }
+{% endschema %}

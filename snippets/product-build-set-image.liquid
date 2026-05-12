@@ -1,0 +1,43 @@
+{% if product.metafields.custom.product_group.value.products %}
+  {%- for _product in product.metafields.custom.product_group.value.products.value -%}
+    <div class="card__media relative global-media-settings overflow-hidden block {% render 'ucoast-animate', animation: 'fade-in' %} {% if _product.id != product.id %}hidden{% endif %}" data-product-id="{{ _product.id }}">
+      {% if _product.metafields.seed.product_flatlay != blank %}
+        {% assign image = _product.metafields.seed.product_flatlay %}
+      {% elsif _product.featured_image != blank %}
+        {% assign image = _product.featured_image %}
+      {% else %}
+        {% assign image = _product.media[0] %}
+      {% endif %}
+      {% render 'art-direction'
+        , desktop_media: image
+        , media_class: 'motion-reduce block w-100 h-auto'
+        , wrapper_class: 'media--transparent media--hover-effect block'
+        , loading: 'lazy'
+        , aspect_ratio: 'fill'
+        , disable_media_settings: true
+        , desktop_size: 'sm'
+        , mobile_size: 'sm'
+      %}
+    </div>
+  {%- endfor -%}
+{% else %}
+  <div class="card__media relative global-media-settings overflow-hidden block {% render 'ucoast-animate', animation: 'fade-in' %}" data-product-id="{{ product.id }}">
+    {% if product.metafields.seed.product_flatlay != blank %}
+      {% assign image = product.metafields.seed.product_flatlay %}
+    {% elsif product.featured_image != blank %}
+      {% assign image = product.featured_image %}
+    {% else %}
+      {% assign image = product.media[0] %}
+    {% endif %}
+    {% render 'art-direction'
+      , desktop_media: image
+      , media_class: 'motion-reduce block w-100 h-auto'
+      , wrapper_class: 'media--transparent media--hover-effect block'
+      , loading: 'lazy'
+      , aspect_ratio: 'fill'
+      , disable_media_settings: true
+      , desktop_size: 'sm'
+      , mobile_size: 'sm'
+    %}
+  </div>
+{% endif %}

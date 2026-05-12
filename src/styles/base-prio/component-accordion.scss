@@ -1,0 +1,65 @@
+@import "../global/variables";
+@import "../global/functions";
+.accordion summary {
+  display: flex;
+  position: relative;
+  line-height: 1;
+  padding: #{$ax16} 0;
+}
+
+.accordion .summary__title {
+  display: flex;
+  flex: 1;
+}
+
+.accordion .summary__title + .icon-caret {
+  height: calc(#{$fontHeadingScale} * #{$ax6});
+}
+
+.accordion + .accordion {
+  margin-top: 0;
+  border-top: none;
+}
+
+.accordion {
+  margin-top: #{$ax25};
+  margin-bottom: 0;
+  border-top: 1px solid rgb(#{$schemaColorShadow});
+  border-bottom: 1px solid rgb(#{$schemaColorShadow});
+}
+
+.accordion__title {
+  display: inline-block;
+  max-width: calc(100% - #{ax(60)});
+  min-height: #{$ax16};
+  margin: 0;
+  word-break: break-word;
+  font-weight: bold;
+}
+
+.accordion .icon-accordion {
+  align-self: center;
+  fill: rgb(#{$schemaColorForeground});
+  height: calc(#{$fontHeadingScale} * #{$ax20});
+  margin-right: calc(#{$fontHeadingScale} * #{$ax10});
+  width: calc(#{$fontHeadingScale} * #{$ax20});
+}
+
+.accordion details[open] > summary .icon-caret {
+  transform: rotate(180deg);
+}
+
+.accordion__content {
+  margin-bottom: #{$ax20};
+  word-break: break-word;
+  overflow-x: auto;
+  padding: 0;
+
+  p {
+    margin-bottom: #{$ax16};
+  }
+}
+
+.accordion__content img {
+  max-width: 100%;
+}

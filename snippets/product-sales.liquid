@@ -1,0 +1,5 @@
+{%- if card_product.compare_at_price > card_product.price and card_product.available -%}
+    <p class="product__text inline-richtext color-accent">
+        {{- 'products.product.on_sale' | t -}}
+    </p>
+{%- endif -%}

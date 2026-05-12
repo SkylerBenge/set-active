@@ -1,0 +1,8 @@
+{%- liquid
+    assign color = product.selected_or_first_available_variant.option1 | downcase
+    assign fabric = product.metafields.custom.fabric | downcase | default: ''
+    assign fabric_reference = product.metafields.custom.fabric_reference | metafield_text: field: 'display_name' | downcase | default: ''
+    assign base_title = product.title | split: ' - ' | first | downcase | remove: fabric | remove: fabric_reference | remove: 'airluxe™' | remove: 'airluxe' | remove: color | remove: '™ - ' | remove: ' - ' | strip
+    assign edge_cases = base_title | replace: 'set', 'SET' | replace: ' la ', ' LA '
+-%}
+<span class="tt-capitalize">{{ edge_cases | escape }}</span>

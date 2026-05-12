@@ -1,0 +1,34 @@
+@import "../global/variables";
+@import "../global/functions";
+
+.shopify-policy__container {
+    padding: 0 $ax48;
+    margin-top: $ax48;
+    margin-bottom: $ax48;
+    max-width: ax(764);
+
+    @include media-query($s-down) {
+        padding: 0 $ax16;
+        margin-top: $ax16;
+        margin-bottom: $ax16;
+    }
+
+    .shopify-policy__title {
+        h1 {
+            margin-top: 0;
+            margin-bottom: $ax24;
+            @include clampSize(20, 20);
+            font-weight: bold;
+
+            @include media-query($s-down) {
+                margin-bottom: $ax16;
+            }
+        }
+    }
+
+    .shopify-policy__body {
+        p {
+            margin: $ax16 0;
+        }
+    }
+}

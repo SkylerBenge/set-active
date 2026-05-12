@@ -1,0 +1,343 @@
+{%- liquid
+	capture spacing
+		render 'ucoast-spacing', settings: section.settings
+	endcapture
+	capture color_scheme
+		render 'ucoast-scheme-classes', color_scheme: section.settings.color_scheme
+	endcapture
+	if section.index > 2
+		assign loading = 'lazy'
+	else
+		assign loading = 'eager'
+	endif
+-%}
+
+{% render 'ucoast-style-tag', file: 'css-dir-section-collection-carousel' %}
+
+{% if section.blocks.size > 0 %}
+    <multicolum-carousel class="{{ spacing }} multicolum-carousel {{ color_scheme }} gradient block w-100">
+        <div
+            class="isolate{% render 'ucoast-animate', animation: 'slide-in' %}"
+            {% if settings.animations_reveal_on_scroll %}
+                data-cascade
+            {% endif %}
+        >
+            <div class="page-width">
+                <div class="grid grid--1-col grid--2-col-tablet grid--2-col-desktop">
+                    <div class="grid__item multicolum-carousel__info">
+                        <div class="flex flex-column h-100">
+                            {% if section.settings.heading != blank %}
+                                <h2 class="text-body multicolum-carousel__heading">{{ section.settings.heading }}</h2>
+                            {% endif %}
+                            {% assign button_link = nil %}
+                            <ul class="multicolum-carousel__info-list list-unstyled {% if section.settings.heading == blank %}empty__heading{% endif %}">
+                                {% for block in section.blocks %}
+                                    {% liquid
+                                        assign collection = block.settings.collection
+                                        assign title = block.settings.title | defualt: collection.title
+                                        assign image = block.settings.image | default: collection.featured_image
+                                        assign link = block.settings.link | default: collection.url
+                                    %}
+                                    {% if title != blank and link != blank %}
+                                        <li>
+                                        <a class="multicolum-carousel__info-item {% if button_link == blank %}active{% endif %}" href="{{ link }}" title="{{ title | strip_html }}">
+                                            {{ title }}{% if block.settings.trademark != blank %}<span><strong class="trademark">{{ block.settings.trademark }}</strong></span>{% endif %}
+                                        </a>
+                                        </li>
+                                        {% if button_link == blank %}
+                                            {% assign button_link = link %}
+                                        {% endif %}
+                                    {% endif %}
+                                {% endfor %}
+                            </ul>
+                            {% if section.settings.button_label != blank %}
+                                <a
+                                    class="{{ section.settings.button_style }}"
+                                    {% if button_link == blank %}
+                                        role="link" aria-disabled="true"
+                                    {% else %}
+                                        href="{{ button_link }}"
+                                    {% endif %}
+                                >
+                                    {{- section.settings.button_label | escape -}}
+                                    {% if block.settings.button_style == 'link animate-arrow' %}
+                                        <span class="icon-wrap"
+                                            >&nbsp;
+                                            {%- render 'icon-default',
+                                                icon: 'arrow'
+                                            -%}
+                                        </span>
+                                    {% endif %}
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="grid__item multicolum-carousel__image-carousel">
+                        <embla-slider class="embla" data-mobile-slider="true" data-desktop-slider="true" data-desktop-show="1" data-mobile-show="1" data-duration="20">
+                            <div class="embla__viewport relative">
+                                <ul
+                                    class="list-unstyled embla__container"
+                                    role="list"
+                                >
+                                {% for block in section.blocks %}
+                                    {% liquid
+                                        assign collection = block.settings.collection
+                                        assign title = block.settings.title | defualt: collection.title
+                                        assign image = block.settings.image | default: collection.featured_image
+                                        assign link = block.settings.link | default: collection.url
+                                    %}
+                                    {% if title != blank and link != blank %}
+                                        <li
+                                            class="embla__slide w-100 block global-media-settings"
+                                            {{ block.shopify_attributes }}
+                                        >
+                                            <a class="multicolum-carousel__image block w-100 media--square" href="{{ link }}">
+                                                <span class="patrol-sr-only">
+                                                    {{ block.settings.title | default: collection.title | default: 'View Collection' }}
+                                                </span>
+                                                {% liquid
+                                                    capture object_position_vars
+                                                        render 'object-position-vars', settings: block.settings
+                                                    endcapture
+                                                %}
+                                                {% render 'art-direction',
+                                                    desktop_image: image,
+                                                    desktop_video: block.settings.video,
+                                                    mobile_image: block.settings.mobile_image | default: block.settings.collection.featured_image,
+                                                    mobile_video: block.settings.mobile_video,
+                                                    wrapper_class: 'w-100 block relative',
+                                                    aspect_ratio: section.settings.image_ratio,
+                                                    object_position_vars: object_position_vars,
+                                                    mobile_size: mobile_size,
+                                                    desktop_size: desktop_size,
+                                                    overlay_opacity: block.settings.image_overlay_opacity,
+                                                    loading: loading
+                                                %}
+                                            </a>
+                                        </li>
+                                    {% endif %}
+                                {% endfor %}
+                                </ul>
+                                {% if section.settings.enable_dots %}
+                                    <div class="embla__dots"></div>
+                                {% endif %}
+                            </div>
+                        </embla-slider>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </multicolum-carousel>
+{% endif %}
+
+{% render 'vite', vite: 'js-dir-section-multicolum-carousel.ts' %}
+
+{% schema %}
+{
+  "name": "Multicolum Carousel",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "transparent-bg"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "SET in Motion"
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Label",
+      "default": "Shop Now"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Button Style",
+      "default": "link animate-arrow",
+      "options": [
+        {
+          "value": "link animate-arrow",
+          "label": "Link"
+        },
+        {
+          "value": "button button--primary",
+          "label": "Primary Button"
+        },
+        {
+          "value": "button button--secondary",
+          "label": "Secondary Button"
+        },
+        {
+          "value": "button button--outline",
+          "label": "Outline Button"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_dots",
+      "label": "Enable Dots",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.spacing"
+    },
+    {
+      "type": "range",
+      "id": "space_above",
+      "label": "Space Above",
+      "info": "Set to -1 to disable space above",
+      "min": 0,
+      "max": 10,
+      "default": 4,
+      "unit": "spc",
+      "step": 1
+    },
+    {
+      "type": "range",
+      "id": "mobile_space_above",
+      "label": "Mobile Space Above",
+      "min": -1,
+      "max": 10,
+      "step": 1,
+      "default": -1,
+      "info": "Leave as '-1' to use the same value as the desktop setting."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "trademark",
+          "label": "Trademark Symbol"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "header",
+          "content": "Desktop/Default Media"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video"
+        },
+        {
+          "type": "range",
+          "id": "x_position_desktop",
+          "label": "Horizontal Crop",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50,
+          "unit": "%"
+        },
+        {
+          "type": "range",
+          "id": "y_position_desktop",
+          "label": "Vertical Crop",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50,
+          "unit": "%"
+        },
+        {
+          "type": "checkbox",
+          "id": "override_shopify_position_desktop",
+          "label": "Override Shopify Focal Points",
+          "default": true,
+          "info": "Replaces Shopify Focal Points for desktop only. Make sure to adjust on mobile separately, even if only a desktop image/video is assigned. If the media is a video, focal points do not work, and the settings above will be applied regardless of this setting."
+        },
+        {
+          "type": "range",
+          "id": "image_overlay_opacity",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "t:sections.image-banner.settings.image_overlay_opacity.label",
+          "default": 0
+        },
+        {
+          "type": "header",
+          "content": "Mobile Overrides"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image",
+          "label": "Image (Mobile)"
+        },
+        {
+          "type": "video",
+          "id": "mobile_video",
+          "label": "Video (Mobile)"
+        },
+        {
+          "type": "range",
+          "id": "x_position_mobile",
+          "label": "Horizontal Crop",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50,
+          "unit": "%"
+        },
+        {
+          "type": "range",
+          "id": "y_position_mobile",
+          "label": "Vertical Crop",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50,
+          "unit": "%"
+        },
+        {
+          "type": "checkbox",
+          "id": "override_shopify_position_mobile",
+          "label": "Override Shopify Focal Points",
+          "default": true,
+          "info": "Replaces Shopify Focal Points for mobile. If the media is a video, focal points do not work, and the settings above will be applied regardless of this setting."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Multicolum Carousel"
+    }
+  ]
+}
+{% endschema %}

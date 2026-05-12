@@ -1,0 +1,233 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collapsible_content_ppdiUx": {
+      "type": "collapsible-content",
+      "blocks": {
+        "heading_VGXEMa": {
+          "type": "heading",
+          "settings": {
+            "heading": "<strong>Orders</strong>",
+            "heading_size": "text-body"
+          }
+        },
+        "collapsible_row_VMA3hQ": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I make adjustments to my order after it’s been placed?",
+            "icon": "none",
+            "row_content": "<p>We can’t make any promises, but we’ll give it our best shot. Email us ASAP at hello@setactive.co for any changes regarding size, color, style, shipping address, or order cancellation. Unfortunately, we can’t add items to your order after it’s already been placed. Please note: If you ordered a SET and wish to return only one piece, you will be responsible for the full price of the piece you keep and will be refunded the difference.  </p><p><strong>All sale items are non-refundable and are not eligible for exchange.</strong></p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_jcJkQd": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "My order says delivered but I never received it.",
+            "icon": "none",
+            "row_content": "<p>Please confirm that the shipping address you used matches your location. If so, check with your neighbors to make sure someone near you didn’t receive your package by mistake. We offer Route Package Protection on every order, which covers items/packages that are lost, stolen or damaged in transit. If you paid for Route Package Protection and you cannot locate your package, please file a claim within 15 days of the noted delivery date. If you have any questions or need further assistance, please email hello@setactive.co.</p>",
+            "page": ""
+          }
+        },
+        "heading_iNMzfA": {
+          "type": "heading",
+          "settings": {
+            "heading": "<strong>Shipping</strong>",
+            "heading_size": "text-body"
+          }
+        },
+        "collapsible_row_xkWztR": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "When will my order ship? When will I receive it?",
+            "icon": "none",
+            "row_content": "<p><strong>Standard</strong> domestic orders typically ship within 1-3 business days and will arrive 6-10 business days after your order is shipped. This time includes processing and shipping times.</p><p><strong>Expedited</strong> domestic orders typically ship within 1-3 business days and will arrive 3-7 business days after your order is shipped. This time includes processing and shipping times.</p><p>For <strong>international</strong> orders, please allow up to 6-15 business days for your package to arrive.</p><p>You can track your order with the tracking information provided in your shipment notification email.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_YPknLW": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "When will my pre-order item ship? When will I receive it?",
+            "icon": "none",
+            "row_content": "<p>An item available for pre-order will ship on the date listed in the product description. If you ordered multiple items, your entire order will ship once the pre-order item is available.</p>",
+            "page": ""
+          }
+        },
+        "heading_WFUjEJ": {
+          "type": "heading",
+          "settings": {
+            "heading": "<strong>Returns</strong>",
+            "heading_size": "text-body"
+          }
+        },
+        "collapsible_row_btX4Dp": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What is your return policy?",
+            "icon": "none",
+            "row_content": "<p>We accept returns within 30 days of the delivery date. Items must be unworn, unwashed, and in their original condition with all tags attached. Final sale items are not eligible for return or exchange.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_PkgqXa": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I initiate a return?",
+            "icon": "none",
+            "row_content": "<p>To initiate a return, please visit our Returns Portal and follow the instructions provided.</p>",
+            "page": ""
+          }
+        },
+        "heading_gdbgLb": {
+          "type": "heading",
+          "settings": {
+            "heading": "<strong>Sizing</strong>",
+            "heading_size": "text-body"
+          }
+        },
+        "collapsible_row_rHi38z": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I find my size?",
+            "icon": "none",
+            "row_content": "<p>Please refer to our Size Chart for detailed measurements and recommendations to help you find the perfect fit.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_rGrX8M": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Do you offer plus sizes?",
+            "icon": "none",
+            "row_content": "<p>We are continuously working to expand our size range. Please check the product pages for available sizes.</p>",
+            "page": ""
+          }
+        },
+        "heading_qQTPNh": {
+          "type": "heading",
+          "settings": {
+            "heading": "<strong>Rewards</strong>",
+            "heading_size": "text-body"
+          }
+        },
+        "collapsible_row_Mz6tHj": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I join the rewards program?",
+            "icon": "none",
+            "row_content": "<p>You can join our rewards program by creating an account on our website. Once registered, you'll start earning points for purchases and other activities.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_QH6mJd": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I redeem my points?",
+            "icon": "none",
+            "row_content": "<p>Log in to your account and navigate to the rewards section to view and redeem your points for discounts and other rewards.</p>",
+            "page": ""
+          }
+        },
+        "heading_dTAUV8": {
+          "type": "heading",
+          "settings": {
+            "heading": "<strong>General</strong>",
+            "heading_size": "text-body"
+          }
+        },
+        "collapsible_row_AWrDEk": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Do you offer gift cards?",
+            "icon": "none",
+            "row_content": "<p>Yes, we offer digital gift cards in various denominations. You can purchase them here <a href=\"https://www.touchpoint.com/blog/how-to-create-faq-pages/?utm_source=chatgpt.com\"><span style=\"text-decoration:underline\">Touchpoint</span></a></p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_XqXnkh": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How can I contact customer service?",
+            "icon": "none",
+            "row_content": "<p>For any inquiries, please email us at hello@setactive.co, and our team will be happy to assist you.</p>",
+            "page": ""
+          }
+        },
+        "heading_hUkmr9": {
+          "type": "heading",
+          "settings": {
+            "heading": "<strong>TikTok Shop + Flip</strong>",
+            "heading_size": "text-body"
+          }
+        },
+        "collapsible_row_AMfDwb": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I make a purchase through TikTok Shop or Flip?",
+            "icon": "none",
+            "row_content": "<p>To make a purchase through TikTok Shop or Flip, follow the prompts provided within the respective apps. Ensure that you are logged into your account for a seamless checkout experience.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_BDqFXm": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I return items purchased through TikTok Shop or Flip?",
+            "icon": "none",
+            "row_content": "<p>Returns for items purchased through TikTok Shop or Flip must be initiated through the platform where the purchase was made. Please refer to their respective return policies for guidance.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_VGXEMa",
+        "collapsible_row_VMA3hQ",
+        "collapsible_row_jcJkQd",
+        "heading_iNMzfA",
+        "collapsible_row_xkWztR",
+        "collapsible_row_YPknLW",
+        "heading_WFUjEJ",
+        "collapsible_row_btX4Dp",
+        "collapsible_row_PkgqXa",
+        "heading_gdbgLb",
+        "collapsible_row_rHi38z",
+        "collapsible_row_rGrX8M",
+        "heading_qQTPNh",
+        "collapsible_row_Mz6tHj",
+        "collapsible_row_QH6mJd",
+        "heading_dTAUV8",
+        "collapsible_row_AWrDEk",
+        "collapsible_row_XqXnkh",
+        "heading_hUkmr9",
+        "collapsible_row_AMfDwb",
+        "collapsible_row_BDqFXm"
+      ],
+      "settings": {
+        "caption": "",
+        "heading": "<strong>FAQ</strong>",
+        "heading_size": "h3",
+        "heading_alignment": "left",
+        "layout": "section",
+        "color_scheme": "",
+        "container_color_scheme": "background-1",
+        "open_first_collapsible_row": true,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "space_above": 3,
+        "mobile_space_above": -1
+      }
+    }
+  },
+  "order": [
+    "collapsible_content_ppdiUx"
+  ]
+}

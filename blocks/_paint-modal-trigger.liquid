@@ -1,0 +1,77 @@
+<div class="paint-trigger-flex flex justify-center align-center">
+    <p class="text-body-small">{{ block.settings.text }}</p>
+    <button
+        class="{{ block.settings.button_style }} paint-popup-trigger"
+        type="button"
+        aria-label="{{ block.settings.text }}"
+        aria-haspopup="dialog">
+        {% if block.settings.button_icon != blank %}
+            <span class="btn-icon" style="--icon-aspect-ratio: {{ block.settings.button_icon.aspect_ratio }};">
+                {% render 'ucoast-image',
+                    image: block.settings.button_icon,
+                    starting_width: block.settings.button_icon.width
+                %}
+            </span>
+        {% endif %}
+        <span>{{ block.settings.button_label }}</span>
+    </button>
+</div>
+
+{% schema %}
+    {
+        "tag": null,
+        "name": "Paint Modal Trigger",
+        "settings": [
+            {
+                "type": "inline_richtext",
+                "id": "text",
+                "label": "Text",
+                "default": "While you wait,"
+            },
+            {
+                "type": "header",
+                "content": "Button"
+            },
+            {
+                "type": "text",
+                "id": "button_label",
+                "label": "Button label",
+                "default": "Paint a SET"
+            },
+            {
+                "type": "image_picker",
+                "id": "button_icon",
+                "label": "Button icon"
+            },
+            {
+				"type": "select",
+				"id": "button_style",
+				"label": "Button Style",
+				"default": "button button--secondary",
+				"options": [
+					{
+						"value": "link animate-arrow",
+						"label": "Link"
+					},
+					{
+						"value": "button button--primary",
+						"label": "Primary Button"
+					},
+					{
+						"value": "button button--secondary",
+						"label": "Secondary Button"
+					},
+					{
+						"value": "button button--outline",
+						"label": "Outline Button"
+					}
+				]
+			}
+        ],
+        "presets": [
+            {
+                "name": "Paint Modal Trigger"
+            }
+        ]
+    }
+{% endschema %}

@@ -1,0 +1,273 @@
+{% if card_product.metafields.custom.product_group.value.products %}
+	<card-color-swatches
+		class="flex align-center"
+		{% if search_template %}
+			data-search-template
+		{% endif %}
+	>
+		{% for _product in card_product.metafields.custom.product_group.value.products.value %}
+			{% assign swatch = _product.metafields.seed.color_swatch.value %}
+			{% assign split_swatch = _product.metafields.seed.split_color_swatch.value %}
+			{% assign third_swatch = _product.metafields.custom.third_color_swatch.value %}
+			{% if swatch == blank %}
+				{% paginate shop.metaobjects.color.values by 300 %}
+					{% assign swatch = shop.metaobjects.color.values
+						| where: 'name',
+							_product.selected_or_first_available_variant.option1
+						| first
+					%}
+				{% endpaginate %}
+			{% endif %}
+			<a
+				href="{{ card_product.url }}"
+				class="card-color-swatch__link {% if card_product.id == _product.id %}active{% endif %}  {% if swatch.name contains 'White' or swatch.name contains 'Blanc' or swatch.name contains 'Orca' %}swatch-contrast{% endif %}"
+				data-id="{{ _product.id }}"
+				data-url="{{ _product.url }}"
+				data-handle="{{ _product.handle }}"
+				title="{{ swatch.name }}"
+			>
+				{% if third_swatch != blank and split_swatch != blank %}
+					{% if third_swatch.pattern != blank %}
+						<span
+							class="card-color-swatch__swatch"
+							style="background-image: url({{ third_swatch.pattern | image_url: width: 32 }});"
+							data-handle="{{ _product.handle }}"
+							data-url="{{ _product.url }}"
+							data-id="{{ _product.id }}"
+						>
+							<span class="visually-hidden">
+								{{
+									swatch.name
+									| default: 'default color option'
+								}}
+								/ {{ split_swatch.name }} /
+								{{ third_swatch.name }}
+							</span>
+						</span>
+					{% else %}
+						<span
+							class="card-color-swatch__swatch split-swatch third-swatch"
+							data-handle="{{ _product.handle }}"
+							data-url="{{ _product.url }}"
+							data-id="{{ _product.id }}"
+						>
+							<span
+								class="third_split-left"
+								style="background-color: {{ swatch.hex }};"
+							></span>
+							<span
+								class="third_split-center"
+								style="background-color: {{ third_swatch.hex }};"
+							></span>
+							<span
+								class="third_split-right"
+								style="background-color: {{ split_swatch.hex }};"
+							></span>
+							<span class="visually-hidden">
+								{{-
+									swatch.name
+									| default: 'default color option'
+								}}
+								/ {{ split_swatch.name }} /
+								{{ third_swatch.name -}}
+							</span>
+						</span>
+					{% endif %}
+				{% elsif split_swatch != blank and third_swatch == blank %}
+					{% if split_swatch.pattern != blank %}
+						<span
+							class="card-color-swatch__swatch"
+							style="background-image: url({{ split_swatch.pattern | image_url: width: 32 }});"
+							data-handle="{{ _product.handle }}"
+							data-url="{{ _product.url }}"
+							data-id="{{ _product.id }}"
+						>
+							<span class="visually-hidden">
+								{{
+									swatch.name
+									| default: 'default color option'
+								}}
+								/ {{ split_swatch.name }}
+							</span>
+						</span>
+					{% else %}
+						<span
+							class="card-color-swatch__swatch split-swatch"
+							data-handle="{{ _product.handle }}"
+							data-url="{{ _product.url }}"
+							data-id="{{ _product.id }}"
+						>
+							<span
+								class="split-left"
+								style="background-color: {{ swatch.hex }};"
+							></span>
+							<span
+								class="split-right"
+								style="background-color: {{ split_swatch.hex }};"
+							></span>
+							<span class="visually-hidden">
+								{{-
+									swatch.name
+									| default: 'default color option'
+								}}
+								/ {{ split_swatch.name -}}
+							</span>
+						</span>
+					{% endif %}
+				{% else %}
+					{% if swatch.pattern != blank %}
+						<span
+							class="card-color-swatch__swatch"
+							style="background-image: url({{ swatch.pattern | image_url: width: 32 }});"
+							data-handle="{{ _product.handle }}"
+							data-url="{{ _product.url }}"
+							data-id="{{ _product.id }}"
+						>
+							<span class="visually-hidden">
+								{{
+									swatch.name
+									| default: 'default color option'
+								}}
+							</span>
+						</span>
+					{% else %}
+						<span
+							class="card-color-swatch__swatch"
+							style="background-color: {{ swatch.hex }};"
+							data-handle="{{ _product.handle }}"
+							data-url="{{ _product.url }}"
+							data-id="{{ _product.id }}"
+						>
+							<span class="visually-hidden">
+								{{
+									swatch.name
+									| default: 'default color option'
+								}}
+							</span>
+						</span>
+					{% endif %}
+				{% endif %}
+				<div
+					class="hidden"
+					data-uc-loading-overlay-spinner
+					style="color: {{ swatch.hex }};"
+				>
+					<svg
+						aria-hidden="true"
+						focusable="false"
+						class="spinner"
+						viewBox="0 0 66 66"
+						xmlns="http://www.w3.org/2000/svg"
+					>
+						<circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+					</svg>
+				</div>
+			</a>
+		{% endfor %}
+		{% if card_product.metafields.custom.product_group.value.products.value.count
+				> 5
+		%}
+			<span class="flex justify-center align-center m-only-hide m-up-hide swatch__count card-swatch__count"
+				>+
+				{{
+					card_product.metafields.custom.product_group.value.products.value.count
+					| minus: 5
+				-}}
+			</span>
+		{% endif %}
+		{% if card_product.metafields.custom.product_group.value.products.value.count
+				> 4
+		%}
+			<span class="flex justify-center align-center m-only-hide m-up-hide search-swatch__count"
+				>+
+				{{
+					card_product.metafields.custom.product_group.value.products.value.count
+					| minus: 4
+				-}}
+			</span>
+		{% endif %}
+		{% if card_product.metafields.custom.product_group.value.products.value.count
+				> 5
+		%}
+			<span class="flex justify-center align-center s-down-hide search-swatch__count"
+				>+
+				{{
+					card_product.metafields.custom.product_group.value.products.value.count
+					| minus: 5
+				-}}
+			</span>
+		{% endif %}
+		{% if card_product.metafields.custom.product_group.value.products.value.count
+				> 10
+		%}
+			<span class="flex justify-center align-center s-down-hide card-swatch__count"
+				>+
+				{{
+					card_product.metafields.custom.product_group.value.products.value.count
+					| minus: 10
+				-}}
+			</span>
+		{% endif %}
+	</card-color-swatches>
+{% elsif card_product.metafields.seed.color_swatch.value %}
+	{% assign swatch = card_product.metafields.seed.color_swatch.value %}
+	<card-color-swatches class="flex align-center">
+		{% assign split_swatch = card_product.metafields.seed.split_color_swatch.value %}
+		<a
+			href="{{ card_product.url }}"
+			class="card-color-swatch__link active"
+			data-id="{{ card_product.id }}"
+			data-url="{{ card_product.url }}"
+			data-handle="{{ card_product.handle }}"
+			title="{{ swatch.name }}"
+		>
+			{% if split_swatch != blank %}
+				<span
+					class="card-color-swatch__swatch split-swatch"
+					data-handle="{{ card_product.handle }}"
+					data-url="{{ card_product.url }}"
+					data-id="{{ card_product.id }}"
+				>
+					<span
+						class="split-left"
+						style="background-color: {{ swatch.hex }};"
+					></span>
+					<span
+						class="split-right"
+						style="background-color: {{ split_swatch.hex }};"
+					></span>
+					<span class="visually-hidden">
+						{{- swatch.name }} / {{ split_swatch.name -}}
+					</span>
+				</span>
+			{% else %}
+				<span
+					class="card-color-swatch__swatch"
+					style="background-color: {{ swatch.hex }};"
+					data-handle="{{ card_product.handle }}"
+					data-url="{{ card_product.url }}"
+					data-id="{{ card_product.id }}"
+				>
+					<span class="visually-hidden">
+						{{ swatch.name }}
+					</span>
+				</span>
+			{% endif %}
+			<div
+				class="hidden"
+				data-uc-loading-overlay-spinner
+				style="color: {{ swatch.hex }};"
+			>
+				<svg
+					aria-hidden="true"
+					focusable="false"
+					class="spinner"
+					viewBox="0 0 66 66"
+					xmlns="http://www.w3.org/2000/svg"
+				>
+					<circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+				</svg>
+			</div>
+		</a>
+	</card-color-swatches>
+{% endif %}

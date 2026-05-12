@@ -1,0 +1,21 @@
+{% liquid
+    # constants setup
+    assign result_delimiter = '::'
+    # call main gwp logic function. necessary copy paste, used in cart-drawer.liquid snippet and dynamic cart sections
+    capture gwp_result
+        render 'return-gwp-main'
+    endcapture
+    assign gwp_result = gwp_result | split: result_delimiter
+    assign gwp_offer_handle = gwp_result[0]
+    assign gwp_offer_type = gwp_result[1]
+    assign gwp_offer = metaobjects.gwp_offer[gwp_offer_handle]
+    if gwp_offer == empty or gwp_offer == blank
+        assign gwp_offer_type = 'none'
+    endif
+%}
+
+{% render 'dynamic-cart-footer',
+        cart: cart,
+        gwp_offer: gwp_offer,
+        gwp_offer_type: gwp_offer_type
+%}

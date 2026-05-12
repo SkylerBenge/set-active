@@ -1,0 +1,30 @@
+<div class="product-media-slider">
+  <embla-slider
+    class="embla"
+    data-loop="{{ loop | json }}"
+    data-auto-play="{{ auto_play | json }}"
+    data-delay="3000"
+    data-watch-drag="false"
+    data-duration="20">
+    <div class="embla__viewport">
+      <div class="embla__container grid">
+        {% for product in products %}
+          <div class="embla__slide {% render 'ucoast-animate', animation: 'fade-in' %}">
+            {% render 'product-build-set-image'
+              , product: product %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% if enable_slider_button %}
+      <button class="embla__prev embla__button">
+        {% render 'brand-icon'
+          , icon: 'caret' %}
+      </button>
+      <button class="embla__next embla__button">
+        {% render 'brand-icon'
+          , icon: 'caret' %}
+      </button>
+    {% endif %}
+  </embla-slider>
+</div>

@@ -1,0 +1,63 @@
+@import '../global/variables';
+@import '../global/functions';
+
+.swatch-flex {
+    display: flex;
+    align-items: center;
+    gap: $ax1;
+    margin: 0;
+    flex-wrap: wrap;
+    .swatch-contrast {
+        .swatch{
+            border: $ax1 solid rgb(#{$schemaColorForeground});
+        }
+    }
+    .swatch-link {
+        width: $ax30;
+        height: $ax30;
+        min-width: $ax30;
+        min-height: $ax30;
+        padding: $ax4;
+        border: $ax1 solid rgb(#{$schemaColorOutlineButton});
+        border-radius: 50%;
+
+        &.active, &:hover {
+            border-color: rgb(#{$schemaColorForeground});
+        }
+
+        .swatch {
+            display: block;
+            width: $ax24;
+            height: $ax24;
+            min-width: $ax24;
+            min-height: $ax24;
+            border-radius: 50%;
+
+            &.split-swatch {
+                position: relative;
+                overflow: hidden;
+
+                .split-left, .split-right {
+                    position: absolute;
+                    width: 50%;
+                    height: 100%;
+                    top: 0;
+                }
+
+                .split-left {
+                    left: 0;
+                }
+
+                .split-right {
+                    right: 0;
+                }
+            }
+        }
+    }
+}
+
+.swatch-color-link {
+    bottom: calc(100% - $ax26);
+    position: absolute;
+    right: 0;
+}

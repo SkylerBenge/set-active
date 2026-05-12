@@ -1,0 +1,28 @@
+{%- liquid
+  assign normalized_search_terms = search.terms | downcase | strip
+  assign search_prefix = normalized_search_terms | slice: 0, 4
+  assign should_hide_product_results = false
+
+  if search_prefix == 'airl' or normalized_search_terms contains 'airluxe'
+    assign should_hide_product_results = true
+  endif
+-%}
+
+{% if search.terms == blank %}
+  {% layout 'none' %}
+  <script type='text/javascript'>
+    window.location.href = '/?open=search';
+  </script>
+{% elsif should_hide_product_results %}
+  <script type='text/javascript'>
+    const searchUrl = new URL(window.location.href);
+
+    if (searchUrl.searchParams.get('type') !== 'article,page') {
+      searchUrl.searchParams.set('type', 'article,page');
+      window.location.replace(searchUrl.toString());
+    }
+  </script>
+  {% section 'main-search' %}
+{% else %}
+  {% section 'main-search' %}
+{% endif %}

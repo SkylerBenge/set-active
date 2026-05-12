@@ -1,0 +1,24 @@
+@import '../global/variables';
+@import '../global/functions';
+
+.typography-section .h1,
+.typography-section .h2,
+.typography-section .h3,
+.typography-section .subheading {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.typography-section .grid__item {
+    margin-top: calc(2 * #{$ax50});
+}
+
+@include media-query($s-down) {
+    .typography-section .grid__item {
+        margin-top: calc(2 * #{$ax25});
+    }
+}
+
+.font-description {
+    margin-top: calc(2 * #{$ax32});
+}

@@ -1,0 +1,121 @@
+{% comment %}
+  Renders social icons from brand metafields.
+  Accepts:
+  - class: {String} a class to be added to the <ul> element (optional).
+
+  Usage:
+  {% render 'shop-social-icons',
+  class: 'my-class'
+  %}
+{% endcomment %}
+
+<ul class="list-unstyled list-social{% if class %} {{ class}}{% endif %}" role="list">
+  {%- if shop.brand.metafields.social_links.instagram.value != blank -%}
+    <li class="list-social__item">
+      <a
+        href="{{ shop.brand.metafields.social_links.instagram.value }}"
+        target="_blank"
+        class="link list-social__link">
+        {%- render 'brand-icon'
+          , icon: 'instagram' -%}
+        <span class="visually-hidden">{{ 'general.social.links.instagram' | t }}</span>
+      <span class="patrol-sr-only">, opens in a new tab</span></a>
+    </li>
+  {%- endif -%}
+  {%- if shop.brand.metafields.social_links.youtube.value != blank -%}
+    <li class="list-social__item">
+      <a
+        href="{{ shop.brand.metafields.social_links.youtube.value }}"
+        target="_blank"
+        class="link list-social__link">
+        {%- render 'brand-icon'
+          , icon: 'youtube' -%}
+        <span class="visually-hidden">{{ 'general.social.links.youtube' | t }}</span>
+      </a>
+    </li>
+  {%- endif -%}
+  {%- if shop.brand.metafields.social_links.tiktok.value != blank -%}
+    <li class="list-social__item">
+      <a
+        href="{{ shop.brand.metafields.social_links.tiktok.value }}"
+        target="_blank"
+        class="link list-social__link">
+        {%- render 'brand-icon'
+          , icon: 'tiktok' -%}
+        <span class="visually-hidden">{{ 'general.social.links.tiktok' | t }}</span>
+      <span class="patrol-sr-only">, opens in a new tab</span></a>
+    </li>
+  {%- endif -%}
+  {%- if shop.brand.metafields.social_links.facebook.value != blank -%}
+    <li class="list-social__item">
+      <a
+        href="{{ shop.brand.metafields.social_links.facebook.value }}"
+        target="_blank"
+        class="link list-social__link">
+        {%- render 'brand-icon'
+          , icon: 'facebook' -%}
+        <span class="visually-hidden">{{ 'general.social.links.facebook' | t }}</span>
+      <span class="patrol-sr-only">, opens in a new tab</span></a>
+    </li>
+  {%- endif -%}
+  {%- if shop.brand.metafields.social_links.pinterest.value != blank -%}
+    <li class="list-social__item">
+      <a
+        href="{{ shop.brand.metafields.social_links.pinterest.value }}"
+        target="_blank"
+        class="link list-social__link">
+        {%- render 'brand-icon'
+          , icon: 'pinterest' -%}
+        <span class="visually-hidden">{{ 'general.social.links.pinterest' | t }}</span>
+      </a>
+    </li>
+  {%- endif -%}
+  {%- if shop.brand.metafields.social_links.twitter.value != blank -%}
+    <li class="list-social__item">
+      <a
+        href="{{ shop.brand.metafields.social_links.twitter.value }}"
+        target="_blank"
+        class="link list-social__link">
+        {%- render 'brand-icon'
+          , icon: 'twitter' -%}
+        <span class="visually-hidden">{{ 'general.social.links.twitter' | t }}</span>
+      </a>
+    </li>
+  {%- endif -%}
+  {%- if shop.brand.metafields.social_links.snapchat.value != blank -%}
+    <li class="list-social__item">
+      <a
+        href="{{ shop.brand.metafields.social_links.snapchat.value }}"
+        target="_blank"
+        class="link list-social__link">
+        {%- render 'brand-icon'
+          , icon: 'snapchat' -%}
+        <span class="visually-hidden">{{ 'general.social.links.snapchat' | t }}</span>
+      </a>
+    </li>
+  {%- endif -%}
+  {%- if shop.brand.metafields.social_links.tumblr.value != blank -%}
+    <li class="list-social__item">
+      <a
+        href="{{ shop.brand.metafields.social_links.tumblr.value }}"
+        target="_blank"
+        class="link list-social__link">
+        {%- render 'brand-icon'
+          , icon: 'tumblr' -%}
+        <span class="visually-hidden">{{ 'general.social.links.tumblr' | t }}</span>
+      </a>
+    </li>
+  {%- endif -%}
+  {%- if shop.brand.metafields.social_links.vimeo.value != blank -%}
+    <li class="list-social__item">
+      <a
+        href="{{ shop.brand.metafields.social_links.vimeo.value }}"
+        target="_blank"
+        class="link list-social__link">
+        {%- render 'brand-icon'
+          , icon: 'vimeo' -%}
+        <span class="visually-hidden">{{ 'general.social.links.vimeo' | t }}</span>
+      </a>
+    </li>
+  {%- endif -%}
+</ul>

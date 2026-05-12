@@ -1,0 +1,239 @@
+{% liquid
+	capture color_scheme
+		render 'ucoast-scheme-classes', color_scheme: section.settings.color_scheme, disable_padding: true
+	endcapture
+%}
+
+{% if section.settings.rounded %}
+	{% render 'section-rounded' %}
+{% endif %}
+
+{% render 'ucoast-spacer', settings: section.settings %}
+
+{% style %}
+	#UcLookBook-{{ section.id }} {
+		overflow: hidden;
+	}
+
+	#UcLookBook-{{ section.id }} .look-book__stack {
+		display: flex;
+		flex-direction: column;
+		gap: 0;
+	}
+
+	#UcLookBook-{{ section.id }} .look-book__item {
+		line-height: 0;
+		width: 100%;
+	}
+
+	#UcLookBook-{{ section.id }} .look-book__media {
+		display: block;
+		width: 100%;
+	}
+
+	#UcLookBook-{{ section.id }} .look-book__media img,
+	#UcLookBook-{{ section.id }} .look-book__media picture,
+	#UcLookBook-{{ section.id }} .look-book__media video {
+		display: block;
+	}
+{% endstyle %}
+
+<div
+	id="UcLookBook-{{ section.id }}"
+	class="look-book {{ color_scheme }} {% if section.settings.rounded %}section-rounded{% endif %}"
+>
+	<div class="look-book__stack">
+		{% for block in section.blocks %}
+			{% liquid
+				capture object_position_vars
+					render 'object-position-vars', settings: block.settings
+				endcapture
+
+				assign media_loading = 'lazy'
+				if forloop.first
+					assign media_loading = 'eager'
+				endif
+			%}
+			<div
+				class="look-book__item"
+				id="LookBookItem-{{ section.id }}-{{ forloop.index }}"
+				{{ block.shopify_attributes }}
+			>
+				{% render 'art-direction',
+					desktop_image: block.settings.image,
+					desktop_video: block.settings.video,
+					mobile_image: block.settings.mobile_image,
+					mobile_video: block.settings.mobile_video,
+					wrapper_class: 'look-book__media block relative w-100',
+					aspect_ratio: 'adapt',
+					object_position_vars: object_position_vars,
+					mobile_size: 'lg',
+					desktop_size: 'lg',
+					overlay_opacity: block.settings.image_overlay_opacity,
+					loading: media_loading,
+					unique_id: block.id
+				%}
+			</div>
+		{% endfor %}
+	</div>
+</div>
+
+{% schema %}
+	{
+		"name": "Look Book",
+		"tag": "section",
+		"class": "section section--look-book",
+		"disabled_on": {
+			"groups": ["header", "footer"]
+		},
+		"settings": [
+			{
+				"type": "color_scheme",
+				"id": "color_scheme",
+				"label": "t:sections.all.colors.label",
+				"default": "transparent-bg"
+			},
+			{
+				"type": "checkbox",
+				"id": "rounded",
+				"label": "Section Rounded",
+				"default": false
+			},
+			{
+				"type": "header",
+				"content": "t:sections.all.spacing"
+			},
+			{
+				"type": "range",
+				"id": "space_above",
+				"label": "Space Above",
+				"info": "Set to -1 to disable space above",
+				"min": 0,
+				"max": 12,
+				"default": 0,
+				"unit": "spc",
+				"step": 1
+			},
+			{
+				"type": "range",
+				"id": "mobile_space_above",
+				"label": "Mobile Space Above",
+				"min": -1,
+				"max": 12,
+				"step": 1,
+				"default": -1,
+				"info": "Leave as '-1' to use the same value as the desktop setting."
+			}
+		],
+		"blocks": [
+			{
+				"type": "media",
+				"name": "Media",
+				"settings": [
+					{
+						"type": "header",
+						"content": "Desktop/Default Media"
+					},
+					{
+						"type": "image_picker",
+						"id": "image",
+						"label": "Image"
+					},
+					{
+						"type": "video",
+						"id": "video",
+						"label": "Video"
+					},
+					{
+						"type": "range",
+						"id": "x_position_desktop",
+						"label": "Horizontal Crop",
+						"min": 0,
+						"max": 100,
+						"step": 1,
+						"default": 50,
+						"unit": "%"
+					},
+					{
+						"type": "range",
+						"id": "y_position_desktop",
+						"label": "Vertical Crop",
+						"min": 0,
+						"max": 100,
+						"step": 1,
+						"default": 50,
+						"unit": "%"
+					},
+					{
+						"type": "checkbox",
+						"id": "override_shopify_position_desktop",
+						"label": "Override Shopify Focal Points",
+						"default": true,
+						"info": "Replaces Shopify Focal Points for desktop only. Make sure to adjust on mobile separately, even if only a desktop image/video is assigned. If the media is a video, focal points do not work, and the settings above will be applied regardless of this setting."
+					},
+					{
+						"type": "range",
+						"id": "image_overlay_opacity",
+						"min": 0,
+						"max": 100,
+						"step": 1,
+						"unit": "%",
+						"label": "t:sections.image-banner.settings.image_overlay_opacity.label",
+						"default": 0
+					},
+					{
+						"type": "header",
+						"content": "Mobile Overrides"
+					},
+					{
+						"type": "image_picker",
+						"id": "mobile_image",
+						"label": "Image (Mobile)"
+					},
+					{
+						"type": "video",
+						"id": "mobile_video",
+						"label": "Video (Mobile)"
+					},
+					{
+						"type": "range",
+						"id": "x_position_mobile",
+						"label": "Horizontal Crop",
+						"min": 0,
+						"max": 100,
+						"step": 1,
+						"default": 50,
+						"unit": "%"
+					},
+					{
+						"type": "range",
+						"id": "y_position_mobile",
+						"label": "Vertical Crop",
+						"min": 0,
+						"max": 100,
+						"step": 1,
+						"default": 50,
+						"unit": "%"
+					},
+					{
+						"type": "checkbox",
+						"id": "override_shopify_position_mobile",
+						"label": "Override Shopify Focal Points",
+						"default": true,
+						"info": "Replaces Shopify Focal Points for mobile. If the media is a video, focal points do not work, and the settings above will be applied regardless of this setting."
+					}
+				]
+			}
+		],
+		"presets": [
+			{
+				"name": "Look Book",
+				"blocks": [
+					{
+						"type": "media"
+					}
+				]
+			}
+		]
+	}
+{% endschema %}

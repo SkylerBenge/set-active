@@ -1,0 +1,71 @@
+{%- comment -%}
+  Renders the country picker for the localization form
+
+  Accepts:
+  - localPosition: pass in the position in which the form is coming up to create specific IDs
+{%- endcomment -%}
+
+<div class="disclosure">
+  <button
+    type="button"
+    class="disclosure__button localization-form__select localization-selector link link--text caption-large"
+    aria-expanded="false"
+    aria-controls="{{ localPosition }}List"
+    data-uc-localization-button>
+    <span class="localization-flag">
+      {% render 'ucoast-image',
+        image: localization.country,
+        starting_width: 16,
+        alt: localization.country.name,
+        defer: true,
+        loading: 'lazy'
+      %}
+    </span>
+    <span>
+      {{- localization.country.currency.iso_code }}
+      {{ localization.country.currency.symbol }} | {{ localization.country.name -}}
+    </span>
+    {% render 'brand-icon'
+      , icon: 'caret' %}
+  </button>
+  <div
+    class="disclosure__list-wrapper"
+    hidden
+    data-uc-localization-wrapper>
+    <ul
+      id="{{ localPosition }}List"
+      role="list"
+      class="disclosure__list list-unstyled relative w-max">
+      {%- for country in localization.available_countries -%}
+        <li class="disclosure__item" tabindex="-1">
+          <button
+            class="link link--text disclosure__link caption-large focus-inset w-100{% if country.iso_code == localization.country.iso_code %} disclosure__link--active underline-always {% else %} underline-on-hover {% endif %}"
+            {% if country.iso_code == localization.country.iso_code %}
+            aria-current="true"
+            {% endif %}
+            data-value="{{ country.iso_code }}"
+            data-uc-localization-target>
+            <span class="localization-flag">
+              {% render 'ucoast-image',
+                image: country,
+                starting_width: 16,
+                alt: country.name,
+                defer: true,
+                loading: 'lazy'
+              %}
+            </span>
+            <span class="localization-form__currency">
+              {{- country.currency.iso_code }}
+              {{ country.currency.symbol }} |&nbsp;
+            </span>
+            {{ country.name }}
+          </button>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+<input
+  type="hidden"
+  name="country_code"
+  value="{{ localization.country.iso_code }}">

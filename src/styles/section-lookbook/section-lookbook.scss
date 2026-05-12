@@ -1,0 +1,164 @@
+@import '../global/variables.scss';
+@import '../global/functions.scss';
+
+.lookbook-slider {
+    padding: ax(100) 0;
+
+    @include media-query($s-down) {
+        padding: ax(78) 0 ax(136);
+    }
+    .lookbook-slider-wrapper {
+        max-width: ax(962);
+        margin: 0 auto;
+
+        @include media-query($s-down) {
+            padding: 0 $ax24;
+        }
+
+        .embla__container {
+            margin: 0;
+            .embla__slide {
+                min-width: 100%;
+                @include media-query($s-down) {
+                    padding: 0;
+                }
+                .lookbook-slider-item {
+                    aspect-ratio: var(--aspect-ratio, 1.54);
+                    position: relative;
+                    overflow: hidden;
+
+                    @include media-query($s-down) {
+                        aspect-ratio: var(--aspect-ratio-down, 0.76);
+                    }
+
+                    img {
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        object-position: center;
+                    }
+
+                    .lookbook-slider-item-down {
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        height: 100%;
+
+                        .lookbook-slider-item__mobile-image {
+                            position: relative;
+                            overflow: hidden;
+                            width: 100%;
+                            height: 100%;
+                        }
+
+                        &.has-two-images {
+                            .lookbook-slider-item__mobile-image {
+                                width: 50%;
+                            }
+                        }
+                    }
+
+                    lookbook-item {
+                        position: absolute;
+                        z-index: 1;
+
+                        .lookbook-trigger {
+                            cursor: pointer;
+                            border: none;
+                            width: $ax32;
+                            height: $ax32;
+                            padding: 0;
+                            margin: 0;
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+                            border-radius: 50%;
+
+                            svg {
+                                width: $ax12;
+                                height: $ax12;
+                                transition: 0.3s;
+                            }
+                        }
+
+                        &.active svg {
+                            transform: rotate(45deg);
+                        }
+
+                        .lookbook-tooltip {
+                            background-color: rgba(#{$schemaColorSecondaryButton});
+                            border-radius: $ax6;
+                            padding: $ax16;
+                            position: absolute;
+                            width: max-content;
+                            min-width: ax(144);
+                            top: ax(56);
+                            left: 50%;
+                            transform: translateX(calc(-50% - 1px));
+                            font-size: $ax12;
+
+                            &::before {
+                                display: block;
+                                content: '';
+                                width: $ax12;
+                                height: $ax12;
+                                background-color: rgba(#{$schemaColorSecondaryButton});
+                                position: absolute;
+                                top: 0;
+                                left: 50%;
+                                transform: rotate(45deg) translateX(-50%);
+                            }
+
+                            p {
+                                margin: 0 0 $ax4;
+
+                                &:last-child {
+                                    margin-bottom: 0;
+                                }
+
+                                a {
+                                    color: rgb(#{$schemaColorForeground});
+                                }
+                            }
+                        }
+
+                        &:not(.active) .lookbook-tooltip {
+                            display: none;
+                        }
+                    }
+                }
+            }
+        }
+
+        .embla__button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+
+            @include media-query($s-down) {
+                top: auto;
+                transform: unset;
+                bottom: ax(-58);
+            }
+
+            &.embla__prev {
+                left: ax(-64);
+
+                @include media-query($s-down) {
+                    left: calc(50% - #{$ax48});
+                }
+            }
+
+            &.embla__next {
+                right: ax(-64);
+
+                @include media-query($s-down) {
+                    right: calc(50% - #{$ax48});
+                }
+            }
+        }
+    }
+}

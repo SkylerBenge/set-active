@@ -1,0 +1,239 @@
+@import '../global/variables';
+@import '../global/functions';
+
+$block: 'hero-slider';
+
+.#{$block} {
+    &[data-auto-rate="false"] {
+        .slideshow__autoplay {
+            display: none !important;
+        }
+    }
+
+    .hero {
+        @include media-query($m-down) {
+            &--height-viewport--mobile {
+                max-height: calc(100svh - #{$headerHeight} - #{$announcementHeight});
+                height: 100svh;
+            }
+
+            &--height-large--mobile {
+                height: ax(768);
+            }
+
+            &--height-medium--mobile {
+                height: ax(600);
+            }
+            
+            &--height-small--mobile {
+                height: ax(518);
+            }
+        }
+
+        @include media-query($m-up) {
+            &--height-viewport {
+                max-height: calc(100svh - #{$headerHeight} - #{$announcementHeight});
+                height: 100svh;
+            }
+
+            &--height-large {
+                height: ax(800);
+            }
+
+            &--height-medium {
+                height: ax(696);
+            }
+
+            &--height-small {
+                height: ax(600);
+            }
+        }
+    }
+
+    .slideshow__controls-progress {
+        width: 100%;
+        z-index: 3;
+        top: auto;
+        bottom: 0;
+
+        .slider-counter--dots {
+            position: absolute;
+            top: auto;
+            bottom: #{$ax48};
+            width: 100%;
+            padding: 0 #{$ax48};
+
+            @include media-query($m-down) {
+                padding: 0 #{$ax16};
+                bottom: #{$ax16};
+            }
+
+            .slideshow__control-wrapper {
+                width: 100%;
+                gap: #{$ax8};
+                -moz-column-gap: #{$ax8};
+                -webkit-column-gap: #{$ax8};
+
+                .slider-counter__link {
+                    padding: 0;
+                    padding-top: #{$ax40};
+                    height: #{$ax2};
+                    border-radius: 0;
+                    position: relative;
+                    overflow: hidden;
+                    background-color: transparent;
+                    opacity: 1;
+
+                    @include media-query($m-down) {
+                        padding-top: 0;
+                    }
+
+                    &::before {
+                        content: "";
+                        display: block;
+                        position: absolute;
+                        top: auto;
+                        right: 0;
+                        bottom: 0;
+                        left: 0;
+                        background: rgba(#{$schemaColorForeground}, 0.25);
+                        height: #{$ax2};
+                    }
+
+                    .dot {
+                        display: inline-block;
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        color: rgb(#{$schemaColorForeground});
+                        z-index: 2;
+                        background-color: transparent;
+                        border: none;
+                        width: auto;
+                    }
+
+                    &:hover .dot {
+                        transform: scale(1.0);
+                    }
+
+                    &.slider-counter__link--active {
+                        &::after {
+                            content: "";
+                            display: block;
+                            position: absolute;
+                            top: auto;
+                            right: 0;
+                            bottom: 0;
+                            left: 0;
+                            height: #{$ax2};
+                            background-color: rgba(#{$schemaColorForeground}, 1);
+                        }
+                    }
+                }
+            }
+        }
+
+        .slider-button {
+            display: none;
+        }
+    }
+
+    .slideshow__autoplay-progress {
+        width: #{$ax32};
+        height: #{$ax32};
+        padding: #{$ax10};
+        border-radius: 100%;
+        border: 1px solid;
+        position: absolute;
+        top: #{$ax48};
+        right: #{$ax48};
+        z-index: 4;
+        margin: 0;
+        transition: opacity 0 linear;
+        opacity: 1;
+
+        &:hover {
+            opacity: 0.5;
+        }
+
+        @include media-query($m-down) {
+            top: #{$ax16};
+            right: #{$ax16};
+            width: #{$ax24};
+            height: #{$ax24};
+        }
+
+        .icon {
+            width: #{$ax12};
+            height: #{$ax12};
+        }
+    }
+
+    &.paused .slideshow__controls-progress .slider-counter__link--active::after,
+    .slideshow__autoplay-progress.slideshow__autoplay--paused+.slideshow__controls-progress .slider-counter__link--active::after {
+        animation-play-state: paused !important;
+    }
+
+    &[data-auto-rate="false"] .slider-counter__link--active::after {
+        transform: translateX(0) !important;
+    }
+
+    .banner-content__bottom {
+        position: absolute;
+        margin: 0;
+        bottom: $ax16;
+        left: 0;
+        max-width: calc(#{$componentWrapWidth} * $componentMobileWrapPercent * 0.01);
+        padding: 0 $ax16;
+
+        @include media-query($m-up) {
+            max-width: calc($componentWrapWidth);
+            padding: 0 $ax48;
+        }
+
+        .banner-content__buttons-bottom {
+            position: static !important;
+        }
+
+        @include media-query($m-up) {
+            bottom: $ax48;
+        }
+    }
+
+    &[data-slide="true"][data-slide-type="dots progress"] {
+        .banner-content {
+            .banner-content__buttons-bottom {
+                bottom: calc(#{$ax16} * 1.5);
+
+                @include media-query($m-up) {
+                    bottom: calc(#{$ax48} * 2.5);
+                }
+            }
+
+            .banner-content__bottom {
+                bottom: calc(#{$ax16} * 1.5);
+
+                @include media-query($m-up) {
+                    bottom: calc(#{$ax48} * 2.5);
+                }
+            }
+        }
+
+        .banner-content--wrapper.justify-end {
+            .banner-content {
+                transform: translateY(calc(#{$ax16} * -1.5));
+
+                @include media-query($m-up) {
+                    transform: translateY(calc(#{$ax48} * -1.5));
+                }
+            }
+        }
+    }
+
+    .banner-content--wrapper.justify-end .banner-content__buttons-bottom,
+    .banner-content--wrapper.justify-end .banner-content__bottom,
+    .banner-content--wrapper.justify-center.align-center .banner-content__buttons-bottom,
+    .banner-content--wrapper.justify-center.align-center .banner-content__bottom {
+        position: static;
+    }
+}

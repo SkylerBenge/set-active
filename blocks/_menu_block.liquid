@@ -1,0 +1,71 @@
+{% if block.settings.menu != blank %}
+  <div class="m-down-hide">
+    <h3 id="HeaderMenu-{{ block.id }}" class="m-0 text-body-sm mega-menu__title">
+      {{ block.settings.title | escape }}
+    </h3>
+    {% if block.settings.menu.links != blank %}
+      <ul class="list-unstyled" role="list">
+        {%- for link in block.settings.menu.links -%}
+          <li>
+            <a
+              id="HeaderMenu-{{ block.id }}-{{ link.handle }}"
+              href="{{ link.url }}"
+              class="mega-menu__link link{% if link.current %} underline-always-child{% else %} underline-on-hover-child{% endif %}{% if link.object.metafields.custom.feature_in_menu == true %} color-accent{% endif %}"
+              {% if link.current %}
+              aria-current="page"
+              {% endif %}>
+              {{ link.title | escape }}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {% endif %}
+  </div>
+{% endif %}
+
+
+{% if block.settings.menu.links != blank %}
+  <li class="m-0 text-body-sm mega-menu__title m-up-hide">
+    {{ block.settings.title | escape }}
+  </li>
+  {%- for link in block.settings.menu.links -%}
+    <li class="m-up-hide">
+      <a
+        id="HeaderDrawer-{{ block.id }}-{{ link.handle }}"
+        href="{{ link.url }}"
+        class="menu-drawer__menu-item link link--text list-menu__item focus-inset{% if link.current %} underline-always-child{% else %} underline-on-hover-child{% endif %}{% if link.object.metafields.custom.feature_in_menu == true %} color-accent{% endif %}"
+        {% if link.current %}
+        aria-current="page"
+        {% endif %}>
+        {{
+          link.title | escape
+        }}
+      </a>
+    </li>
+  {%- endfor -%}
+{% endif %}
+
+{% schema %}
+  {
+    "name": "Menu Block",
+    "tag": "li",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Menu Title",
+        "default": "Menu"
+      },
+      {
+        "type": "link_list",
+        "id": "menu",
+        "label": "Menu"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Menu"
+      }
+    ]
+  }
+{% endschema %}

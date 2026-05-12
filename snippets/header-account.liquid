@@ -1,0 +1,37 @@
+{% doc %}
+  Renders the Shopify account component in the header or mobile drawer.
+
+  @param {string} class - CSS classes applied to the shopify-account element
+  @param {string} [menu] - Customer account menu handle
+  @param {string} [label] - Accessible label for the signed-out state
+  @param {boolean} [show_label] - Whether to include visible text next to the signed-out icon
+
+  @example
+  {% render 'header-account', class: 'header__icon header__icon--account' %}
+{% enddoc %}
+
+{%- liquid
+	assign account_menu = menu | default: 'customer-account-main-menu'
+	assign account_label = label
+
+	if account_label == blank
+		if customer
+			assign account_label = 'customer.account_fallback' | t
+		else
+			assign account_label = 'customer.log_in' | t
+		endif
+	endif
+-%}
+
+<shopify-account
+	class="{{ class }}"
+	menu="{{ account_menu }}">
+	<span
+		slot="signed-out-avatar"
+		class="header-account__trigger{% if show_label %} header-account__trigger--with-label{% endif %}">
+		{% render 'brand-icon', icon: 'account' %}
+		{%- if show_label -%}
+			<span class="header-account__label">{{ account_label }}</span>
+		{%- endif -%}
+	</span>
+</shopify-account>

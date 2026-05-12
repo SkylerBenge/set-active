@@ -1,0 +1,255 @@
+{% liquid
+	if section.index > 2
+		assign loading = 'lazy'
+	else
+		assign loading = 'eager'
+	endif
+	capture spacing
+		render 'ucoast-spacing', settings: section.settings
+	endcapture
+	capture color_scheme
+		render 'ucoast-scheme-classes', color_scheme: section.settings.color_scheme, disable_padding: true
+	endcapture
+%}
+{% render 'ucoast-style-tag', file: 'css-dir-section-categories' %}
+{% assign count = 0 %}
+{% for block in section.blocks %}
+	{% if block.type == 'collection' %}
+		{% assign count = count | plus: 1 %}
+	{% else %}
+		{% for metaobject in section.settings.categories %}
+			{% assign count = count | plus: 1 %}
+		{% endfor %}
+	{% endif %}
+{% endfor %}
+{% if count > 0 %}
+<div
+	id="categories-{{ section.id }}"
+	class="categories categories--{{ section.settings.layout }} {{ color_scheme }} isolate gradient {{ spacing }}  {% render 'ucoast-animate' %}"
+>
+	{% if section.settings.heading != blank %}
+		<h2 class="slider-title {{ section.settings.heading_size }}">
+			{{ section.settings.heading }}
+		</h2>
+	{% endif %}
+
+	{% if section.settings.layout == 'portrait' %}
+		{% comment %} For portrait mode, count slides and enable slider if more than 8 {% endcomment %}
+		{% assign total_slides = 0 %}
+		{% for block in section.blocks %}
+			{% if block.type == 'collection' %}
+				{% assign total_slides = total_slides | plus: 1 %}
+			{% elsif block.type == 'metaobjects' %}
+				{% assign total_slides = total_slides | plus: section.settings.categories.size %}
+			{% endif %}
+		{% endfor %}
+
+		{% assign swipe_on_desktop = false %}
+		{% if total_slides > 7 %}
+			{% assign swipe_on_desktop = true %}
+		{% endif %}
+
+		<embla-slider class="embla" data-desktop-slider="{{ swipe_on_desktop | json }}" data-desktop-show="8">
+			<div class="embla__viewport">
+	{% endif %}
+
+	<div class="grid categories-grid grid--2-col grid--3-col-tablet grid--4-col-desktop {% if section.settings.layout == 'portrait' %}embla__container{% endif %}">
+		{% for block in section.blocks %}
+			{% if block.type == 'collection' %}
+				{% liquid
+					assign collection = block.settings.collection
+					assign title = block.settings.title | default: collection.title
+					assign image = block.settings.image | default: collection.featured_image
+				%}
+				<a
+					class="flex align-center grid__item categories-item full-unstyled-link {% if section.settings.layout == 'portrait' %}flex-column embla__slide underline-on-hover-child no-underline{% endif %}"
+					{% if collection != blank %}
+						href="{{ collection.url }}"
+					{% else %}
+						role="link" aria-disabled="true"
+					{% endif %}
+					{{ block.shopify_attributes }}
+				>
+					<div class="categories__img relative overflow-hidden">
+						{% if image != blank %}
+							{% render 'ucoast-image',
+								image: image,
+								image_class: '',
+								starting_width: 250
+							%}
+						{% endif %}
+					</div>
+					<div class="categories__title flex align-center {% if section.settings.layout == 'portrait' %}justify-center{% endif %}">
+						<p class="text-body m-0{% if section.settings.layout == 'portrait' %} hover-child no-underline{% endif %}">{{ title }}</p>
+					</div>
+				</a>
+			{% elsif block.type == 'metaobjects' %}
+				{% for metaobject in section.settings.categories %}
+					{% liquid
+						assign title = metaobject.display_name.value
+						assign collection = metaobject.collection.value
+						assign filter_handle = metaobject.filter_handle.value
+						assign image = metaobject.category_image.value
+					%}
+					<a
+						class="flex align-center grid__item categories-item full-unstyled-link {% if section.settings.layout == 'portrait' %}flex-column embla__slide underline-on-hover-child no-underline{% endif %}"
+						{% if collection != blank %}
+							href="{{ collection.url }}{% if filter_handle != blank %}?filter.v.option.{{ filter_handle }}{% endif %}"
+						{% else %}
+							role="link" aria-disabled="true"
+						{% endif %}
+						{{ block.shopify_attributes }}
+					>
+						<div class="categories__img relative overflow-hidden">
+							{% if image != blank %}
+								{% render 'ucoast-image',
+									image: image,
+									image_class: '',
+									starting_width: 250
+								%}
+							{% endif %}
+						</div>
+						<div class="categories__title flex align-center {% if section.settings.layout == 'portrait' %}justify-center{% endif %}">
+							<p class="text-body m-0{% if section.settings.layout == 'portrait' %} hover-child no-underline{% endif %}">{{ title }}</p>
+						</div>
+					</a>
+				{% endfor %}
+			{% endif %}
+		{% endfor %}
+	</div>
+
+	{% if section.settings.layout == 'portrait' %}
+			</div>
+		</embla-slider>
+	{% endif %}
+</div>
+{% endif %}
+
+{% schema %}
+	{
+		"name": "Categories",
+		"tag": "section",
+		"class": "section section--categories",
+		"disabled_on": {
+			"groups": ["header", "footer"]
+		},
+		"settings": [
+			{
+				"type": "color_scheme",
+				"id": "color_scheme",
+				"label": "t:sections.all.colors.label",
+				"default": "background-1"
+			},
+			{
+				"type": "select",
+				"id": "layout",
+				"label": "Layout",
+				"default": "landscape",
+				"options": [
+					{
+						"value": "landscape",
+						"label": "Landscape"
+					},
+					{
+						"value": "portrait",
+						"label": "Portrait"
+					}
+				]
+			},
+			{
+				"type": "inline_richtext",
+				"id": "heading",
+				"default": "Categories",
+				"label": "t:sections.image-banner.blocks.heading.settings.heading.label"
+			},
+			{
+				"type": "select",
+				"id": "heading_size",
+				"options": [
+					{
+						"value": "subheading",
+						"label": "Subheading"
+					},
+					{
+						"value": "h3",
+						"label": "t:sections.all.heading_size.options__1.label"
+					},
+					{
+						"value": "h2",
+						"label": "t:sections.all.heading_size.options__2.label"
+					},
+					{
+						"value": "h1",
+						"label": "t:sections.all.heading_size.options__3.label"
+					}
+				],
+				"default": "subheading",
+				"label": "t:sections.all.heading_size.label"
+			},
+      {
+        "type": "metaobject_list",
+        "id": "categories",
+        "label": "Categories",
+        "metaobject_type": "category"
+      },
+			{
+				"type": "header",
+				"content": "t:sections.all.spacing"
+			},
+			{
+				"type": "range",
+				"id": "space_above",
+				"label": "Space Above",
+				"info": "Set to -1 to disable space above",
+				"min": 0,
+				"max": 12,
+				"default": 0,
+				"unit": "spc",
+				"step": 1
+			},
+			{
+				"type": "range",
+				"id": "mobile_space_above",
+				"label": "Mobile Space Above",
+				"min": -1,
+				"max": 12,
+				"step": 1,
+				"default": -1,
+				"info": "Leave as '-1' to use the same value as the desktop setting."
+			}
+		],
+		"blocks": [
+			{
+				"type": "collection",
+				"name": "Collecton",
+				"settings": [
+					{
+						"type": "collection",
+						"id": "collection",
+						"label": "Collection"
+					},
+					{
+						"type": "text",
+						"id": "title",
+						"label": "Title"
+					},
+					{
+						"type": "image_picker",
+						"id": "image",
+						"label": "Image"
+					}
+				]
+			},
+			{
+				"type": "metaobjects",
+				"name": "Metaobjects",
+				"settings": []
+			}
+		],
+		"presets": [
+			{
+				"name": "Categories"
+			}
+		]
+	}
+{% endschema %}

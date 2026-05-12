@@ -1,0 +1,104 @@
+@import '../global/variables';
+@import '../global/functions';
+$block: 'card-color-swatches';
+#{$block} {
+    position: relative;
+    z-index: 2;
+    gap: $ax1;
+    margin-bottom: #{$ax8};
+    flex-wrap: wrap;
+
+    .search-swatch__count, .card-swatch__count, .swatch__count {
+        margin-left: $ax8;
+
+        @include media-query($s-down) {
+            margin-left: $ax4;
+        }
+    }
+
+    .swatch-contrast {
+        .card-color-swatch__swatch {
+            border: $ax1 solid rgb(#{$schemaColorForeground});
+        }
+    }
+
+    .card-color-swatch__link {
+        width: $ax22;
+        height: $ax22;
+        min-width: $ax22;
+        min-height: $ax22;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: $ax1 solid rgb(#{$schemaColorOutlineButton});
+        padding: $ax2;
+
+        @include media-query($s-down) {
+            &:nth-of-type(n+6) {
+                display: none;
+            }
+        }
+
+        &.active, &:hover {
+            border-color: rgb(#{$schemaColorForeground});
+        }
+
+        .card-color-swatch__swatch {
+            display: block;
+            width: $ax16;
+            height: $ax16;
+            min-width: $ax16;
+            min-height: $ax16;
+            border-radius: 50%;
+
+            &.split-swatch {
+                position: relative;
+                overflow: hidden;
+
+                .split-left, .split-right {
+                    position: absolute;
+                    width: 50%;
+                    height: 100%;
+                    top: 0;
+                }
+
+                .split-left {
+                    left: 0;
+                }
+
+                .split-right {
+                    right: 0;
+                }
+            }
+        }
+    }
+}
+
+.search-swatch__count {
+    display: none;
+}
+
+.search-results .search-swatch__count {
+    display: flex;
+}
+
+.search-results .card-swatch__count {
+    display: none;
+}
+
+@include media-query($s-up) {
+    card-color-swatches .card-color-swatch__link:nth-of-type(n+11) {
+        display: none;
+    }
+
+    .search-results card-color-swatches .card-color-swatch__link:nth-of-type(n+6) {
+        display: none;
+    }    
+}
+
+@include media-query($s-down) {
+    .search-results card-color-swatches .card-color-swatch__link:nth-of-type(n+5) {
+        display: none;
+    }
+}

@@ -1,0 +1,108 @@
+{% comment %}
+	required vars (passed in settings obj)
+
+	position: 'start' | 'center'
+	wrap_width: int 220-720
+	mobile_wrap_percent: int 51-150
+	title: inline_richtext
+	heading_size: h1 | h2
+	text: inline_richtext
+	button_label: text
+	button_link: url
+	-- not settings
+	use_h1: boolean
+{% endcomment %}
+{% assign position = 'start' %}
+{% if settings.ceontent_position == 'align-center justify-center' %}
+	{% assign position = 'center' %}
+{% endif %}
+{% if settings.ceontent_position contains 'align-end' %}
+	{% assign position = 'right' %}
+{% endif %}
+{% liquid
+	capture content_variables
+		render 'content-variables', position: position, wrap_width: settings.wrap_width, mobile_wrap_percent: settings.mobile_wrap_percent
+	endcapture
+%}
+<span
+	class="banner-content flex flex-column justify-start content-settings"
+	style="{{ content_variables }}"
+>
+	{% if settings.content_image != blank %}
+		{%- assign content_image_w = settings.content_image_width | default: 200 -%}
+		{%- assign content_image_mw = settings.content_image_mobile_width | default: 296 -%}
+		{%- assign content_image_src = settings.content_image | image_url: width: content_image_w -%}
+		<span class="banner-content__image" style="--content-image-w: {{ content_image_w }}px; --content-image-mw: {{ content_image_mw }}px; max-width: 100%;">
+			<img
+				data-uc-multiplier=""
+				src="{{ content_image_src }}"
+				data-src="{{ content_image_src }}"
+				alt="{{ settings.content_image.alt | escape }}"
+				data-srcset="{{ settings.content_image | image_url: width: 200 }} 200w, {{ settings.content_image | image_url: width: 300 }} 300w, {{ settings.content_image | image_url: width: 400 }} 400w, {{ settings.content_image | image_url: width: 600 }} 600w"
+				width="{{ settings.content_image.width }}"
+				height="{{ settings.content_image.height }}"
+				loading="eager"
+				style="width: 100%; height: auto; object-fit: contain;"
+			>
+		</span>
+	{% endif %}
+	{% if settings.eyebrow != blank %}
+		<p class="m-0 banner-content__eyebrow subheading tt-uppercase">
+			{{ settings.eyebrow }}
+		</p>
+	{% endif %}
+	{% if settings.title != blank or title != blank %}
+		{% unless use_h1 %}
+			<h2 class="{{ settings.heading_size }} banner-content__title m-0">
+				{{ title | default: settings.title }}
+			</h2>
+		{% else %}
+			<h1 class="{{ settings.heading_size }} banner-content__title m-0">
+				{{ title | default: settings.title }}
+			</h1>
+		{% endunless %}
+	{% endif %}
+	{% if settings.bottom_description
+		and settings.ceontent_position != 'align-center justify-center'
+	%}
+		<div class="banner-content__bottom">
+	{% endif %}
+	{% if settings.text != blank %}
+		<p class="banner-content__text text-body m-0">
+			{{ settings.text }}
+		</p>
+	{% endif %}
+	{% if settings.button_label != blank
+		and settings.button_link != blank
+		or settings.button_label_2 != blank
+		and settings.button_link_2 != blank
+	%}
+		<div class="banner-content__buttons {% if settings.button_at_bottom and settings.ceontent_position != 'align-center justify-center' %}banner-content__buttons-bottom{% endif %}">
+			{% if settings.button_label != blank
+				and settings.button_link != blank
+			%}
+				<a
+					href="{{ settings.button_link }}"
+					class="button banner-content__button{% if settings.button_style_secondary %} button--outline{% else %} button--secondary{% endif %}"
+				>
+					<span>{{ settings.button_label }}</span>
+				</a>
+			{% endif %}
+			{% if settings.button_label_2 != blank
+				and settings.button_link_2 != blank
+			%}
+				<a
+					href="{{ settings.button_link_2 }}"
+					class="button banner-content__button{% if block.settings.button_style_secondary_2 %} button--outline{% else %} button--secondary{% endif %}"
+				>
+					<span>{{ settings.button_label_2 }}</span>
+				</a>
+			{% endif %}
+		</div>
+	{% endif %}
+	{% if settings.bottom_description
+		and settings.ceontent_position != 'align-center justify-center'
+	%}
+		</div>
+	{% endif %}
+</span>

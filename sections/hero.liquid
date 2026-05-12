@@ -1,0 +1,801 @@
+{% liquid
+	case section.blocks.size
+		when 1
+			assign mobile_size = 'md'
+			assign desktop_size = 'md'
+		when 2
+			assign mobile_size = 'md'
+			assign desktop_size = 'md'
+	endcase
+	if section.index > 2
+		assign loading = 'lazy'
+	else
+		assign loading = 'eager'
+	endif
+	capture color_scheme
+		render 'ucoast-scheme-classes', color_scheme: section.settings.color_scheme, disable_padding: true
+	endcapture
+%}
+
+{% style %}
+	#UcHero-{{ section.id }} .slideshow__controls-progress .slider-counter__link--active::after {
+	  animation: slide-progress{{ section.settings.change_slides_speed }}s linear forwards;
+	}
+
+	@keyframes slide-progress {
+	  0% {
+	    transform: translateX(-100%);
+	  }
+
+	  100% {
+	    transform: translateX(0);
+	  }
+	}
+{% endstyle %}
+{% if section.settings.rounded %}
+	{% render 'section-rounded' %}
+{% endif %}
+{% render 'ucoast-spacer', settings: section.settings %}
+<div
+	id="UcHero-{{ section.id }}"
+	class="{{ color_scheme }} {% render 'ucoast-animate' %} {% if section.settings.rounded %}section-rounded{% endif %}"
+>
+	<slideshow-component
+		class="hero-slider"
+		role="region"
+		aria-roledescription="{{ 'sections.slideshow.carousel' | t }}"
+		aria-label="{{ section.settings.accessibility_info | escape }}"
+		data-auto-rate="{{ section.settings.auto_rotate | json }}"
+		data-slide="{% if section.blocks.size > 1 %}true{% else %}false{% endif %}"
+		data-slide-type="{{ section.settings.slider_visual }}"
+		data-pause-on-hover="{{ section.settings.pause_on_hover | json }}"
+	>
+		{%- if section.settings.auto_rotate and section.blocks.size > 1 -%}
+			{%- if section.settings.slider_visual contains 'progress' -%}
+				<button
+					type="button"
+					class="slideshow__autoplay slider-button no-js-hidden slideshow__autoplay-progress{% if section.settings.auto_rotate == false %} slideshow__autoplay--paused{% endif %}"
+					aria-label="{{ 'sections.slideshow.pause_slideshow' | t }}"
+				>
+					{%- render 'icon-default', icon: 'pause' -%}
+					{%- render 'icon-default', icon: 'play' -%}
+				</button>
+			{% endif %}
+			<div class="slideshow__controls slideshow__controls--top slider-buttons no-js-hidden{% if section.settings.show_text_below %} slideshow__controls--border-radius-mobile{% endif %} {% if section.settings.slider_visual contains 'progress' %}slideshow__controls-progress{% endif %}">
+				<button
+					type="button"
+					class="slider-button slider-button--prev"
+					name="previous"
+					aria-label="{{ 'sections.slideshow.previous_slideshow' | t }}"
+					aria-controls="Slider-{{ section.id }}"
+				>
+					{% render 'icon-default', icon: 'caret' %}
+				</button>
+				<div class="slider-counter slider-counter--{{ section.settings.slider_visual }}{% if section.settings.slider_visual == 'counter' or section.settings.slider_visual == 'numbers' %} caption{% endif %}">
+					{%- if section.settings.slider_visual == 'counter' -%}
+						<span class="slider-counter--current">1</span>
+						<span aria-hidden="true"> / </span>
+						<span class="visually-hidden">
+							{{- 'general.slider.of' | t -}}
+						</span>
+						<span class="slider-counter--total">
+							{{- section.blocks.size -}}
+						</span>
+					{%- else -%}
+						<div class="slideshow__control-wrapper">
+							{%- for block in section.blocks -%}
+								<button
+									class="slider-counter__link slider-counter__link--{{ section.settings.slider_visual }} link"
+									aria-label="{{ 'sections.slideshow.load_slide' | t }} {{ forloop.index }} {{ 'general.slider.of' | t }} {{ forloop.length }}"
+									aria-controls="Slider-{{ section.id }}"
+									{% if section.settings.slider_visual
+											contains 'progress'
+									%}
+										style="width: {{ 100.0 | divided_by: section.blocks.size }}%"
+									{% endif %}
+								>
+									{%- if section.settings.slider_visual
+											== 'numbers'
+									-%}
+										{{ forloop.index -}}
+									{%- else -%}
+										<span class="dot">
+											{% if section.settings.slider_visual
+													contains 'progress'
+											%}
+												{{ block.settings.timer_label }}
+											{% endif -%}
+										</span>
+									{%- endif -%}
+								</button>
+							{%- endfor -%}
+						</div>
+					{%- endif -%}
+				</div>
+				<button
+					type="button"
+					class="slider-button slider-button--next"
+					name="next"
+					aria-label="{{ 'sections.slideshow.next_slideshow' | t }}"
+					aria-controls="Slider-{{ section.id }}"
+				>
+					{% render 'icon-default', icon: 'caret' %}
+				</button>
+
+				{%- if section.settings.auto_rotate -%}
+					{% unless section.settings.slider_visual contains 'progress'
+					%}
+						<button
+							type="button"
+							class="slideshow__autoplay slider-button no-js-hidden{% if section.settings.auto_rotate == false %} slideshow__autoplay--paused{% endif %}"
+							aria-label="{{ 'sections.slideshow.pause_slideshow' | t }}"
+						>
+							{%- render 'icon-default', icon: 'pause' -%}
+							{%- render 'icon-default', icon: 'play' -%}
+						</button>
+					{% endunless %}
+				{%- endif -%}
+			</div>
+			<noscript>
+				<div class="slider-buttons">
+					<div class="slider-counter">
+						{%- for block in section.blocks -%}
+							<a
+								href="#Slide-{{ section.id }}-{{ forloop.index }}"
+								class="slider-counter__link link"
+								aria-label="{{ 'sections.slideshow.load_slide' | t }} {{ forloop.index }} {{ 'general.slider.of' | t }} {{ forloop.length }}"
+							>
+								{{ forloop.index }}
+							</a>
+						{%- endfor -%}
+					</div>
+				</div>
+			</noscript>
+		{%- endif -%}
+
+		<div
+			class="slideshow banner grid--1-col slider slider--everywhere scroll-trigger hero hero--height-{{ section.settings.height }} hero--height-{{ section.settings.height_mobile }}--mobile w-100 relative {% render 'ucoast-animate', animation: 'fade-in' %}"
+			id="Slider-{{ section.id }}"
+			aria-live="polite"
+			aria-atomic="true"
+			data-autoplay="{{ section.settings.auto_rotate }}"
+			data-speed="{{ section.settings.change_slides_speed }}"
+		>
+			{% for block in section.blocks %}
+				{% liquid
+					capture object_position_vars
+						render 'object-position-vars', settings: block.settings
+					endcapture
+
+					assign slide_loading = loading
+					if forloop.index == 2
+						assign slide_loading = 'lazy'
+					endif
+				%}
+				{% capture block_markup %}
+
+          {% render 'art-direction',
+              desktop_image: block.settings.image,
+              desktop_video: block.settings.video,
+              mobile_image: block.settings.mobile_image,
+              mobile_video: block.settings.mobile_video,
+              wrapper_class: 'z-1',
+              aspect_ratio: 'fill',
+              object_position_vars: object_position_vars,
+              mobile_size: mobile_size,
+              desktop_size: desktop_size,
+              overlay_opacity: block.settings.image_overlay_opacity,
+              loading: slide_loading
+          %}
+          {% assign use_h1 = false %}
+          {% if section.index == 1 and forloop.first %}
+            {% assign use_h1 = true %}
+          {% endif %}
+          <span class="banner-content--wrapper absolute top-0 left-0 w-100 h-100 absolute z-2 flex flex-column {{ block.settings.ceontent_position }}">
+            {% render 'banner-content', settings: block.settings, use_h1: use_h1 %}
+          </span>
+        {% endcapture %}
+				{% assign has_one_button = false %}
+				{% if block.settings.button_label != blank
+					and block.settings.button_link != blank
+					and block.settings.button_label_2 == blank
+				%}
+					{% assign has_one_button = true %}
+				{% endif %}
+				<div
+					class="slideshow__slide slider__slide grid__item grid--1-col h-100 relative"
+					{% if has_one_button %}
+						data-url="{{ block.settings.button_link }}"
+					{% endif %}
+					id="Slide-{{ section.id }}-{{ forloop.index }}"
+					{{ block.shopify_attributes }}
+					role="group"
+					aria-roledescription="{{ 'sections.slideshow.slide' | t }}"
+					aria-label="{{ forloop.index }} {{ 'general.slider.of' | t }} {{ forloop.length }}"
+					tabindex="-1"
+				>
+					{{ block_markup }}
+				</div>
+			{% endfor %}
+		</div>
+
+		{%- if section.blocks.size > 1
+			and section.settings.auto_rotate == false
+		-%}
+			{%- if section.settings.slider_visual contains 'progress' -%}
+				<button
+					type="button"
+					class="slideshow__autoplay slider-button no-js-hidden slideshow__autoplay-progress{% if section.settings.auto_rotate == false %} slideshow__autoplay--paused{% endif %}"
+					aria-label="{{ 'sections.slideshow.pause_slideshow' | t }}"
+				>
+					{%- render 'icon-default', icon: 'pause' -%}
+					{%- render 'icon-default', icon: 'play' -%}
+				</button>
+			{% endif %}
+			<div class="slideshow__controls slider-buttons no-js-hidden{% if section.settings.show_text_below %} slideshow__controls--border-radius-mobile{% endif %} {% if section.settings.slider_visual contains 'progress' %}slideshow__controls-progress{% endif %}">
+				<button
+					type="button"
+					class="slider-button slider-button--prev"
+					name="previous"
+					aria-label="{{ 'sections.slideshow.previous_slideshow' | t }}"
+					aria-controls="Slider-{{ section.id }}"
+				>
+					{% render 'icon-default', icon: 'caret' %}
+				</button>
+				<div class="slider-counter slider-counter--{{ section.settings.slider_visual }}{% if section.settings.slider_visual == 'counter' or section.settings.slider_visual == 'numbers' %} caption{% endif %}">
+					{%- if section.settings.slider_visual == 'counter' -%}
+						<span class="slider-counter--current">1</span>
+						<span aria-hidden="true"> / </span>
+						<span class="visually-hidden">
+							{{- 'general.slider.of' | t -}}
+						</span>
+						<span class="slider-counter--total">
+							{{- section.blocks.size -}}
+						</span>
+					{%- else -%}
+						<div class="slideshow__control-wrapper">
+							{%- for block in section.blocks -%}
+								<button
+									class="slider-counter__link slider-counter__link--{{ section.settings.slider_visual }} link"
+									aria-label="{{ 'sections.slideshow.load_slide' | t }} {{ forloop.index }} {{ 'general.slider.of' | t }} {{ forloop.length }}"
+									aria-controls="Slider-{{ section.id }}"
+									{% if section.settings.slider_visual
+											contains 'progress'
+									%}
+										style="width: {{ 100.0 | divided_by: section.blocks.size }}%"
+									{% endif %}
+								>
+									{%- if section.settings.slider_visual
+											== 'numbers'
+									-%}
+										{{ forloop.index -}}
+									{%- else -%}
+										<span class="dot">
+											{% if section.settings.slider_visual
+													contains 'progress'
+											%}
+												{{ block.settings.timer_label }}
+											{% endif %}
+										</span>
+									{%- endif -%}
+								</button>
+							{%- endfor -%}
+						</div>
+					{%- endif -%}
+				</div>
+				<button
+					type="button"
+					class="slider-button slider-button--next"
+					name="next"
+					aria-label="{{ 'sections.slideshow.next_slideshow' | t }}"
+					aria-controls="Slider-{{ section.id }}"
+				>
+					{% render 'icon-default', icon: 'caret' %}
+				</button>
+
+				{%- if section.settings.auto_rotate -%}
+					{% unless section.settings.slider_visual contains 'progress'
+					%}
+						<button
+							type="button"
+							class="slideshow__autoplay slider-button no-js-hidden{% if section.settings.auto_rotate == false %} slideshow__autoplay--paused{% endif %}"
+							aria-label="{{ 'sections.slideshow.pause_slideshow' | t }}"
+						>
+							{%- render 'icon-default', icon: 'pause' -%}
+							{%- render 'icon-default', icon: 'play' -%}
+						</button>
+					{% endunless %}
+				{%- endif -%}
+			</div>
+			<noscript>
+				<div class="slider-buttons">
+					<div class="slider-counter">
+						{%- for block in section.blocks -%}
+							<a
+								href="#Slide-{{ section.id }}-{{ forloop.index }}"
+								class="slider-counter__link link"
+								aria-label="{{ 'sections.slideshow.load_slide' | t }} {{ forloop.index }} {{ 'general.slider.of' | t }} {{ forloop.length }}"
+							>
+								{{ forloop.index }}
+							</a>
+						{%- endfor -%}
+					</div>
+				</div>
+			</noscript>
+		{%- endif -%}
+	</slideshow-component>
+</div>
+
+{%- if request.design_mode -%}
+	{% render 'vite', vite: 'js-optional-theme-editor.ts' %}
+{%- endif -%}
+
+{% schema %}
+	{
+		"name": "Hero",
+		"tag": "section",
+		"class": "section section--hero",
+		"max_blocks": 2,
+		"disabled_on": {
+			"groups": ["header", "footer"]
+		},
+		"settings": [
+			{
+				"type": "color_scheme",
+				"id": "color_scheme",
+				"label": "t:sections.all.colors.label",
+				"default": "transparent-bg"
+			},
+			{
+				"type": "checkbox",
+				"id": "rounded",
+				"label": "Section Rounded",
+				"default": false
+			},
+			{
+				"type": "select",
+				"id": "height",
+				"options": [
+					{
+						"value": "viewport",
+						"label": "Viewport Height"
+					},
+					{
+						"value": "large",
+						"label": "Large (800px)"
+					},
+					{
+						"value": "medium",
+						"label": "Medium (696px)"
+					},
+					{
+						"value": "small",
+						"label": "Small (600px)"
+					}
+				],
+				"default": "viewport",
+				"label": "Section Height"
+			},
+			{
+				"type": "select",
+				"id": "height_mobile",
+				"options": [
+					{
+						"value": "viewport",
+						"label": "Viewport Height"
+					},
+					{
+						"value": "large",
+						"label": "Large (768px)"
+					},
+					{
+						"value": "medium",
+						"label": "Medium (600px)"
+					},
+					{
+						"value": "small",
+						"label": "Small (518px)"
+					}
+				],
+				"default": "viewport",
+				"label": "Section Height (Mobile)"
+			},
+			{
+				"type": "select",
+				"id": "slider_visual",
+				"options": [
+					{
+						"value": "dots",
+						"label": "t:sections.slideshow.settings.slider_visual.options__2.label"
+					},
+					{
+						"value": "counter",
+						"label": "t:sections.slideshow.settings.slider_visual.options__1.label"
+					},
+					{
+						"value": "numbers",
+						"label": "t:sections.slideshow.settings.slider_visual.options__3.label"
+					},
+					{
+						"value": "dots progress",
+						"label": "t:sections.slideshow.settings.slider_visual.options__4.label"
+					}
+				],
+				"default": "dots progress",
+				"label": "t:sections.slideshow.settings.slider_visual.label"
+			},
+			{
+				"type": "checkbox",
+				"id": "auto_rotate",
+				"label": "t:sections.slideshow.settings.auto_rotate.label",
+				"default": false
+			},
+			{
+				"type": "checkbox",
+				"id": "pause_on_hover",
+				"label": "Pause on hover",
+				"default": false
+			},
+			{
+				"type": "range",
+				"id": "change_slides_speed",
+				"min": 3,
+				"max": 9,
+				"step": 2,
+				"unit": "s",
+				"label": "t:sections.slideshow.settings.change_slides_speed.label",
+				"default": 5
+			},
+			{
+				"type": "header",
+				"content": "t:sections.all.animation.content"
+			},
+			{
+				"type": "select",
+				"id": "image_behavior",
+				"options": [
+					{
+						"value": "none",
+						"label": "t:sections.all.animation.image_behavior.options__1.label"
+					},
+					{
+						"value": "ambient",
+						"label": "t:sections.all.animation.image_behavior.options__2.label"
+					}
+				],
+				"default": "none",
+				"label": "t:sections.all.animation.image_behavior.label"
+			},
+			{
+				"type": "header",
+				"content": "t:sections.slideshow.settings.accessibility.content"
+			},
+			{
+				"type": "text",
+				"id": "accessibility_info",
+				"label": "t:sections.slideshow.settings.accessibility.label",
+				"info": "t:sections.slideshow.settings.accessibility.info",
+				"default": "Slideshow about our brand"
+			},
+			{
+				"type": "header",
+				"content": "t:sections.all.spacing"
+			},
+			{
+				"type": "range",
+				"id": "space_above",
+				"label": "Space Above",
+				"info": "Set to -1 to disable space above",
+				"min": 0,
+				"max": 12,
+				"default": 0,
+				"unit": "spc",
+				"step": 1
+			},
+			{
+				"type": "range",
+				"id": "mobile_space_above",
+				"label": "Mobile Space Above",
+				"min": -1,
+				"max": 12,
+				"step": 1,
+				"default": -1,
+				"info": "Leave as '-1' to use the same value as the desktop setting."
+			}
+		],
+		"blocks": [
+			{
+				"type": "media",
+				"name": "Media",
+				"limit": 2,
+				"settings": [
+					{
+						"type": "header",
+						"content": "Layout"
+					},
+					{
+						"type": "select",
+						"id": "ceontent_position",
+						"label": "Content Position",
+						"options": [
+							{
+								"value": "align-start justify-start",
+								"label": "Left aligned, vertical top"
+							},
+							{
+								"value": "align-start justify-center",
+								"label": "Left aligned, vertical center"
+							},
+							{
+								"value": "align-start justify-end",
+								"label": "Left aligned, vertical bottom"
+							},
+							{
+								"value": "align-end justify-start",
+								"label": "Right aligned, vertical top"
+							},
+							{
+								"value": "align-end justify-center",
+								"label": "Right aligned, vertical center"
+							},
+							{
+								"value": "align-end justify-end",
+								"label": "Right aligned, vertical bottom"
+							},
+							{
+								"value": "align-center justify-center",
+								"label": "All center aligned"
+							}
+						],
+						"default": "align-start justify-center"
+					},
+					{
+						"type": "range",
+						"id": "wrap_width",
+						"min": 220,
+						"max": 1020,
+						"step": 10,
+						"unit": "ax",
+						"label": "Max Width",
+						"default": 700
+					},
+					{
+						"type": "range",
+						"id": "mobile_wrap_percent",
+						"label": "Mobile Text Wrap %",
+						"min": 51,
+						"max": 150,
+						"default": 100,
+						"unit": "%",
+						"step": 1,
+						"info": "Fine tune adjustment for mobile text wrap. % is based on the desktop text wrap limit."
+					},
+					{
+						"type": "header",
+						"content": "Content"
+					},
+					{
+						"type": "image_picker",
+						"id": "content_image",
+						"label": "Content Image"
+					},
+					{
+						"type": "range",
+						"id": "content_image_width",
+						"label": "Content Image Width",
+						"min": 50,
+						"max": 600,
+						"step": 10,
+						"default": 200,
+						"unit": "px"
+					},
+					{
+						"type": "range",
+						"id": "content_image_mobile_width",
+						"label": "Content Image Mobile Width",
+						"min": 50,
+						"max": 600,
+						"step": 10,
+						"default": 300,
+						"unit": "px"
+					},
+					{
+						"type": "text",
+						"id": "eyebrow",
+						"label": "Eyebrow",
+						"info": "Optional above-title text"
+					},
+					{
+						"type": "inline_richtext",
+						"id": "title",
+						"default": "Image banner",
+						"label": "t:sections.image-banner.blocks.heading.settings.heading.label"
+					},
+					{
+						"type": "select",
+						"id": "heading_size",
+						"options": [
+							{
+								"value": "subheading",
+								"label": "Smaller"
+							},
+							{
+								"value": "h3",
+								"label": "t:sections.all.heading_size.options__1.label"
+							},
+							{
+								"value": "h2",
+								"label": "t:sections.all.heading_size.options__2.label"
+							},
+							{
+								"value": "h1",
+								"label": "t:sections.all.heading_size.options__3.label"
+							}
+						],
+						"default": "h1",
+						"label": "t:sections.all.heading_size.label"
+					},
+					{
+						"type": "inline_richtext",
+						"id": "text",
+						"label": "Body"
+					},
+					{
+						"type": "checkbox",
+						"id": "bottom_description",
+						"label": "Put description with buttons at the bottm",
+						"default": false
+					},
+					{
+						"type": "textarea",
+						"id": "timer_label",
+						"label": "Timer Label"
+					},
+					{
+						"type": "text",
+						"id": "button_label",
+						"default": "Button label",
+						"label": "t:sections.image-banner.blocks.buttons.settings.button_label_1.label",
+						"info": "t:sections.image-banner.blocks.buttons.settings.button_label_1.info"
+					},
+					{
+						"type": "url",
+						"id": "button_link",
+						"label": "t:sections.image-banner.blocks.buttons.settings.button_link_1.label"
+					},
+					{
+						"type": "checkbox",
+						"id": "button_style_secondary",
+						"label": "t:sections.slideshow.blocks.slide.settings.secondary_style.label",
+						"default": false
+					},
+					{
+						"type": "text",
+						"id": "button_label_2",
+						"label": "t:sections.image-banner.blocks.buttons.settings.button_label_2.label",
+						"info": "t:sections.image-banner.blocks.buttons.settings.button_label_2.info"
+					},
+					{
+						"type": "url",
+						"id": "button_link_2",
+						"label": "t:sections.image-banner.blocks.buttons.settings.button_link_2.label"
+					},
+					{
+						"type": "checkbox",
+						"id": "button_style_secondary_2",
+						"label": "t:sections.slideshow.blocks.slide.settings.secondary_style.label",
+						"default": false
+					},
+					{
+						"type": "checkbox",
+						"id": "button_at_bottom",
+						"label": "Put buttons at the bottm",
+						"default": false
+					},
+					{
+						"type": "header",
+						"content": "Desktop/Default Media"
+					},
+					{
+						"type": "image_picker",
+						"id": "image",
+						"label": "Image"
+					},
+					{
+						"type": "video",
+						"id": "video",
+						"label": "Video"
+					},
+					{
+						"type": "range",
+						"id": "x_position_desktop",
+						"label": "Horizontal Crop",
+						"min": 0,
+						"max": 100,
+						"step": 1,
+						"default": 50,
+						"unit": "%"
+					},
+					{
+						"type": "range",
+						"id": "y_position_desktop",
+						"label": "Vertical Crop",
+						"min": 0,
+						"max": 100,
+						"step": 1,
+						"default": 50,
+						"unit": "%"
+					},
+					{
+						"type": "checkbox",
+						"id": "override_shopify_position_desktop",
+						"label": "Override Shopify Focal Points",
+						"default": true,
+						"info": "Replaces Shopify Focal Points for desktop only. Make sure to adjust on mobile separately, even if only a desktop image/video is assigned. If the media is a video, focal points do not work, and the settings above will be applied regardless of this setting."
+					},
+					{
+						"type": "range",
+						"id": "image_overlay_opacity",
+						"min": 0,
+						"max": 100,
+						"step": 1,
+						"unit": "%",
+						"label": "t:sections.image-banner.settings.image_overlay_opacity.label",
+						"default": 0
+					},
+					{
+						"type": "header",
+						"content": "Mobile Overrides"
+					},
+					{
+						"type": "image_picker",
+						"id": "mobile_image",
+						"label": "Image (Mobile)"
+					},
+					{
+						"type": "video",
+						"id": "mobile_video",
+						"label": "Video (Mobile)"
+					},
+					{
+						"type": "range",
+						"id": "x_position_mobile",
+						"label": "Horizontal Crop",
+						"min": 0,
+						"max": 100,
+						"step": 1,
+						"default": 50,
+						"unit": "%"
+					},
+					{
+						"type": "range",
+						"id": "y_position_mobile",
+						"label": "Vertical Crop",
+						"min": 0,
+						"max": 100,
+						"step": 1,
+						"default": 50,
+						"unit": "%"
+					},
+					{
+						"type": "checkbox",
+						"id": "override_shopify_position_mobile",
+						"label": "Override Shopify Focal Points",
+						"default": true,
+						"info": "Replaces Shopify Focal Points for mobile. If the media is a video, focal points do not work, and the settings above will be applied regardless of this setting."
+					}
+				]
+			}
+		],
+		"presets": [
+			{
+				"name": "Hero",
+				"blocks": [
+					{
+						"type": "media"
+					}
+				]
+			}
+		]
+	}
+{% endschema %}

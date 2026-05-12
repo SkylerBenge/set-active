@@ -1,0 +1,107 @@
+<div class="product-upsell-card {{ class }} {% unless block.settings.enable_color %}hide-color-option{% endunless %}">
+	<div class="card-wrapper">
+		<a
+			href="{{ card_product.url | within: collection }}"
+			title="{{ card_product.title }}"
+			class="card__media relative global-media-settings overflow-hidden block color-{{ settings.card_color_scheme }} gradient w-100"
+		>
+			{% render 'art-direction',
+				desktop_media: card_product.featured_media,
+				media_class: 'motion-reduce block w-100 h-auto',
+				wrapper_class: 'media--transparent media--hover-effect block',
+				loading: loading,
+				aspect_ratio: 'fill',
+				disable_media_settings: true,
+				mobile_size: mobile_size,
+				desktop_size: desktop_size,
+				play_on_event: play_on_event
+			%}
+
+			{%- if card_product.media[1] != null and show_secondary_image -%}
+				{% render 'art-direction',
+					desktop_media: card_product.media[1],
+					media_class: 'motion-reduce block w-100 h-auto',
+					wrapper_class: 'media--transparent media--hover-effect reveal-on-hover top-0 left-0 w-100 h-100 z-2 block absolute',
+					loading: 'lazy',
+					aspect_ratio: 'fill',
+					position_class: 'absolute',
+					disable_media_settings: true,
+					mobile_size: mobile_size,
+					desktop_size: desktop_size,
+					play_on_event: play_on_event
+				%}
+			{%- endif -%}
+		</a>
+		<div class="card__content">
+			<div class="card__information text-body">
+				{% render 'product-swatch', card_product: card_product %}
+
+					{%- liquid
+						assign upsell_fabric_reference_text = card_product.metafields.custom.fabric_reference | metafield_text: field: 'display_name' | downcase | strip
+						assign hide_upsell_fabric_reference = false
+						if upsell_fabric_reference_text contains 'airluxe'
+							assign hide_upsell_fabric_reference = true
+						endif
+					-%}
+					{% if card_product.metafields.custom.fabric_reference and hide_upsell_fabric_reference == false %}
+					<p class="card__fabric">
+						<a
+							href="{{ card_product.url | within: collection }}"
+							class="full-unstyled-link"
+						>
+							<strong>
+								{{-
+									card_product.metafields.custom.fabric_reference
+									| metafield_text: field: 'display_name'
+								-}}
+							</strong>
+						</a>
+					</p>
+				{% endif %}
+
+				<p
+					class="card__heading"
+					{% if card_product.featured_media
+						or settings.card_style == 'card'
+					%}
+						id="title-{{ section_id }}-{{ card_product.id }}"
+					{% endif %}
+				>
+					<a
+						href="{{ card_product.url | within: collection }}"
+						id="CardLink-{{ section_id }}-{{ card_product.id }}"
+						class="full-unstyled-link"
+					>
+						{% render 'product_title', product: card_product %}
+					</a>
+				</p>
+				<div class="card__form">
+					{% assign section_id = 'product-upsell-card--'
+						| append: card_product.id
+					%}
+					{%- assign product_form_id = 'product-form-'
+						| append: section_id
+					-%}
+					{%
+						render 'product-variant-picker'
+						,	product: card_product
+						, 	block: block
+						, 	product_form_id: product_form_id
+						,   section_id: section_id
+						, 	current_variant: current_variant
+						, 	update_url: false,
+						,   section: section
+					%}
+					{%- render 'product-block-buy-buttons',
+						block: block,
+						product: card_product,
+						product_form_id: product_form_id,
+						section_id: section_id,
+						show_pickup_availability: true,
+						current_variant: current_variant
+					-%}
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

@@ -1,0 +1,47 @@
+<section aria-label="Cookie banner">
+{%- liquid
+  capture color_scheme
+    render 'ucoast-scheme-classes', color_scheme: section.settings.color_scheme, disable_padding: true
+  endcapture
+-%}
+
+{% render 'ucoast-style-tag',	file: 'css-dir-cookie-banner',	preload_stylesheet: true %}
+
+<cookie-banner data-id="{{ section.settings.clarity_project_id }}" class="hidden {{ color_scheme }}{% render 'ucoast-animate', animation: 'slide-in' %}">
+    <div class="cookie-banner__content">
+        {{ section.settings.text }}
+    </div>
+    <div class="cookie-banner__buttons">
+        <button id="acceptCookies" class="button button--primary">{{ 'general.cookie.accept' | t }}</button>
+        <button id="declineCookies" class="button button--secondary">{{ 'general.cookie.decline' | t }}</button>
+    </div>
+</cookie-banner>
+
+{% render 'vite', vite: 'js-dir-cookie-banner.ts' %}
+</section>
+
+{% schema %}
+    {
+        "name": "Cookiebanner",
+        "settings": [
+            {
+                "type": "color_scheme",
+                "id": "color_scheme",
+                "label": "t:sections.all.colors.label",
+                "default": "background-1"
+            },
+            {
+                "type": "text",
+                "id": "clarity_project_id",
+                "label": "Clarity project id",
+                "default": "xxxxxx"
+            },
+            {
+                "type": "richtext",
+                "id": "text",
+                "label": "Text",
+                "default": "<p>We use cookies to improve your experience and analyze site traffic. Do you accept analytics cookies?</p>"
+            }
+        ]
+    }
+{% endschema %}

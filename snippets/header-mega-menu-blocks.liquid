@@ -1,0 +1,108 @@
+{% comment %}
+  Renders a megamenu for the header using theme blocks.
+
+  Usage:
+  {% render 'header-mega-menu-blocks', mega_menu_blocks: mega_menu_blocks %}
+{% endcomment %}
+
+<nav class="header__inline-menu">
+  <ul class="list-menu list-menu--inline" role="list">
+    {%- for mega_menu_block in mega_menu_blocks -%}
+      <li>
+        {% liquid
+          assign has_blocks = false
+          assign mega_menu_child_blocks = mega_menu_block.blocks
+          if mega_menu_child_blocks.size > 0
+            assign has_blocks = true
+          endif
+        %}
+
+        {% if has_blocks %}
+          {% liquid
+            assign active_block = false
+            if mega_menu_block.settings.top_level_url == request.path
+              assign active_block = true
+            endif
+          %}
+
+          <header-menu>
+            <details id="Details-HeaderMenu-{{ forloop.index }}" class="mega-menu">
+              <summary
+                id="HeaderMenu-{{ mega_menu_block.id }}"
+                role="button"
+                aria-expanded="false"
+                aria-controls="Details-HeaderMenu-{{ forloop.index }}"
+                {% if section.settings.open_menu_on_hover %}
+                data-summary-hover="on"
+                {% endif %}
+                class="header__menu-item list-menu__item link focus-inset {% if active_block %} underline-always-child {% else %} underline-on-hover-child {% endif %}">
+                <span class="{% if mega_menu_block.settings.title_use_accent %}color-accent {% endif %} {% if active_block %} header__active-menu-item{% endif %}">
+                  {{- mega_menu_block.settings.title | escape -}}
+                </span>
+              </summary>
+              <div
+                id="MegaMenu-Content-{{ forloop.index }}"
+                class="mega-menu__content w-100 left-0 right-0 absolute color-{{ section.settings.menu_color_scheme }} gradient motion-reduce global-settings-popup"
+                tabindex="-1">
+
+                <div class="flex flex-wrap w-100 justify-start page-width">
+                  <ul class="mega-menu__list page-width" role="list">
+                    {% assign mega_menu_id = mega_menu_block.id %}
+
+                    {% comment %} Render large menu blocks first {% endcomment %}
+                    {% for block in mega_menu_child_blocks %}
+                      {% if block.type == "_large_menu_block" %}
+                        {% render '_large_menu_block'
+                          , block: block
+                          , mega_menu_id: mega_menu_id %}
+                      {% endif %}
+                    {% endfor %}
+
+                    {% comment %} Render regular menu blocks {% endcomment %}
+                    {% for block in mega_menu_child_blocks %}
+                      {% if block.type == "_menu_block" %}
+                        {% render '_menu_block'
+                          , block: block
+                          , mega_menu_id: mega_menu_id %}
+                      {% endif %}
+                    {% endfor %}
+
+                    {% comment %} Render CTA blocks last {% endcomment %}
+                    {% for block in mega_menu_child_blocks %}
+                      {% if block.type == "_cta_block" %}
+                        {% render '_cta_block'
+                          , block: block
+                          , mega_menu_id: mega_menu_id %}
+                      {% endif %}
+                    {% endfor %}
+                  </ul>
+                </div>
+              </div>
+            </details>
+          </header-menu>
+        {% else %}
+          {% liquid
+            assign active_block = false
+            if mega_menu_block.settings.top_level_url == request.path
+              assign active_block = true
+            endif
+          %}
+          <a
+            id="HeaderMenu-{{ mega_menu_block.id }}"
+            href="{{ mega_menu_block.settings.top_level_url }}"
+            class="header__menu-item list-menu__item link link--text focus-inset {% if active_block %} underline-always-child {% else %} underline-on-hover-child {% endif %}"
+            {% if active_block %}
+            aria-current="page"
+            {% endif %}
+            {% if section.settings.open_menu_on_hover %}
+            data-summary-hover="off"
+            {% endif %}>
+            <span class="{% if mega_menu_block.settings.title_use_accent %}color-accent {% endif %} {% if active_block %}header__active-menu-item{% endif %}">
+              {{- mega_menu_block.settings.title | escape -}}
+            </span>
+          </a>
+        {% endif %}
+      </li>
+    {%- endfor -%}
+  </ul>
+</nav>

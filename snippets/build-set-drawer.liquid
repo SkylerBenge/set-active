@@ -1,0 +1,187 @@
+{% liquid
+    capture color_scheme
+        render 'ucoast-scheme-classes', color_scheme: settings.build_set_color_scheme, disable_padding: true
+    endcapture
+%}
+{% assign _product = product %}
+{% if product.metafields.custom.build_a_set_group_1.value != blank or product.metafields.custom.build_a_set_group_2.value != blank %}
+<build-set-drawer class="drawer fixed left-0 top-0 h-100 flex justify-end content-module" data-detail="{{ 'now' | date: '%Y%m%d' }} - Build Set Drawer" data-location="{{ template.name }}" data-currency="{{ localization.country.currency.symbol }}">
+    <div id="BuildSetDrawer" class="build-set-drawer">
+        <div data-uc-build-set-drawer-overlay class="search-drawer__overlay fixed top-0 right-0 bottom-0 left-0"></div>
+        <div
+            data-uc-build-set-drawer-inner
+            class="drawer__inner h-100 flex flex-column overflow-hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label="{{ settings.build_set_heading }}"
+            tabindex="-1">
+            <div class="drawer__header relative flex justify-between align-center">
+                <h2 class="drawer__heading subheading">{{ settings.build_set_heading }}</h2>
+                <button
+                class="relative flex justify-start align-center semantic-button"
+                type="button"
+                onclick="this.closest('build-set-drawer').close()"
+                aria-label="{{ 'accessibility.close' | t }}">
+                {% render 'brand-icon'
+                    , icon: 'close' %}
+                </button>
+            </div>
+            <div class="build-set-drawer__inner">
+                <div class="build-set-item main-product flex product">
+                    <div class="build-set-item__media {{ color_scheme }} isolate gradient">
+                        {% render 'product-build-set-image', product: product, current_product: true %}
+                    </div>
+                    <div class="build-set-item__info">
+                        <div class="product-info-wrapper">
+                            {% render 'product-build-set-info'
+                                ,	product: product
+                                , 	block: block
+                                , 	product_form_id: product_form_id
+                                ,   section_id: section_id
+                                , 	current_variant: current_variant
+                                ,   current_product: true
+                                ,   position: 1
+                            %}
+                        </div>
+                    </div>
+                </div>
+                {% if product.metafields.custom.build_a_set_group_1.value != blank %}
+                    <div class="build-set-item sub-product flex">
+                        <div class="build-set-item__media {{ color_scheme }} isolate gradient">
+                            {% render 'product-media-slider', products: product.metafields.custom.build_a_set_group_1.value, auto_play: false, loop: true, enable_slider_button: true, color: current_variant.option1 %}
+                        </div>
+                        <div class="build-set-item__info">
+                            {%
+                                render 'product-build-set-info-slider',
+                                position: 1,
+                                products: product.metafields.custom.build_a_set_group_1.value,
+                                auto_play: false,
+                                loop: true,
+                                enable_slider_button: false,
+                                section: section, block: block,
+                                current_variant: current_variant,
+                                position: 2,
+                                color: current_variant.option1
+                            %}
+                        </div>
+                    </div>
+                {% endif %}
+                {% if product.metafields.custom.build_a_set_group_2.value != blank %}
+                    <div class="build-set-item sub-product flex {% if settings.build_set_preview_upsell %}hidden{% endif %}">
+                        <div class="build-set-item__media {{ color_scheme }} isolate gradient">
+                            {% render 'product-media-slider', products: product.metafields.custom.build_a_set_group_2.value, auto_play: false, loop: true, enable_slider_button: true, color: current_variant.option1 %}
+                        </div>
+                        <div class="build-set-item__info">
+                            {%
+                                render 'product-build-set-info-slider',
+                                position: 2,
+                                products: product.metafields.custom.build_a_set_group_2.value,
+                                auto_play: false,
+                                loop: true,
+                                enable_slider_button: false,
+                                section: section, block: block,
+                                current_variant: current_variant,
+                                position: 3,
+                                color: current_variant.option1
+                            %}
+                        </div>
+                    </div>
+                    {% if settings.build_set_preview_upsell %}
+                        <div class="build-set-item preview-item">
+                            <div class="build-set-item__media {{ color_scheme }} isolate gradient s-down-hide">
+                                {% render 'product-media-slider', products: product.metafields.custom.build_a_set_group_2.value, auto_play: true, loop: true, enable_slider_button: false, color: current_variant.option1 %}
+                            </div>
+                            <div class="build-set-item__info">
+                                <div class="build-set-item__info-inner {{ color_scheme }} isolate gradient">
+                                    <div class="preview__image m-only-hide m-up-hide">
+                                        {% assign product = product.metafields.custom.build_a_set_group_2.value | first %}
+                                        {% render 'product-build-set-image', product: product %}
+                                    </div>
+                                    <div class="preview__content center flex flex-column justify-center align-center">
+                                        {% if settings.build_set_popup_message != blank %}
+                                            <h2 class="subheading center">{{ settings.build_set_popup_message }}</h2>
+                                        {% endif %}
+                                        <button class="button button--secondary build-item__toggle">{{ settings.build_set_popup_button_label }}</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endif %}
+                {% endif %}
+            </div>
+            <div class="drawer__footer">
+                <product-form class="build-set-form" data-hide-errors="false">
+                    <div data-uc-product-form-error-message-wrapper role="alert" hidden>
+                        <svg
+                            aria-hidden="true"
+                            focusable="false"
+                            class="icon icon-error"
+                            viewBox="0 0 13 13"
+                        >
+                            <circle cx="6.5" cy="6.50049" r="5.5" stroke="white" stroke-width="2"/>
+                            <circle cx="6.5" cy="6.5" r="5.5" fill="#EB001B" stroke="#EB001B" stroke-width="0.7"/>
+                            <path d="M5.87413 3.52832L5.97439 7.57216H7.02713L7.12739 3.52832H5.87413ZM6.50076 9.66091C6.88091 9.66091 7.18169 9.37267 7.18169 9.00504C7.18169 8.63742 6.88091 8.34917 6.50076 8.34917C6.12061 8.34917 5.81982 8.63742 5.81982 9.00504C5.81982 9.37267 6.12061 9.66091 6.50076 9.66091Z" fill="white"/>
+                            <path d="M5.87413 3.17832H5.51535L5.52424 3.537L5.6245 7.58083L5.63296 7.92216H5.97439H7.02713H7.36856L7.37702 7.58083L7.47728 3.537L7.48617 3.17832H7.12739H5.87413ZM6.50076 10.0109C7.06121 10.0109 7.5317 9.57872 7.5317 9.00504C7.5317 8.43137 7.06121 7.99918 6.50076 7.99918C5.94031 7.99918 5.46982 8.43137 5.46982 9.00504C5.46982 9.57872 5.94031 10.0109 6.50076 10.0109Z" fill="white" stroke="#EB001B" stroke-width="0.7" />
+                        </svg>
+                        <span data-uc-product-form-error-message></span>
+                    </div>
+                    {%- form 'product',
+                        _product,
+                        id: 'product-form-build-set',
+                        class: 'form',
+                        novalidate: 'novalidate',
+                        data-type: 'add-to-cart-form'
+                    -%}
+                        <div class="build-set-form-inputs">
+                            {% assign disabled = false %}
+                            {% assign price = _product.selected_or_first_available_variant.price %}
+                            {% unless _product.selected_or_first_available_variant.available %}
+                                {% assign disabled = true %}
+                            {% endunless %}
+                            <input type="hidden" name="items[0][id]" data-uc-product-variant-id value="{{ _product.selected_or_first_available_variant.id }}">
+                            {% for  option in _product.options_with_values %}
+                                {% assign option_index = 'option' %}
+                                {% assign option_index = option_index | append: forloop.index %}
+                                <input type="hidden" name="items[0][{{ option.name }}]" value="{{ _product.selected_or_first_available_variant[option_index] }}">
+                            {% endfor %}
+                            {% if _product.metafields.custom.build_a_set_group_1.value != blank %}
+                                {% for sub_product in _product.metafields.custom.build_a_set_group_1.value limit: 1 %}
+                                    {% unless sub_product.selected_or_first_available_variant.available %}
+                                        {% assign disabled = true %}
+                                    {% endunless %}
+                                    {% assign price = price | plus: sub_product.selected_or_first_available_variant.price %}
+
+                                    <input type="hidden" name="items[1][id]" data-uc-product-variant-id value="{{ sub_product.selected_or_first_available_variant.id }}">
+                                    {% for  option in sub_product.options_with_values %}
+                                        {% assign option_index = 'option' %}
+                                        {% assign option_index = option_index | append: forloop.index %}
+                                        <input type="hidden" name="items[1][{{ option.name }}]" value="{{ sub_product.selected_or_first_available_variant[option_index] }}">
+                                    {% endfor %}
+                                {% endfor %}
+                            {% endif %}
+                        </div>
+                        {% assign price = price | money %}
+                        <button class="button button--secondary build-item__toggle button--full-width m-only-hide m-up-hide" type="buttton">{{ settings.build_set_popup_button_label }}</button>
+                        <button class="button button--primary button--full-width build-set-add" data-text="{{ 'products.product.add_set_to_cart_label' | t }}" type="submit" name="add" {% if disabled %}disabled aria-disabled='true'{% endif %}>
+                            <span data-uc-inventory-status-text>
+                                {{ 'products.product.add_set_to_cart' | t: price: price }}
+                            </span>
+                            <div class="hidden" data-uc-loading-overlay-spinner>
+                                <svg
+                                    aria-hidden="true"
+                                    focusable="false"
+                                    class="spinner"
+                                    viewBox="0 0 66 66"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                >
+                                    <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+                                </svg>
+                            </div>
+                        </button>
+                    {%- endform -%}
+                </product-form>
+            </div>
+        </div>
+    </div>
+</build-set-drawer>
+{% endif %}

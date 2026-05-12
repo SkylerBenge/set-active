@@ -1,0 +1,124 @@
+{% comment %}
+  Renders a discount badge only (no price output)
+
+  Accepts:
+  - product: {Object} Product Liquid object (required)
+  - use_variant: {Boolean} Use selected or first available variant instead of product (optional, default: false)
+  - show_sold_out_badge: {Boolean} Show Sold Out badge when not available (optional, default: false)
+  - badge_class: {String} Extra class/modifier for badge positioning (optional, default: 'badge--bottom-left')
+
+  Usage:
+  {% render 'discount-badge', product: product %}
+{% endcomment %}
+{% liquid
+  if product == blank
+    echo ''
+    break
+  endif
+
+  assign badge_class = badge_class | default: 'card__badge'
+
+  if use_variant
+    assign target = product.selected_or_first_available_variant
+  else
+    assign target = product
+  endif
+
+  assign compare_at_price = target.compare_at_price
+  assign price = target.price
+  assign available = target.available | default: false
+
+  assign discount_percentage = 0
+  assign discount_percentage_all = 0
+
+  if customer and settings.global_discounts != blank
+    for global_discount in settings.global_discounts
+      if discount_percentage == 0
+        assign enable_conditions = global_discount.enable_conditions2.value
+        assign disable_conditions = global_discount.disable_conditions3.value
+        assign metafields_namespace = global_discount.metafields_namespace
+        assign metafields_key = global_discount.metafields_key
+
+        assign enable_values = ''
+        assign disable_values = ''
+
+        for enable_condition in enable_conditions
+          if forloop.first
+            assign enable_values = enable_condition.label
+          else
+            assign enable_values = enable_values | append: ',' | append: enable_condition.label
+          endif
+        endfor
+
+        assign enable_values = enable_values | split: ','
+
+        for disable_condition in disable_conditions
+          if forloop.first
+            assign disable_values = disable_condition.label
+          else
+            assign disable_values = disable_values | append: ',' | append: disable_condition.label
+          endif
+        endfor
+
+        assign disable_values = disable_values | split: ','
+
+        if enable_values contains customer.metafields[metafields_namespace][metafields_key]
+          unless disable_values contains customer.metafields[metafields_namespace][metafields_key]
+            assign discount_percentage = global_discount.discount_percentage.value | default: 0
+          endunless
+        endif
+
+        if enable_values.size == 0
+          unless disable_values contains customer.metafields[metafields_namespace][metafields_key]
+            assign discount_percentage_all = global_discount.discount_percentage.value | default: 0
+          endunless
+        endif
+      endif
+    endfor
+
+    if discount_percentage == 0 and discount_percentage_all > 0
+      assign discount_percentage = discount_percentage_all
+    endif
+
+    if discount_percentage > 0
+      assign compare_at_price = price
+      assign discount_percentage = 100 | minus: discount_percentage | divided_by: 100.0
+      assign discount_price = compare_at_price | times: discount_percentage
+      assign price = discount_price
+    endif
+  endif
+
+  # Apply dev-only global discount if enabled and no other discount applied
+  if settings.dev_global_discount_enabled and compare_at_price <= price
+    assign dev_percent = settings.dev_global_discount_percent | default: 0
+    if dev_percent > 0
+      assign compare_at_price = price
+      assign discount_percentage = 100 | minus: dev_percent | divided_by: 100.0
+      assign discount_price = compare_at_price | times: discount_percentage
+      assign price = discount_price
+    endif
+  endif
+
+  assign show_sold_out_badge = show_sold_out_badge | default: false
+%}
+
+{% comment %} Sold out badge (optional) {% endcomment %}
+{% if show_sold_out_badge and available == false %}
+  <span class="{{ badge_class }}">
+    {{ 'products.product.sold_out' | t }}
+  </span>
+{% endif %}
+
+{% comment %}
+  Discount percent badge: shows when we detect a discount either via compare_at_price > price
+  or via global/dev discount logic above
+{% endcomment %}
+{% if compare_at_price > price %}
+  {% liquid
+    assign saving_price = compare_at_price | minus: price
+    assign discount_percent = saving_price | times: 100 | divided_by: compare_at_price | ceil
+  %}
+  <span class="{{ badge_class }}">
+    Save {{ discount_percent }}%
+  </span>
+{% endif %}

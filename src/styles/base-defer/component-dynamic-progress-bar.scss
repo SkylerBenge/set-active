@@ -1,0 +1,48 @@
+@import '../global/variables';
+@import '../global/functions';
+$block: 'dynamic-progress-bar';
+.#{$block} {
+	padding: 0;
+	height: $ax8;
+	margin: $ax32 auto $ax16;
+	width: calc(100% - $ax32);
+	&__indicator {
+		background-color: #7F776B;
+		// border-radius: $ax10;
+		overflow: hidden;
+		width: var(--progress-percent);
+		transition: width 0.3s $bezier;
+		left: 0;
+		right: 0;
+		max-width: 100%;
+	}
+	&__background {
+		background-color: rgb(#{$schemaColorSecondaryButtonBorder});
+		// border-radius: $ax10;
+		left: 0;
+		right: 0;
+		width: 100%;
+	}
+	&__status {
+		&__text {
+			margin: 0;
+			padding: 0;
+			position: absolute;
+			top: ax(-30);
+			left: 0;
+			color: #{$schemaColorForeground};
+			@include clampSize(12, 14);
+		}
+		&__container {
+			//border-radius: $ax10;
+			background-color: rgb(#{$schemaColorShadow});
+			overflow: hidden;
+			width: 100%;
+			left: 0;
+		}
+	}
+
+	&[data-gwp-offer-type="none"] {
+		display: none;
+	}
+}

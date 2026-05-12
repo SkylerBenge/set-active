@@ -1,0 +1,44 @@
+{% assign enable_agree_button = popup.enable_agree_button | default: false %}
+{% assign enable_blur_background = popup.enable_blur_background | default: false %}
+<fine-print-popup class="fine-print-popup loading" data-agree="{{ enable_agree_button }}">
+    <div class="fine-print-popup__overlay{% if enable_blur_background %} background-blur{% endif %}"></div>
+    <div class="fine-print-popup__container color-background-1{% render 'ucoast-animate', animation: 'fade-in' %}">
+        <div class="fine-print-popup__content">
+            <button class="fine-print-popup__close{% if enable_agree_button %} hidden{% endif %}">
+                {% render 'brand-icon', icon: 'close' %}
+            </button>
+            <div class="fine-print-popup__media">
+                <div class="w-100 h-100 relative overflow-hidden fine-print-popup__img">
+                    {% render 'art-direction',
+                        desktop_image: popup.image,
+                        wrapper_class: 'w-100 h-100 relative block',
+                        media_class: 'absolute left-0 top-0 w-100 h-100 object-cover',
+                        loading: 'eager'
+                    %}
+                </div>
+            </div>
+            <div class="fine-print-popup__information">
+                <h2 class="subheading fine-print-popup__heading">{{ popup.heading }}</h2>
+                <div class="fine-print-popup__text">
+                    <div class="text-body">
+                        {{ popup.text | metafield_tag }}
+                    </div>
+                </div>
+                <div class="fine-print-popup__buttons {% if enable_agree_button %}has-second-button{% endif %}">
+                    {% if enable_agree_button %}
+                        <a class="button button--secondary" href="{{ shop.url }}">
+                            {{ 'general.fine_print_popup.back_to_home' | t }}
+                        </a>
+                    {% endif %}
+                    <button class="fine-print-popup__close button button--primary fine-print-popup__agree">
+                        {% if enable_agree_button %}
+                            {{ 'general.fine_print_popup.agree' | t }}
+                        {% else %}
+                            {{ 'general.fine_print_popup.close' | t }}
+                        {% endif %}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</fine-print-popup>

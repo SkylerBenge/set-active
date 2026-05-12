@@ -1,0 +1,221 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "multicolumn_VgG83e": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_rThjtT": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "<strong>SET for what's next.</strong>",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 10,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_LKY6p3": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "",
+            "heading_size": "subheading",
+            "text": "<p>Hey! We’re SET. We’re here to simplify the way you get dressed. </p><p><br/>In an effort to be more effortless, we design athleisure that blurs the line between form and function. Whether you're getting active or actively chilling on the couch, our elevated essentials take you there.</p>",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 10,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "column_rThjtT",
+        "column_LKY6p3"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "rounded": false,
+        "title": "",
+        "heading_size": "h3",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 2,
+        "swipe_on_desktop": false,
+        "column_alignment": "left",
+        "content_overlay": false,
+        "enable_hover": false,
+        "content_position": "center",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "enable_scrollbar": true,
+        "space_above": 4,
+        "mobile_space_above": -1
+      }
+    },
+    "multicolumn_cH3aNr": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_nkLnzr": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "Community comes first.",
+            "heading_size": "subheading",
+            "text": "<p>We’re a community first and a brand second. Seriously. Everything we create is with you in mind — from styles and colors, to what's to come and what's coming back. We believe open communication is key, because we’re at our best when you feel yours.</p><p></p>",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/homepage_column_2_active_TOPS_-1_452d2c54-1f89-4ff2-90cd-340a045df84b.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_NHrBKc": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "We're authentic and transparent, always.",
+            "heading_size": "subheading",
+            "text": "<p>We love to share what's going on BTS (behind the SET). Production planning, photoshoots, business day-to-day, what's up next, the good, the bad and the challenging. We're big on keeping it real and we'll always share the \"why,\" because you deserve it.</p>",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/homepage_column_2_active_bottoms_-1_390e09cc-35c6-4509-85e7-48ea08eca16b.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "column_nkLnzr",
+        "column_NHrBKc"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "rounded": true,
+        "title": "",
+        "heading_size": "subheading",
+        "image_width": "full",
+        "image_ratio": "square",
+        "columns_desktop": 2,
+        "swipe_on_desktop": false,
+        "column_alignment": "left",
+        "content_overlay": false,
+        "enable_hover": false,
+        "content_position": "top",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "enable_scrollbar": true,
+        "space_above": 3,
+        "mobile_space_above": -1
+      }
+    },
+    "hero_FzfiWY": {
+      "type": "hero",
+      "blocks": {
+        "media_FkhCe3": {
+          "type": "media",
+          "settings": {
+            "ceontent_position": "align-start justify-start",
+            "wrap_width": 700,
+            "mobile_wrap_percent": 100,
+            "content_image_width": 200,
+            "content_image_mobile_width": 300,
+            "eyebrow": "",
+            "title": "Letter from the Founder",
+            "heading_size": "subheading",
+            "text": "Frustrated by a lack of cool, comfortable and high-quality clothes that could support my on-the-go lifestyle, I stopped looking to other brands for a solution and decided to create the solution myself. Before I had even developed the product, I already knew what my two main goals were in creating this brand: 1.) to simplify the way you get dressed and 2.) to foster an inclusive community, where everyone feels seen + heard and can form real, genuine relationships. Years later, these goals are still at the forefront of everything my team and I do, every idea we come up with and every decision we make. I’m honored and humbled to see what SET has become. We wouldn’t be here if it wasn’t for you, our amazing community.",
+            "bottom_description": true,
+            "timer_label": "",
+            "button_label": "Shop Now",
+            "button_link": "",
+            "button_style_secondary": true,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false,
+            "button_at_bottom": true,
+            "image": "shopify://shop_images/LC_desktop.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 10,
+            "mobile_image": "shopify://shop_images/LC_mobile.png",
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "media_FkhCe3"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-2557bd81-e4bb-4cd9-801c-7cfbd40c972c",
+        "rounded": true,
+        "height": "small",
+        "height_mobile": "small",
+        "slider_visual": "dots progress",
+        "auto_rotate": false,
+        "pause_on_hover": false,
+        "change_slides_speed": 5,
+        "image_behavior": "none",
+        "accessibility_info": "Slideshow about our brand",
+        "space_above": 3,
+        "mobile_space_above": -1
+      }
+    }
+  },
+  "order": [
+    "multicolumn_VgG83e",
+    "multicolumn_cH3aNr",
+    "hero_FzfiWY"
+  ]
+}

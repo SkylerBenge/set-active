@@ -1,0 +1,327 @@
+{%- liquid
+	capture spacing
+		render 'ucoast-spacing', settings: section.settings
+	endcapture
+	capture color_scheme
+		render 'ucoast-scheme-classes', color_scheme: section.settings.color_scheme, disable_padding: true
+	endcapture
+	if section.index > 2
+		assign loading = 'lazy'
+	else
+		assign loading = 'eager'
+	endif
+-%}
+
+{% render 'ucoast-style-tag', file: 'css-dir-section-password' %}
+
+{% render 'section-rounded' %}
+<div class="section-password countdown-timer {{ color_scheme }} {{ spacing }} gradient {{ section.settings.height }}">
+	{% if section.settings.image != blank or section.settings.video != blank %}
+		<div class="section-password__media">
+			{% liquid
+				capture object_position_vars
+					render 'object-position-vars', settings: section.settings
+				endcapture
+			%}
+			{% render 'art-direction',
+				desktop_image: section.settings.image,
+				desktop_video: section.settings.video,
+				mobile_image: section.settings.mobile_image,
+				mobile_video: section.settings.mobile_video,
+				wrapper_class: '',
+				aspect_ratio: '',
+				object_position_vars: object_position_vars,
+				mobile_size: mobile_size,
+				desktop_size: desktop_size,
+				overlay_opacity: section.settings.image_overlay_opacity,
+				loading: loading
+			%}
+		</div>
+	{% endif %}
+	<div class="section-password__content">
+		{% if section.settings.heading != blank %}
+			<h4 class="{{ section.settings.heading_size }} password-heading center">
+				{{ section.settings.heading }}
+			</h4>
+		{% endif %}
+		{% if section.settings.timer != blank %}
+			<ps-timer data-date="{{ section.settings.timer | date: "%Y-%m-%dT%H:%M:%S%z" }}">
+				<h2 class="h2 timer-text text-center">
+					<span class="timer-date relative"
+						><span class="timer-value">00</span
+						><span class="timer-label">Day</span></span
+					>
+					<span class="timer-dot">:</span>
+					<span class="timer-hour relative"
+						><span class="timer-value">00</span
+						><span class="timer-label">Hours</span></span
+					>
+					<span class="timer-dot">:</span>
+					<span class="timer-min relative"
+						><span class="timer-value">00</span
+						><span class="timer-label">Minutes</span></span
+					>
+					<span class="timer-dot">:</span>
+					<span class="timer-sec relative"
+						><span class="timer-value">00</span
+						><span class="timer-label">Seconds</span></span
+					>
+				</h2>
+				{% if section.settings.expired_message != blank %}
+					<div class="timer-expired-message text-center hidden">
+						{{ section.settings.expired_message }}
+					</div>
+				{% endif %}
+			</ps-timer>
+		{% endif %}
+		{% if section.settings.button_link != blank and section.settings.entire_clickable %}
+			<a class="entire-link" href="{{ section.settings.button_link }}"><span class="visually-hidden">{{ section.settings.button_label | default: 'show now' }}</span></a>
+		{% endif %}
+		{% if section.settings.button_label != blank and section.settings.button_link != blank %}
+			<a class="{{ section.settings.button_style }}" href="{{ section.settings.button_link }}">{{ section.settings.button_label }}</a>
+		{% endif %}
+	</div>
+</div>
+
+{% schema %}
+	{
+		"name": "Countdown timer",
+		"settings": [
+			{
+				"type": "color_scheme",
+				"id": "color_scheme",
+				"label": "t:sections.all.colors.label",
+				"default": "background-1"
+			},
+			{
+				"type": "select",
+				"id": "height",
+				"label": "Height",
+				"options": [
+					{
+						"value": "extra-small",
+						"label": "Extra small"
+					},
+					{
+						"value": "small",
+						"label": "Small"
+					},
+					{
+						"value": "medium",
+						"label": "Medium"
+					},
+					{
+						"value": "large",
+						"label": "Large"
+					}
+				],
+				"default": "medium"
+			},
+			{
+				"type": "inline_richtext",
+				"id": "heading",
+				"label": "Heading",
+				"default": "Our new collection launches in"
+			},
+			{
+				"type": "select",
+				"id": "heading_size",
+				"options": [
+					{
+						"value": "subheading",
+						"label": "Subheading"
+					},
+					{
+						"value": "h3",
+						"label": "t:sections.all.heading_size.options__1.label"
+					},
+					{
+						"value": "h2",
+						"label": "t:sections.all.heading_size.options__2.label"
+					},
+					{
+						"value": "h1",
+						"label": "t:sections.all.heading_size.options__3.label"
+					}
+				],
+				"default": "subheading",
+				"label": "t:sections.all.heading_size.label"
+			},
+			{
+				"type": "text",
+				"id": "timer",
+				"label": "Select date and time",
+				"info": "Enter date and time in ISO 8601 format with timezone (e.g., 2025-12-01T23:59:00-08:00 for Pacific Time). The timer will count down accurately regardless of viewer's timezone."
+			},
+			{
+				"type": "richtext",
+				"id": "expired_message",
+				"label": "Message",
+				"info": "This message will be displayed when the timer is expired.",
+				"default": "<p>The new collection is now live!</p>"
+			},
+			{
+				"type": "text",
+				"id": "button_label",
+				"label": "Button Label"
+			},
+			{
+				"type": "url",
+				"id": "button_link",
+				"label": "Button Link"
+			},
+			{
+				"type": "select",
+				"id": "button_style",
+				"label": "Button Style",
+				"default": "button button--primary",
+				"options": [
+					{
+						"value": "link animate-arrow",
+						"label": "Link"
+					},
+					{
+						"value": "button button--primary",
+						"label": "Primary Button"
+					},
+					{
+						"value": "button button--secondary",
+						"label": "Secondary Button"
+					},
+					{
+						"value": "button button--outline",
+						"label": "Outline Button"
+					}
+				]
+			},
+			{
+				"type": "checkbox",
+				"id": "entire_clickable",
+				"label": "Entire clickable",
+				"default": false
+			},
+			{
+				"type": "header",
+				"content": "Desktop/Default Media"
+			},
+			{
+				"type": "image_picker",
+				"id": "image",
+				"label": "Image"
+			},
+			{
+				"type": "video",
+				"id": "video",
+				"label": "Video"
+			},
+			{
+				"type": "range",
+				"id": "x_position_desktop",
+				"label": "Horizontal Crop",
+				"min": 0,
+				"max": 100,
+				"step": 1,
+				"default": 50,
+				"unit": "%"
+			},
+			{
+				"type": "range",
+				"id": "y_position_desktop",
+				"label": "Vertical Crop",
+				"min": 0,
+				"max": 100,
+				"step": 1,
+				"default": 50,
+				"unit": "%"
+			},
+			{
+				"type": "checkbox",
+				"id": "override_shopify_position_desktop",
+				"label": "Override Shopify Focal Points",
+				"default": true,
+				"info": "Replaces Shopify Focal Points for desktop only. Make sure to adjust on mobile separately, even if only a desktop image/video is assigned. If the media is a video, focal points do not work, and the settings above will be applied regardless of this setting."
+			},
+			{
+				"type": "range",
+				"id": "image_overlay_opacity",
+				"min": 0,
+				"max": 100,
+				"step": 1,
+				"unit": "%",
+				"label": "t:sections.image-banner.settings.image_overlay_opacity.label",
+				"default": 0
+			},
+			{
+				"type": "header",
+				"content": "Mobile Overrides"
+			},
+			{
+				"type": "image_picker",
+				"id": "mobile_image",
+				"label": "Image (Mobile)"
+			},
+			{
+				"type": "video",
+				"id": "mobile_video",
+				"label": "Video (Mobile)"
+			},
+			{
+				"type": "range",
+				"id": "x_position_mobile",
+				"label": "Horizontal Crop",
+				"min": 0,
+				"max": 100,
+				"step": 1,
+				"default": 50,
+				"unit": "%"
+			},
+			{
+				"type": "range",
+				"id": "y_position_mobile",
+				"label": "Vertical Crop",
+				"min": 0,
+				"max": 100,
+				"step": 1,
+				"default": 50,
+				"unit": "%"
+			},
+			{
+				"type": "checkbox",
+				"id": "override_shopify_position_mobile",
+				"label": "Override Shopify Focal Points",
+				"default": true,
+				"info": "Replaces Shopify Focal Points for mobile. If the media is a video, focal points do not work, and the settings above will be applied regardless of this setting."
+			},
+			{
+				"type": "header",
+				"content": "t:sections.all.spacing"
+			},
+			{
+				"type": "range",
+				"id": "space_above",
+				"label": "Space Above",
+				"info": "Set to -1 to disable space above",
+				"min": 0,
+				"max": 10,
+				"default": 1,
+				"unit": "spc",
+				"step": 1
+			},
+			{
+				"type": "range",
+				"id": "mobile_space_above",
+				"label": "Mobile Space Above",
+				"min": -1,
+				"max": 10,
+				"step": 1,
+				"default": -1,
+				"info": "Leave as '-1' to use the same value as the desktop setting."
+			}
+		],
+		"presets": [
+			{
+				"name": "Countdown timer"
+			}
+		]
+	}
+{% endschema %}

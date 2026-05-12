@@ -1,0 +1,379 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "space_above": 3,
+        "mobile_space_above": -1
+      }
+    },
+    "hero_pRQBQM": {
+      "type": "hero",
+      "blocks": {
+        "media_Pik6eT": {
+          "type": "media",
+          "settings": {
+            "ceontent_position": "align-start justify-center",
+            "wrap_width": 700,
+            "mobile_wrap_percent": 100,
+            "eyebrow": "Thanks for all that you do!",
+            "title": "<strong>Discount for Healthcare Workers and First Responders</strong>",
+            "heading_size": "h1",
+            "text": "Verify with ID.me in Cart or Checkout to unlock your discount. Exclusions apply.",
+            "bottom_description": false,
+            "timer_label": "",
+            "button_label": "Shop Now",
+            "button_link": "shopify://collections/all-products",
+            "button_style_secondary": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false,
+            "button_at_bottom": false,
+            "image": "shopify://shop_images/homepage_desktop_be53dd77-a7cd-47fe-877a-753ac3b48da7.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "media_Pik6eT"
+      ],
+      "name": "Hero",
+      "settings": {
+        "color_scheme": "scheme-2557bd81-e4bb-4cd9-801c-7cfbd40c972c",
+        "rounded": true,
+        "height": "medium",
+        "height_mobile": "medium",
+        "slider_visual": "dots progress",
+        "auto_rotate": false,
+        "pause_on_hover": false,
+        "change_slides_speed": 5,
+        "image_behavior": "none",
+        "accessibility_info": "Slideshow about our brand",
+        "space_above": 0,
+        "mobile_space_above": -1
+      }
+    },
+    "multicolumn_PjtidB": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_CbYEFJ": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "Join the community",
+            "heading_size": "subheading",
+            "text": "<p>TYB is all about earning rewards not just for your purchases, but for your involvement with our community and brand. By joining SET on TYB, you’ll be able to earn more rewards for making purchases and engaging in challenges.</p>",
+            "link_label": "Join Now",
+            "link": "https://set.tyb.xyz/",
+            "link_style": "button button--outline",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_8w8Pmx": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/9361b12fc53d369eae154a83fed8013f4411fd2a.gif",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "column_CbYEFJ",
+        "column_8w8Pmx"
+      ],
+      "disabled": true,
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "rounded": true,
+        "title": "",
+        "heading_size": "subheading",
+        "image_width": "full",
+        "image_ratio": "square",
+        "columns_desktop": 2,
+        "swipe_on_desktop": false,
+        "column_alignment": "left",
+        "content_overlay": false,
+        "enable_hover": false,
+        "content_position": "center",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "enable_scrollbar": false,
+        "space_above": 4,
+        "mobile_space_above": -1
+      }
+    },
+    "multicolumn_zTyYKW": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_gPJyTc": {
+          "type": "column",
+          "settings": {
+            "icon": "shopify://shop_images/make-me-an-icon-of-a-black-1-in-a-circle-using-a-font-that-matches-my-website-with-a-transparent-background.png",
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "Add eligible items to cart",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "Shop Now",
+            "link": "shopify://collections/all-products",
+            "link_style": "button button--outline",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_WTNre8": {
+          "type": "column",
+          "settings": {
+            "icon": "shopify://shop_images/make-me-the-exact-same-thing-with-a-2-instead-of-a-1.png",
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "Verify with the ID.me button in cart or checkout",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_PkhTRT": {
+          "type": "column",
+          "settings": {
+            "icon": "shopify://shop_images/make-me-the-exact-same-thing-with-a-3-instead-of-a-2.png",
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "Follow steps to complete the verification process",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link animate-arrow",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "column_gPJyTc",
+        "column_WTNre8",
+        "column_PkhTRT"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "rounded": true,
+        "title": "",
+        "heading_size": "subheading",
+        "image_width": "full",
+        "image_ratio": "square",
+        "columns_desktop": 3,
+        "swipe_on_desktop": false,
+        "column_alignment": "left",
+        "content_overlay": false,
+        "enable_hover": false,
+        "content_position": "top",
+        "background_style": "primary",
+        "button_label": "",
+        "button_link": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "enable_scrollbar": true,
+        "space_above": 1,
+        "mobile_space_above": -1
+      }
+    },
+    "featured_collection_Ge6EMX": {
+      "type": "featured-collection",
+      "blocks": {
+        "collection_Ert6qi": {
+          "type": "collection",
+          "settings": {
+            "title": "SET Favorites that work as hard as you do",
+            "collection": "all-products",
+            "color_swatch": "",
+            "color_swatch_name": "",
+            "heading_size": "subheading"
+          }
+        }
+      },
+      "block_order": [
+        "collection_Ert6qi"
+      ],
+      "name": "t:sections.featured-collection.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "products_to_show": 8,
+        "columns_desktop": 4,
+        "swipe_on_desktop": true,
+        "show_quick_add": false,
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "enable_scrollbar": true,
+        "space_above": 1,
+        "mobile_space_above": -1
+      }
+    },
+    "collapsible_content_Ht4ifh": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_9XcYaJ": {
+          "type": "collapsible_row",
+          "name": "What is ID.me?",
+          "settings": {
+            "heading": "What is ID.me?",
+            "icon": "none",
+            "row_content": "<p>ID.me is the next-generation digital identity wallet that simplifies how individuals securely prove their identity online. Verify your status to take advantage of exclusive discounts and other benefits. To learn more, visit <a href=\"https://www.id.me/\"><span style=\"text-decoration:underline\">ID.me</span></a>.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_7yfiT8": {
+          "type": "collapsible_row",
+          "name": "Who qualifies for the discount?",
+          "settings": {
+            "heading": "Who qualifies for the discount?",
+            "icon": "none",
+            "row_content": "<p>Eligible nurses, medical professionals and first responders. Learn who qualifies as an eligible <a href=\"https://help.id.me/hc/en-us/articles/360045363154\"><span style=\"text-decoration:underline\">nurse</span></a>, <a href=\"https://help.id.me/hc/en-us/articles/360045444314\"><span style=\"text-decoration:underline\">medical professional</span></a>, or <a href=\"https://help.id.me/hc/en-us/articles/202293510-Who-qualifies-for-ID-me-first-responder-discounts\"><span style=\"text-decoration:underline\">first responder</span></a>.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_jGjeRY": {
+          "type": "collapsible_row",
+          "name": "Should I sign in or create a new ID.me account?",
+          "settings": {
+            "heading": "Should I sign in or create a new ID.me account?",
+            "icon": "none",
+            "row_content": "<ul><li><strong>If you already have an ID.me account:</strong> Select the ID.me button, then sign in. Do not create another account.</li><li><strong>If you’ve never used ID.me:</strong> Select the ID.me button, then <a href=\"https://help.id.me/hc/en-us/articles/202673924\"><span style=\"text-decoration:underline\">create an account</span></a>. Confirm your email if prompted, then follow the steps to verify your identity.</li></ul>",
+            "page": ""
+          }
+        },
+        "collapsible_row_mwrm7g": {
+          "type": "collapsible_row",
+          "name": "How do I apply the discount?",
+          "settings": {
+            "heading": "How do I apply the discount?",
+            "icon": "none",
+            "row_content": "<p>The discount will be applied automatically during checkout.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_QJLYTk": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What are the discount restrictions?",
+            "icon": "none",
+            "row_content": "<p>Can not be combined with other offers. Sale and collaborations excluded. Additional exclusions may apply. Discount available online only.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_c9feWY": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Need help verifying with ID.me?",
+            "icon": "none",
+            "row_content": "<p>Visit the <a href=\"http://help.id.me/\"><span style=\"text-decoration:underline\">ID.me Help Center </span></a>for step-by-step instructions and troubleshooting tips.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_9XcYaJ",
+        "collapsible_row_7yfiT8",
+        "collapsible_row_jGjeRY",
+        "collapsible_row_mwrm7g",
+        "collapsible_row_QJLYTk",
+        "collapsible_row_c9feWY"
+      ],
+      "name": "FAQ",
+      "settings": {
+        "caption": "",
+        "heading": "FAQ",
+        "heading_size": "subheading",
+        "heading_alignment": "center",
+        "layout": "none",
+        "color_scheme": "",
+        "container_color_scheme": "",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "space_above": 1,
+        "mobile_space_above": -1
+      }
+    }
+  },
+  "order": [
+    "main",
+    "hero_pRQBQM",
+    "multicolumn_PjtidB",
+    "multicolumn_zTyYKW",
+    "featured_collection_Ge6EMX",
+    "collapsible_content_Ht4ifh"
+  ]
+}

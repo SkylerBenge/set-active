@@ -1,0 +1,202 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "space_above": 3,
+        "mobile_space_above": -1
+      }
+    },
+    "hero_W6bwKh": {
+      "type": "hero",
+      "blocks": {
+        "media_HqBfKc": {
+          "type": "media",
+          "settings": {
+            "ceontent_position": "align-start justify-center",
+            "wrap_width": 700,
+            "mobile_wrap_percent": 100,
+            "eyebrow": "",
+            "title": "",
+            "heading_size": "h1",
+            "text": "",
+            "bottom_description": false,
+            "timer_label": "",
+            "button_label": "Button label",
+            "button_link": "",
+            "button_style_secondary": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false,
+            "button_at_bottom": false,
+            "image": "shopify://shop_images/influencers_homepage_desktop_1.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "mobile_image": "shopify://shop_images/influencers_homepage_mobile_1.png",
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "media_HqBfKc"
+      ],
+      "name": "Hero",
+      "settings": {
+        "color_scheme": "",
+        "rounded": false,
+        "height": "viewport",
+        "height_mobile": "viewport",
+        "slider_visual": "dots progress",
+        "auto_rotate": false,
+        "pause_on_hover": false,
+        "change_slides_speed": 5,
+        "image_behavior": "none",
+        "accessibility_info": "Slideshow about our brand",
+        "space_above": 0,
+        "mobile_space_above": -1
+      }
+    },
+    "multicolumn_YTKYwF": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_TG4f8X": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "chelsea-parke-goles-picks",
+            "subtitle": "",
+            "title": "",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "shop now",
+            "link": "shopify://collections/chelsea-parke-goles-picks",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/chelsea_c18dd922-de70-4366-9f2e-dc0fea656b7e.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_TNLQMB": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "diana-mays-picks",
+            "subtitle": "",
+            "title": "",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "shop now",
+            "link": "shopify://collections/diana-mays-picks",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/diana.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_dLc8dG": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "gia-duddys-picks",
+            "subtitle": "",
+            "title": "",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "shop now",
+            "link": "shopify://collections/gia-duddys-picks",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/gia.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_gM9kKx": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "maddy-changs-picks",
+            "subtitle": "",
+            "title": "",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "shop now",
+            "link": "shopify://collections/maddy-changs-picks",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/maddy.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "column_TG4f8X",
+        "column_TNLQMB",
+        "column_dLc8dG",
+        "column_gM9kKx"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "rounded": true,
+        "title": "",
+        "heading_size": "subheading",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 2,
+        "swipe_on_desktop": false,
+        "column_alignment": "left",
+        "content_overlay": false,
+        "enable_hover": false,
+        "content_position": "center",
+        "background_style": "primary",
+        "button_label": "",
+        "button_link": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "enable_scrollbar": true,
+        "space_above": 4,
+        "mobile_space_above": -1
+      }
+    }
+  },
+  "order": [
+    "main",
+    "hero_W6bwKh",
+    "multicolumn_YTKYwF"
+  ]
+}

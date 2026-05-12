@@ -1,0 +1,680 @@
+{%- liquid
+  capture spacing
+    render 'ucoast-spacing', settings: section.settings
+  endcapture
+  capture color_scheme
+    render 'ucoast-scheme-classes', color_scheme: section.settings.color_scheme, disable_padding: true
+  endcapture
+  if section.index > 2
+    assign loading = 'lazy'
+  else
+    assign loading = 'eager'
+  endif
+  if section.settings.columns_desktop == 1
+    assign desktop_size = ''
+  elsif section.settings.columns_desktop == 2
+    assign desktop_size = 'md'
+  else
+    assign desktop_size = 'sm'
+  endif
+  if section.settings.columns_mobile == '1'
+    assign mobile_size = ''
+  elsif section.settings.columns_mobile == '2'
+    assign mobile_size = 'md'
+  else
+    assign mobile_size = 'sm'
+  endif
+-%}
+
+{% comment %} TODO: Add block setting for heading size {% endcomment %}
+
+<div class="{{ spacing }} multicolumn {% if section.settings.rounded %}section-rounded{% endif %} {% if section.settings.enable_hover and section.settings.content_overlay %}multicolumn-overlay-hover{% endif %} {{ color_scheme }} gradient{% unless section.settings.background_style == 'none' and settings.text_boxes_border_thickness > 0 or settings.text_boxes_shadow_opacity > 0 %} background-{{ section.settings.background_style }}{% endunless %}{% if section.settings.title == blank %} no-heading{% endif %}">
+  <div
+    class="isolate{% render 'ucoast-animate', animation: 'slide-in' %}"
+    {% if settings.animations_reveal_on_scroll %}
+    data-cascade
+    {% endif %}>
+    {%- unless section.settings.title == blank -%}
+      <div class="title-wrapper-with-link title-wrapper--self-padded-mobile title-wrapper--no-top-margin">
+        <h2 class="title inline-richtext {{ section.settings.heading_size }}">
+          {{ section.settings.title }}
+        </h2>
+        {%- if section.settings.button_label != blank
+        -%}
+          <a href="{{ section.settings.button_link }}" class="link underlined-link large-up-hide">
+            {{- section.settings.button_label | escape -}}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endunless -%}
+    {% assign swipe_on_desktop = false %}
+    {% if section.blocks.size > section.settings.columns_desktop and section.settings.swipe_on_desktop %}
+      {% assign swipe_on_desktop = true %}
+    {% endif %}
+    <embla-slider
+      class="embla"
+      data-mobile-slider="{{ section.settings.swipe_on_mobile | json }}"
+      data-desktop-slider="{{ swipe_on_desktop | json }}"
+      data-desktop-show="{{ section.settings.columns_desktop }}"
+      data-mobile-show="{{ section.settings.columns_mobile }}"
+      data-scrollbar="{{ section.settings.enable_scrollbar | json }}"
+      data-duration="0.1"
+      data-scroll-flexible>
+      <div class="embla__viewport">
+        <ul class="multicolumn-list contains-content-container list-unstyled embla__container" role="list">
+          {%- liquid
+            assign highest_ratio = 0
+            for block in section.blocks
+              if block.settings.collection.featured_image != blank
+                if block.settings.collection.featured_image.aspect_ratio > highest_ratio
+                  assign highest_ratio = block.settings.collection.featured_image.aspect_ratio
+                endif
+              else
+                if block.settings.image.aspect_ratio > highest_ratio
+                  assign highest_ratio = block.settings.image.aspect_ratio
+                endif
+              endif
+            endfor
+          -%}
+          {%- for block in section.blocks -%}
+      {%- assign empty_column = '' -%}
+      {%- if block.settings.image == blank 	and block.settings.title == blank 	and block.settings.text == blank 	and block.settings.link_label == blank 	and block.settings.collection == blank
+      -%}
+        {%- assign empty_column = ' multicolumn-list__item--empty' -%}
+      {%- endif -%}
+      {% liquid
+        assign icon = block.settings.icon
+        assign icon_width = block.settings.icon_width
+        assign subtitle = block.settings.subtitle
+        assign title = block.settings.title | default: block.settings.collection.title
+        assign heading_size = block.settings.heading_size
+        assign image = block.settings.image | default: block.settings.collection.featured_image
+        assign text = block.settings.text
+        assign button_label = block.settings.link_label
+        assign link = block.settings.link | default: block.settings.collection.url
+      %}
+
+      <li
+        class="multicolumn-list__item grid__item embla__slide{% if section.settings.column_alignment == 'center' %} center{% endif %}{% if section.settings.content_overlay %} content-overlay{% endif %}{% if section.settings.enable_hover and section.settings.content_overlay %} content-hover{% endif %}{{ empty_column }} multicolumn-list__item-{{ section.settings.content_position }}{% if image == blank %} multicolumn-list__item-empty-image{% endif %}{% render 'ucoast-animate', animation: 'slide-in' %}"
+        {{ block.shopify_attributes }}
+        data-cascade
+        style="--animation-order: {{ forloop.index }};">
+        <div class="multicolumn-card content-container underline-on-hover-child">
+          {%- if image != blank or block.settings.video != blank -%}
+            {% if section.settings.image_ratio == 'circle' %}
+              {% assign spaced_image = true %}
+            {% endif %}
+            {% if link != blank %}
+              <a class="block w-100 no-underline" href="{{ link }}">
+                <span class="patrol-sr-only">{{ title | default: link }}</span>
+            {% endif %}
+            <div class="multicolumn-card__image-wrapper relative multicolumn-card__image-wrapper--{{ section.settings.image_width }}-width{% if section.settings.image_width != 'full' or spaced_image %} multicolumn-card-spacing{% endif %}">
+              {% render 'art-direction',		desktop_image: block.settings.image | default: block.settings.collection.featured_image, 	desktop_video: block.settings.video, 	mobile_image: block.settings.mobile_image | default: block.settings.collection.featured_image, 	mobile_video: block.settings.mobile_video, 	wrapper_class: 'z-1 multicolumn-card__image relative',		aspect_ratio: section.settings.image_ratio, 	object_position_vars: object_position_vars, 	mobile_size: mobile_size, 	desktop_size: desktop_size, 	overlay_opacity: block.settings.image_overlay_opacity, 	loading: loading, 	alt: title
+              %}
+            </div>
+            {% if link != blank %}
+              </a>
+            {% endif %}
+          {%- endif -%}
+          {% if section.settings.enable_hover and section.settings.content_overlay %}
+            <multicolumn-icon class="multicolumn-card__icon m-only-hide m-up-hide">!</multicolumn-icon>
+          {% endif %}
+          <div class="multicolumn-card__info {% if image == blank %}empty-image{% endif %}{% if section.settings.column_alignment == 'center' %} center{% endif %} {% if section.settings.content_overlay %}absolute w-100 left-0 z-1 content--{{ section.settings.content_position }}{% endif %} {% if section.settings.enable_hover and section.settings.content_overlay %}content__hover{% render 'ucoast-animate', animation: 'slide-in' %}{% endif %}">
+            {% if icon != blank %}
+              <div class="block" style="width: {{ icon_width }}px;">
+                {% render 'ucoast-image'
+                  ,		image: icon
+                  , 	wrapper_class: 'r-adapt relative block w-100'
+                  ,		image_class: 'absolute left-0 top-0 w-100 h-100 object-cover'
+                  ,		starting_width: 88
+                  , 	aspect_ratio: 'adapt'
+                  ,		alt: title
+                %}
+              </div>
+            {% endif %}
+                  {%- if subtitle != blank -%}
+                    <p class="subheading">{{ subtitle }}</p>
+                  {%- endif -%}
+                  {%- if title != blank -%}
+                    <h3 class="inline-richtext w-max {{ heading_size }}">
+                      {% if link != blank and button_label == blank %}
+                        <a class="no-underline hover-child" href="{{ link }}">
+                          <span>{{ title }}</span>
+                        </a>
+                      {% elsif link != blank and section.settings.content_overlay %}
+                        <a class="no-underline" href="{{ link }}">
+                          <span>{{ title }}</span>
+                        </a>
+                      {% else %}
+                        {{ title }}
+                      {% endif %}
+                    </h3>
+                  {%- endif -%}
+                  {%- if text != blank -%}
+                    <div class="rte text-body">
+                      {{ text }}
+                    </div>
+                  {%- endif -%}
+                  {%- if button_label != blank -%}
+                    <a
+                      class="{{ block.settings.link_style }}"
+                      {% if link == blank %}
+                      role="link"
+                      aria-disabled="true"
+                      {% else %}
+                      href="{{ link }}"
+                      {% endif %}>
+                      {{-
+                        button_label  | escape
+                      -}}
+                      {% if block.settings.link_style == 'link animate-arrow' %}
+                        <span class="icon-wrap">&nbsp;
+                          {%- render 'icon-default'
+                            ,		icon: 'arrow'
+                          -%}
+                        </span>
+                      {% endif %}
+                    </a>
+                  {%- endif -%}
+                </div>
+              </div>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+      <div class="page-width">
+        <div class="embla__scrollbar">
+          <div class="embla__scrollbar__track">
+            <div class="embla__scrollbar__thumb"></div>
+          </div>
+        </div>
+      </div>
+    </embla-slider>
+    <div class="center small-hide medium-hide">
+      {%- if section.settings.button_label != blank -%}
+        <a
+          class="button button--primary"
+          {% if section.settings.button_link == blank %}
+          role="link"
+          aria-disabled="true"
+          {% else %}
+          href="{{ section.settings.button_link }}"
+          {% endif %}>
+          {{ section.settings.button_label | escape }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.multicolumn.presets.name",
+  "class": "section",
+  "tag": "section",
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "background-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "rounded",
+      "label": "Enable Rounded",
+      "default": false
+    },
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "default": "Multicolumn",
+      "label": "t:sections.multicolumn.settings.title.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "subheading",
+          "label": "Subheading"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.all.heading_size.options__1.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_size.options__2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_size.options__3.label"
+        }
+      ],
+      "default": "subheading",
+      "label": "t:sections.all.heading_size.label"
+    },
+    {
+      "type": "select",
+      "id": "image_width",
+      "options": [
+        {
+          "value": "third",
+          "label": "t:sections.multicolumn.settings.image_width.options__1.label"
+        },
+        {
+          "value": "half",
+          "label": "t:sections.multicolumn.settings.image_width.options__2.label"
+        },
+        {
+          "value": "full",
+          "label": "t:sections.multicolumn.settings.image_width.options__3.label"
+        }
+      ],
+      "default": "full",
+      "label": "t:sections.multicolumn.settings.image_width.label"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "t:sections.multicolumn.settings.image_ratio.options__1.label"
+        },
+        {
+          "value": "portrait",
+          "label": "t:sections.multicolumn.settings.image_ratio.options__2.label"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.multicolumn.settings.image_ratio.options__3.label"
+        },
+        {
+          "value": "circle",
+          "label": "t:sections.multicolumn.settings.image_ratio.options__4.label"
+        },
+        {
+          "value": "landscape",
+          "label": "t:sections.multicolumn.settings.image_ratio.options__5.label"
+        }
+      ],
+      "default": "adapt",
+      "label": "t:sections.multicolumn.settings.image_ratio.label"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 3,
+      "label": "t:sections.multicolumn.settings.columns_desktop.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "swipe_on_desktop",
+      "label": "Enable swipe on desktop",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "column_alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.multicolumn.settings.column_alignment.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.multicolumn.settings.column_alignment.options__2.label"
+        }
+      ],
+      "default": "left",
+      "label": "t:sections.multicolumn.settings.column_alignment.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "content_overlay",
+      "label": "Content overlay",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_hover",
+      "label": "Display content when hover",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "content_position",
+      "label": "Content poistion",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "center",
+      "info": "This option becomes active when the content overlay is enabled."
+    },
+    {
+      "type": "select",
+      "id": "background_style",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.multicolumn.settings.background_style.options__1.label"
+        },
+        {
+          "value": "primary",
+          "label": "t:sections.multicolumn.settings.background_style.options__2.label"
+        }
+      ],
+      "default": "primary",
+      "label": "t:sections.multicolumn.settings.background_style.label"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "default": "Button label",
+      "label": "t:sections.multicolumn.settings.button_label.label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.multicolumn.settings.button_link.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.multicolumn.settings.header_mobile.content"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:sections.multicolumn.settings.columns_mobile.options__1.label"
+        },
+        {
+          "value": "2",
+          "label": "t:sections.multicolumn.settings.columns_mobile.options__2.label"
+        },
+        {
+          "value": "3",
+          "label": "3 columns"
+        }
+      ],
+      "default": "1",
+      "label": "t:sections.multicolumn.settings.columns_mobile.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "swipe_on_mobile",
+      "default": false,
+      "label": "t:sections.multicolumn.settings.swipe_on_mobile.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_scrollbar",
+      "label": "Enable Scrollbar (Mobile)",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.spacing"
+    },
+    {
+      "type": "range",
+      "id": "space_above",
+      "label": "Space Above",
+      "info": "Set to -1 to disable space above",
+      "min": 0,
+      "max": 10,
+      "default": 4,
+      "unit": "spc",
+      "step": 1
+    },
+    {
+      "type": "range",
+      "id": "mobile_space_above",
+      "label": "Mobile Space Above",
+      "min": -1,
+      "max": 10,
+      "step": 1,
+      "default": -1,
+      "info": "Leave as '-1' to use the same value as the desktop setting."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "t:sections.multicolumn.blocks.column.name",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "range",
+          "id": "icon_width",
+          "label": "Icon Width",
+          "default": 44,
+          "min": 20,
+          "max": 120,
+          "step": 2,
+          "unit": "px"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "title",
+          "label": "t:sections.multicolumn.blocks.column.settings.title.label"
+        },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "options": [
+            {
+              "value": "text-body",
+              "label": "Body"
+            },
+            {
+              "value": "subheading",
+              "label": "Subheading"
+            },
+            {
+              "value": "h3",
+              "label": "t:sections.all.heading_size.options__1.label"
+            },
+            {
+              "value": "h2",
+              "label": "t:sections.all.heading_size.options__2.label"
+            },
+            {
+              "value": "h1",
+              "label": "t:sections.all.heading_size.options__3.label"
+            }
+          ],
+          "default": "subheading",
+          "label": "t:sections.all.heading_size.label"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "default": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
+          "label": "t:sections.multicolumn.blocks.column.settings.text.label"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "t:sections.multicolumn.blocks.column.settings.link_label.label"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.multicolumn.blocks.column.settings.link.label"
+        },
+        {
+          "type": "select",
+          "id": "link_style",
+          "label": "Link Style",
+          "default": "link animate-arrow",
+          "options": [
+            {
+              "value": "link animate-arrow",
+              "label": "Link"
+            },
+            {
+              "value": "button button--primary",
+              "label": "Primary Button"
+            },
+            {
+              "value": "button button--secondary",
+              "label": "Secondary Button"
+            },
+            {
+              "value": "button button--outline",
+              "label": "Outline Button"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Desktop/Default Media"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video"
+        },
+        {
+          "type": "range",
+          "id": "x_position_desktop",
+          "label": "Horizontal Crop",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50,
+          "unit": "%"
+        },
+        {
+          "type": "range",
+          "id": "y_position_desktop",
+          "label": "Vertical Crop",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50,
+          "unit": "%"
+        },
+        {
+          "type": "checkbox",
+          "id": "override_shopify_position_desktop",
+          "label": "Override Shopify Focal Points",
+          "default": true,
+          "info": "Replaces Shopify Focal Points for desktop only. Make sure to adjust on mobile separately, even if only a desktop image/video is assigned. If the media is a video, focal points do not work, and the settings above will be applied regardless of this setting."
+        },
+        {
+          "type": "range",
+          "id": "image_overlay_opacity",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "t:sections.image-banner.settings.image_overlay_opacity.label",
+          "default": 0
+        },
+        {
+          "type": "header",
+          "content": "Mobile Overrides"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image",
+          "label": "Image (Mobile)"
+        },
+        {
+          "type": "video",
+          "id": "mobile_video",
+          "label": "Video (Mobile)"
+        },
+        {
+          "type": "range",
+          "id": "x_position_mobile",
+          "label": "Horizontal Crop",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50,
+          "unit": "%"
+        },
+        {
+          "type": "range",
+          "id": "y_position_mobile",
+          "label": "Vertical Crop",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50,
+          "unit": "%"
+        },
+        {
+          "type": "checkbox",
+          "id": "override_shopify_position_mobile",
+          "label": "Override Shopify Focal Points",
+          "default": true,
+          "info": "Replaces Shopify Focal Points for mobile. If the media is a video, focal points do not work, and the settings above will be applied regardless of this setting."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.multicolumn.presets.name",
+      "blocks": [
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

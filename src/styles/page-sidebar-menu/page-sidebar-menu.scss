@@ -1,0 +1,61 @@
+@import "../global/variables";
+@import "../global/functions";
+
+.page__tabs {
+    width: 100%;
+    
+    @include media-query($s-up) {
+        display: grid;
+        grid-template-columns: ax(161) auto ax(161);
+    }
+
+    @include media-query($s-down) {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .page--sidebar {
+        .sidebar__heading {
+            margin: 0 0 $ax16;
+        }
+
+        position: sticky;
+        top: ax(56);
+
+        .accordion__content {
+            margin: 0;
+            overflow: hidden;
+            padding-left: $ax16;
+
+            @include media-query($s-down) {
+                padding-left: $ax32;
+            }
+        }
+    }
+
+    .content-for-layout {
+        .page-width {
+            max-width: ax(764);
+        }
+
+        .collapsible-section-layout {
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+    }
+}
+
+@include media-query($s-down) {
+    .sidebar__menu {
+        padding: 0 $ax16;
+
+        .underline-always,
+        a {
+            text-decoration: none;
+
+            &::before {
+                display: none;
+            }
+        }
+    }
+}

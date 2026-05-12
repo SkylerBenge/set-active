@@ -1,0 +1,25 @@
+# dependencies
+node_modules
+
+# production
+build
+
+# misc
+.DS_Store
+
+npm-debug.log
+yarn-error.log
+yarn.lock
+.yarnclean
+.vscode
+.idea
+.cursor
+.cursor/*
+.idea/
+.idea/*
+node_modules/
+node_modules/*
+/assets/
+!/assets/patrol*
+/snippets/vite.liquid
+.playwright-mcp/

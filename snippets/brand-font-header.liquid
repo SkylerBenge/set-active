@@ -1,0 +1,51 @@
+{% if preload %}
+  {{ 'ABCROM-Regular.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+  {% else %}
+  @font-face { 
+            font-display: swap;
+            font-family: brandheader;
+            src: url("{{ 'ABCROM-Regular.woff2' | asset_url }}") format("woff2"); 
+            font-style: normal;
+            font-weight: 400;
+        }
+        @font-face {
+            font-display: swap;
+            font-family: brandheader;
+            src: url("{{ 'ABCROM-RegularItalic.woff2' | asset_url }}") format("woff2"); 
+            font-style: italic;
+            font-weight: 400;
+        }
+        @font-face {
+            font-display: swap;
+            font-family: brandheader;
+            src: url("{{ 'ABCROM-Medium.woff2' | asset_url }}") format("woff2"); 
+            font-style: normal;
+            font-weight: 700;
+        }
+        @font-face {
+            font-display: swap;
+            font-family: brandheader;
+            src: url("{{ 'ABCROM-MediumItalic.woff2' | asset_url }}") format("woff2"); 
+            font-style: italic;
+            font-weight: 700;
+        }
+  {% comment %}
+    template is based on a font with an extra-bold weight, but this isn't necessary or used in any default styles
+    if you don't need this, remove the below and make sure to remove from css-variables.liquid
+    and variables.scss
+  {% endcomment %}
+  @font-face { 
+            font-display: swap;
+            font-family: brandheader;
+            src: url("{{ 'ABCROM-Bold.woff2' | asset_url }}") format("woff2"); 
+            font-style: normal;
+            font-weight: 800;
+        }
+  @font-face {
+            font-display: swap;
+            font-family: brandheader;
+            src: url("{{ 'ABCROM-BoldItalic.woff2' | asset_url }}") format("woff2"); 
+            font-style: italic;
+            font-weight: 800;
+        }
+{% endif %}

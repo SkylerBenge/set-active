@@ -1,0 +1,656 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "space_above": 3,
+        "mobile_space_above": -1
+      }
+    },
+    "hero_4CareH": {
+      "type": "hero",
+      "blocks": {
+        "media_QxdEGJ": {
+          "type": "media",
+          "settings": {
+            "ceontent_position": "align-start justify-center",
+            "wrap_width": 700,
+            "mobile_wrap_percent": 100,
+            "eyebrow": "",
+            "title": "The 2025 Holiday Gift Guides",
+            "heading_size": "h1",
+            "text": "",
+            "bottom_description": false,
+            "timer_label": "",
+            "button_label": "Button label",
+            "button_link": "",
+            "button_style_secondary": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false,
+            "button_at_bottom": false,
+            "image": "shopify://shop_images/gift_guide_desktop.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 54,
+            "mobile_image": "shopify://shop_images/gift_guide_mobile_v2.png",
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "media_QxdEGJ"
+      ],
+      "name": "Hero",
+      "settings": {
+        "color_scheme": "scheme-2557bd81-e4bb-4cd9-801c-7cfbd40c972c",
+        "rounded": true,
+        "height": "medium",
+        "height_mobile": "medium",
+        "slider_visual": "dots progress",
+        "auto_rotate": false,
+        "pause_on_hover": false,
+        "change_slides_speed": 5,
+        "image_behavior": "none",
+        "accessibility_info": "The 2025 Holiday Gift Guide",
+        "space_above": 0,
+        "mobile_space_above": -1
+      }
+    },
+    "multicolumn_pf4EKa": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_ycXkgV": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "your-dream-girl-s-dream-girl",
+            "subtitle": "",
+            "title": "<strong>Your Dream Girl's Dream Girl</strong>",
+            "heading_size": "h2",
+            "text": "<p>Puts the “it” in fit – she doesn’t chase trends, she is the trend. Wears SET like it was designed with her in mind – because it was.</p>",
+            "link_label": "Shop the Edit",
+            "link": "",
+            "link_style": "button button--primary",
+            "image": "shopify://shop_images/column_2_landing_page_dream_girl.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "mobile_image": "shopify://shop_images/column_2_landing_page_dream_girl-1.png",
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_g9P9Wh": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "studio-siren",
+            "subtitle": "",
+            "title": "<strong>Studio Siren</strong>",
+            "heading_size": "h2",
+            "text": "<p>Core engaged, calendar full. Swears by her SET and never skips a stretch. Reformers bow to her.</p>",
+            "link_label": "Shop the Edit",
+            "link": "",
+            "link_style": "button button--primary",
+            "image": "shopify://shop_images/column_2_landing_page_studio_siren.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "mobile_image": "shopify://shop_images/column_2_landing_page_studio_siren-1.png",
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "column_ycXkgV",
+        "column_g9P9Wh"
+      ],
+      "disabled": true,
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "color_scheme": "accent-1",
+        "rounded": true,
+        "title": "",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "square",
+        "columns_desktop": 3,
+        "swipe_on_desktop": false,
+        "column_alignment": "center",
+        "content_overlay": false,
+        "enable_hover": false,
+        "content_position": "top",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "enable_scrollbar": false,
+        "space_above": 2,
+        "mobile_space_above": -1
+      }
+    },
+    "multicolumn_RGyxCx": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_8Bd96Y": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "Your Dream Girl's Dream Girl",
+            "heading_size": "subheading",
+            "text": "<p>Puts the “it” in fit – she doesn’t chase trends, she is the trend. Wears SET like it was designed with her in mind – because it was.</p>",
+            "link_label": "Shop the Edit",
+            "link": "shopify://collections/your-dream-girl-s-dream-girl",
+            "link_style": "button button--outline",
+            "image": "shopify://shop_images/column_2_landing_page_dream_girl.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "mobile_image": "shopify://shop_images/column_2_landing_page_dream_girl-1.png",
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_K3bJtg": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "Studio Siren",
+            "heading_size": "subheading",
+            "text": "<p>Core engaged, calendar full. Swears by her SET and never skips a stretch. Reformers bow to her.</p>",
+            "link_label": "Shop the Edit",
+            "link": "shopify://collections/studio-siren",
+            "link_style": "button button--outline",
+            "image": "shopify://shop_images/column_2_landing_page_studio_siren.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "mobile_image": "shopify://shop_images/column_2_landing_page_studio_siren-1.png",
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_UmNhmi": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "Teacher's Pet",
+            "heading_size": "subheading",
+            "text": "<p>Perfect attendance and flawless taste. Lives for straight A’s and a little extra credit. Nails every assignment – especially the outfit.</p>",
+            "link_label": "Shop the Edit",
+            "link": "shopify://collections/teachers-pet",
+            "link_style": "button button--outline",
+            "image": "shopify://shop_images/column_2_landing_page_pet.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "mobile_image": "shopify://shop_images/column_2_landing_page_pet-1.png",
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "column_8Bd96Y",
+        "column_K3bJtg",
+        "column_UmNhmi"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "rounded": true,
+        "title": "Gifts for everyone on your nice list",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 3,
+        "swipe_on_desktop": false,
+        "column_alignment": "left",
+        "content_overlay": false,
+        "enable_hover": false,
+        "content_position": "top",
+        "background_style": "primary",
+        "button_label": "",
+        "button_link": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "enable_scrollbar": true,
+        "space_above": 4,
+        "mobile_space_above": -1
+      }
+    },
+    "multicolumn_7MaKVg": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_8KjwwE": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "flight-risk",
+            "subtitle": "",
+            "title": "<strong>Flight Risk</strong>",
+            "heading_size": "h2",
+            "text": "<p>Airport-outfit expert. Packs light, layers smarter, and lands hotter. Proof that jet lag is a mindset.</p>",
+            "link_label": "Shop the Edit",
+            "link": "",
+            "link_style": "button button--primary",
+            "image": "shopify://shop_images/column_2_landing_page_flight.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "mobile_image": "shopify://shop_images/column_2_landing_page_flight-1.png",
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_VCbxgi": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "teachers-pet",
+            "subtitle": "",
+            "title": "<strong>Teacher's Pet</strong>",
+            "heading_size": "h2",
+            "text": "<p>Perfect attendance and flawless taste. Lives for straight A’s and a little extra credit. Nails every assignment – especially the outfit.</p>",
+            "link_label": "Shop the Edit",
+            "link": "",
+            "link_style": "button button--primary",
+            "image": "shopify://shop_images/column_2_landing_page_pet.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "mobile_image": "shopify://shop_images/column_2_landing_page_pet-1.png",
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "column_8KjwwE",
+        "column_VCbxgi"
+      ],
+      "disabled": true,
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "rounded": false,
+        "title": "",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 2,
+        "swipe_on_desktop": false,
+        "column_alignment": "center",
+        "content_overlay": false,
+        "enable_hover": false,
+        "content_position": "center",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "enable_scrollbar": false,
+        "space_above": 2,
+        "mobile_space_above": -1
+      }
+    },
+    "multicolumn_dfbetJ": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_UnJFYV": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "flight-risk",
+            "subtitle": "",
+            "title": "<strong>Not a Regular Mom</strong>",
+            "heading_size": "h2",
+            "text": "<p>Carpool-to-cocktails certified – she really does it all. Her secret weapon? A SET that multitasks as well as she does.</p>",
+            "link_label": "Shop the Edit",
+            "link": "",
+            "link_style": "button button--primary",
+            "image": "shopify://shop_images/column_2_landing_page_mom.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "mobile_image": "shopify://shop_images/column_2_landing_page_mom.png",
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_FhYdVk": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "trailblazer",
+            "subtitle": "",
+            "title": "<strong>Trailblazer</strong>",
+            "heading_size": "h2",
+            "text": "<p>Knows the difference between hiking and “hiking.” Dresses for both. Has actually worn her Salomons up a mountain – SET layers are built to move.</p>",
+            "link_label": "Shop the Edit",
+            "link": "shopify://collections/trailblazer",
+            "link_style": "button button--primary",
+            "image": "shopify://shop_images/column_2_landing_page_trailblazer_90a9f6c9-1705-4b9e-8b3b-24010193ff13.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "mobile_image": "shopify://shop_images/column_2_landing_page_trailblazer-1_a3348d73-ec4b-422f-9b3b-67525d0b70fc.png",
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "column_UnJFYV",
+        "column_FhYdVk"
+      ],
+      "disabled": true,
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "rounded": false,
+        "title": "",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 2,
+        "swipe_on_desktop": false,
+        "column_alignment": "center",
+        "content_overlay": false,
+        "enable_hover": false,
+        "content_position": "center",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "enable_scrollbar": false,
+        "space_above": 2,
+        "mobile_space_above": -1
+      }
+    },
+    "multicolumn_MBYGRU": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_ahTzMa": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "Flight Risk",
+            "heading_size": "subheading",
+            "text": "<p>Airport-outfit expert. Packs light, layers smarter, and lands hotter. Proof that jet lag is a mindset.</p>",
+            "link_label": "Shop the Edit",
+            "link": "shopify://collections/flight-risk",
+            "link_style": "button button--outline",
+            "image": "shopify://shop_images/column_2_landing_page_flight.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "mobile_image": "shopify://shop_images/column_2_landing_page_flight-1.png",
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_tmPLHd": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "Not a Regular Mom",
+            "heading_size": "subheading",
+            "text": "<p>Carpool-to-cocktails certified – she really does it all. Her secret weapon? A SET that multitasks as well as she does.</p>",
+            "link_label": "Shop the Edit",
+            "link": "shopify://collections/not-a-regular-mom",
+            "link_style": "button button--outline",
+            "image": "shopify://shop_images/column_2_landing_page_mon.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "mobile_image": "shopify://shop_images/column_2_landing_page_mom.png",
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_jVERGd": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "Trailblazer",
+            "heading_size": "subheading",
+            "text": "<p>Knows the difference between hiking and “hiking.” Dresses for both. Has actually worn her Salomons up a mountain – SET layers are built to move.</p>",
+            "link_label": "Shop the Edit",
+            "link": "shopify://collections/trailblazer",
+            "link_style": "button button--outline",
+            "image": "shopify://shop_images/column_2_landing_page_trailblazer_90a9f6c9-1705-4b9e-8b3b-24010193ff13.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "mobile_image": "shopify://shop_images/column_2_landing_page_trailblazer-1_a3348d73-ec4b-422f-9b3b-67525d0b70fc.png",
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "column_ahTzMa",
+        "column_tmPLHd",
+        "column_jVERGd"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "rounded": true,
+        "title": "",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 3,
+        "swipe_on_desktop": false,
+        "column_alignment": "left",
+        "content_overlay": false,
+        "enable_hover": false,
+        "content_position": "top",
+        "background_style": "primary",
+        "button_label": "",
+        "button_link": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "enable_scrollbar": true,
+        "space_above": 4,
+        "mobile_space_above": -1
+      }
+    },
+    "featured_collection_slider_9WnGbC": {
+      "type": "featured-collection-slider",
+      "name": "Collection Slider",
+      "settings": {
+        "color_scheme": "scheme-2557bd81-e4bb-4cd9-801c-7cfbd40c972c",
+        "color_scheme_mobile": "scheme-2557bd81-e4bb-4cd9-801c-7cfbd40c972c",
+        "card_color_scheme": "",
+        "card_color_scheme_mobile": "",
+        "collection": "bestsellers",
+        "title": "<strong>Shop Bestsellers</strong>",
+        "heading_size": "h2",
+        "content_alignment": "justify-center align-center",
+        "link": "shopify://collections/bestsellers",
+        "product_limit": 6,
+        "autoplay": false,
+        "autoplay_speed": 3,
+        "enable_dots": false,
+        "enable_arrows": false,
+        "image": "shopify://shop_images/column_1_landing_page.png",
+        "x_position_desktop": 50,
+        "y_position_desktop": 50,
+        "override_shopify_position_desktop": true,
+        "image_overlay_opacity": 32,
+        "x_position_mobile": 50,
+        "y_position_mobile": 50,
+        "override_shopify_position_mobile": true,
+        "space_above": 4,
+        "mobile_space_above": -1
+      }
+    },
+    "multicolumn_PhHDqz": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_c4pHJc": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "Autumn/Winter Seasonal Shop",
+            "heading_size": "subheading",
+            "text": "<p>Seasonal. Situational. SET in Rotation. </p>",
+            "link_label": "",
+            "link": "shopify://collections/autumn-winter-seasonal-shop",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/w.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_YxY3K6": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "Low Tide",
+            "heading_size": "subheading",
+            "text": "<p>SET x Parke | Colors that blend the seasons.</p>",
+            "link_label": "",
+            "link": "shopify://collections/low-tide",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/multicolumn_desktop_low_tide.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_qiXKpV": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "Gift Card",
+            "heading_size": "subheading",
+            "text": "<p>Still can't decide? Give the gift of choice.</p>",
+            "link_label": "",
+            "link": "shopify://products/rise-ai-giftcard",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/multicolumn_desktop_gift_cards.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "column_c4pHJc",
+        "column_YxY3K6",
+        "column_qiXKpV"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "rounded": true,
+        "title": "More Ways To Shop",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 3,
+        "swipe_on_desktop": false,
+        "column_alignment": "left",
+        "content_overlay": false,
+        "enable_hover": false,
+        "content_position": "center",
+        "background_style": "primary",
+        "button_label": "",
+        "button_link": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "enable_scrollbar": true,
+        "space_above": 4,
+        "mobile_space_above": -1
+      }
+    }
+  },
+  "order": [
+    "main",
+    "hero_4CareH",
+    "multicolumn_pf4EKa",
+    "multicolumn_RGyxCx",
+    "multicolumn_7MaKVg",
+    "multicolumn_dfbetJ",
+    "multicolumn_MBYGRU",
+    "featured_collection_slider_9WnGbC",
+    "multicolumn_PhHDqz"
+  ]
+}

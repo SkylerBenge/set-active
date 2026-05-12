@@ -1,0 +1,657 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero_ripple_bMdpbE": {
+      "type": "hero-ripple",
+      "name": "Hero Ripple",
+      "settings": {
+        "desktop_image": "shopify://shop_images/homepage_desktop_hero_banner_1_-1.png",
+        "mobile_image": "shopify://shop_images/homepage_mobile_hero_banner_v1_-1.png",
+        "color_scheme": "scheme-2557bd81-e4bb-4cd9-801c-7cfbd40c972c",
+        "rounded": true,
+        "height": "medium",
+        "height_mobile": "medium",
+        "ceontent_position": "align-end justify-end",
+        "wrap_width": 700,
+        "mobile_wrap_percent": 100,
+        "content_image_width": 200,
+        "content_image_mobile_width": 300,
+        "eyebrow": "",
+        "title": "Introducing SET Resort",
+        "heading_size": "h1",
+        "text": "<strong>Check in,</strong> <strong>then out</strong>",
+        "button_label": "Shop the drop",
+        "button_link": "shopify://collections/set-resort",
+        "button_style_secondary": false,
+        "x_position_desktop": 50,
+        "y_position_desktop": 50,
+        "override_shopify_position_desktop": true,
+        "x_position_mobile": 50,
+        "y_position_mobile": 50,
+        "override_shopify_position_mobile": true,
+        "overlay_opacity": 0,
+        "enable_ripple": false,
+        "ripple_strength": 5,
+        "ripple_radius": 18,
+        "space_above": 0,
+        "mobile_space_above": -1
+      }
+    },
+    "hero_RTfqtY": {
+      "type": "hero",
+      "blocks": {
+        "media_aMbgBw": {
+          "type": "media",
+          "settings": {
+            "ceontent_position": "align-end justify-start",
+            "wrap_width": 700,
+            "mobile_wrap_percent": 100,
+            "content_image_width": 530,
+            "content_image_mobile_width": 300,
+            "eyebrow": "",
+            "title": "Core Collection",
+            "heading_size": "h1",
+            "text": "Always here for you.",
+            "bottom_description": false,
+            "timer_label": "",
+            "button_label": "Shop The Core Collection",
+            "button_link": "shopify://collections/core-collection",
+            "button_style_secondary": false,
+            "button_label_2": "Meet Our Fabrics",
+            "button_link_2": "shopify://pages/fabric",
+            "button_style_secondary_2": false,
+            "button_at_bottom": true,
+            "image": "shopify://shop_images/homepage_desktop_hero_banner_1.png",
+            "video": "shopify://files/videos/Fabric Guide Web Banner 2026 Horizontal.mp4",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 15,
+            "mobile_image": "shopify://shop_images/homepage_mobile_hero_banner_v1.png",
+            "mobile_video": "shopify://files/videos/Fabric Guide Web Banner 2026 Vertical.mp4",
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "media_D4ReGt": {
+          "type": "media",
+          "disabled": true,
+          "settings": {
+            "ceontent_position": "align-center justify-center",
+            "wrap_width": 700,
+            "mobile_wrap_percent": 100,
+            "content_image_width": 530,
+            "content_image_mobile_width": 300,
+            "eyebrow": "",
+            "title": "Making a splash",
+            "heading_size": "h1",
+            "text": "",
+            "bottom_description": false,
+            "timer_label": "",
+            "button_label": "Shop New Arrivals",
+            "button_link": "shopify://collections/new",
+            "button_style_secondary": true,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": true,
+            "button_at_bottom": false,
+            "image": "shopify://shop_images/homepage_hero_banner_1_039c75ad-dfd9-4a5b-84cf-1f63f7161878.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 30,
+            "mobile_image": "shopify://shop_images/homepage_hero_banner_1_-1_62faf4fe-7235-4c55-a3b6-1a023c9b3f29.png",
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "media_aMbgBw",
+        "media_D4ReGt"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-2557bd81-e4bb-4cd9-801c-7cfbd40c972c",
+        "rounded": true,
+        "height": "medium",
+        "height_mobile": "medium",
+        "slider_visual": "dots progress",
+        "auto_rotate": true,
+        "pause_on_hover": false,
+        "change_slides_speed": 5,
+        "image_behavior": "none",
+        "accessibility_info": "Slideshow about our brand",
+        "space_above": 0,
+        "mobile_space_above": -1
+      }
+    },
+    "featured_collection_slider_iYnrVT": {
+      "type": "featured-collection-slider",
+      "name": "New Arrivals",
+      "settings": {
+        "color_scheme": "scheme-2557bd81-e4bb-4cd9-801c-7cfbd40c972c",
+        "color_scheme_mobile": "scheme-2557bd81-e4bb-4cd9-801c-7cfbd40c972c",
+        "card_color_scheme": "",
+        "card_color_scheme_mobile": "",
+        "collection": "new",
+        "title": "<strong>New Arrivals</strong>",
+        "heading_size": "h1",
+        "content_alignment": "justify-start align-center",
+        "link": "shopify://collections/new",
+        "product_limit": 6,
+        "autoplay": true,
+        "autoplay_speed": 3,
+        "enable_dots": false,
+        "enable_arrows": true,
+        "image": "shopify://shop_images/column_1_desktop_0e72144a-0304-4db2-b93f-89328a6c8dd5.png",
+        "x_position_desktop": 50,
+        "y_position_desktop": 50,
+        "override_shopify_position_desktop": true,
+        "image_overlay_opacity": 25,
+        "mobile_image": "shopify://shop_images/column_1_mobile-1_a5dc32e2-81aa-43df-9445-9cb09d6a9291.png",
+        "x_position_mobile": 42,
+        "y_position_mobile": 50,
+        "override_shopify_position_mobile": true,
+        "space_above": 1,
+        "mobile_space_above": -1
+      }
+    },
+    "collection_carousel_AJmwP9": {
+      "type": "collection-carousel",
+      "blocks": {
+        "item_tXWiHn": {
+          "type": "item",
+          "settings": {
+            "collection": "activewear",
+            "title": "<strong>Activewear</strong>",
+            "trademark": "",
+            "link": "",
+            "image": "shopify://shop_images/1_Activewear_Fabrics.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "item_e6cDYi": {
+          "type": "item",
+          "settings": {
+            "collection": "",
+            "title": "",
+            "trademark": "",
+            "link": "",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "item_yaqRQn": {
+          "type": "item",
+          "settings": {
+            "collection": "set-sweats",
+            "title": "<strong>Sweats</strong>",
+            "trademark": "",
+            "link": "",
+            "image": "shopify://shop_images/6_MWS_Fabrics_9f309dd1-37be-4943-a523-0e8838680d20.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "item_FiXChJ": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "collection": "nylon",
+            "title": "<strong>Nylon</strong>",
+            "trademark": "",
+            "link": "",
+            "image": "shopify://shop_images/7_nylon_Fabrics_688e204e-ce72-4ee6-b3cb-1793dbe13ced.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "item_8pxgFn": {
+          "type": "item",
+          "settings": {
+            "collection": "basics",
+            "title": "<strong>Basics</strong>",
+            "trademark": "",
+            "link": "",
+            "image": "shopify://shop_images/3_basics_Fabrics.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "item_Q3Tixf": {
+          "type": "item",
+          "settings": {
+            "collection": "accessories-1",
+            "title": "<strong>Accessories</strong>",
+            "trademark": "",
+            "link": "",
+            "image": "shopify://shop_images/9_accessories_Fabrics_9aa4d5f3-7863-476d-ae90-085d8e496a54.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "item_E9VPnD": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "collection": "formcloud",
+            "title": "<strong>Formcloud</strong>",
+            "trademark": "®",
+            "link": "",
+            "image": "shopify://shop_images/3_Formcloud_Fabrics_616cd6fc-d360-4568-9f99-69d9e4a3f24e.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "item_bmcwx3": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "collection": "luxform",
+            "title": "<strong>Luxform</strong>",
+            "trademark": "®",
+            "link": "",
+            "image": "shopify://shop_images/2_Luxform_fabrics_da3a314d-c0d3-4f8a-8213-f60613412666.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "item_tXWiHn",
+        "item_e6cDYi",
+        "item_yaqRQn",
+        "item_FiXChJ",
+        "item_8pxgFn",
+        "item_Q3Tixf",
+        "item_E9VPnD",
+        "item_bmcwx3"
+      ],
+      "name": "Shop by Fabric",
+      "settings": {
+        "color_scheme": "",
+        "heading": "",
+        "button_label": "Shop Now",
+        "button_style": "button button--primary",
+        "enable_dots": false,
+        "space_above": 1,
+        "mobile_space_above": -1
+      }
+    },
+    "categories_4DUaHi": {
+      "type": "categories",
+      "blocks": {
+        "metaobjects_JptLzi": {
+          "type": "metaobjects",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "metaobjects_JptLzi"
+      ],
+      "settings": {
+        "color_scheme": "scheme-f85a84d4-f83e-4864-a063-34dc20427d3c",
+        "layout": "landscape",
+        "heading": "",
+        "heading_size": "subheading",
+        "categories": [
+          "bras-bralettes",
+          "bottoms",
+          "activewear",
+          "sweats"
+        ],
+        "space_above": 3,
+        "mobile_space_above": -1
+      }
+    },
+    "multicolumn_UpGYpB": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_BgwH4w": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "active-bras-and-tops",
+            "subtitle": "",
+            "title": "<strong>Active Bras + Tops</strong>",
+            "heading_size": "h2",
+            "text": "",
+            "link_label": "Shop Now",
+            "link": "",
+            "link_style": "button button--primary",
+            "image": "shopify://shop_images/homepage_column_2_active_TOPS_eb59581e-df85-4705-96c4-273f08f6412b.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "mobile_image": "shopify://shop_images/homepage_column_2_mobile_active_TOPS_4fc12f73-4f02-4dc8-9899-9e636f7aae21.png",
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_J7CdEP": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "activewear-bottoms",
+            "subtitle": "",
+            "title": "<strong>Activewear Bottoms</strong>",
+            "heading_size": "h2",
+            "text": "",
+            "link_label": "Shop Now",
+            "link": "",
+            "link_style": "button button--primary",
+            "image": "shopify://shop_images/homepage_column_2_active_bottoms_df654a33-7e91-4b1e-a7b1-b9079a98a86f.png",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": true,
+            "image_overlay_opacity": 0,
+            "mobile_image": "shopify://shop_images/homepage_column_2_mobile_active_bottoms_41e6c9c0-0335-4316-b9a5-db7d0bb3e5b5.png",
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "column_BgwH4w",
+        "column_J7CdEP"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2557bd81-e4bb-4cd9-801c-7cfbd40c972c",
+        "rounded": true,
+        "title": "",
+        "heading_size": "subheading",
+        "image_width": "full",
+        "image_ratio": "square",
+        "columns_desktop": 2,
+        "swipe_on_desktop": false,
+        "column_alignment": "center",
+        "content_overlay": true,
+        "enable_hover": false,
+        "content_position": "bottom",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "enable_scrollbar": false,
+        "space_above": 1,
+        "mobile_space_above": -1
+      }
+    },
+    "press_logos_pYxaD9": {
+      "type": "press-logos",
+      "blocks": {
+        "item_JcwwKG": {
+          "type": "item",
+          "settings": {
+            "title": "Forbes",
+            "text": "<p>\"This weightless and breathable workout pant features medium compression, high-rise fit without feeling too tight, or uncomfortable. I love the seamless look of these leggings, and they look great paired with the matching sports bra. I wear these leggings everywhere, from yoga class to brunch with friends.\"</p>",
+            "icon": "shopify://shop_images/forbes-2.svg",
+            "logo_size": 126
+          }
+        },
+        "item_dBC7nY": {
+          "type": "item",
+          "settings": {
+            "title": "Popsugar",
+            "text": "<p>\"What sets these leggings apart from the others in my workout drawer is the compression. These are stretchy but tight and smoothing, and the mid-rise fit hits me at the perfect point on my waist.\"</p>",
+            "icon": "shopify://shop_images/popsugar-vector-logo.png",
+            "logo_size": 200
+          }
+        },
+        "item_9jnYVn": {
+          "type": "item",
+          "settings": {
+            "title": "InStyle",
+            "text": "<p>“I love the FormCloud It Bra because it's actually a tank with a built-in sports bra. It has medium compression, so everything stays in place during high-intensity workouts. The fabric is thick but breathable. I sweat a lot and hate activewear that is thin and easy to sweat through, but this one’s quality is great. I recommend the leggings as well because they don't roll, and the length is perfect.”</p>",
+            "icon": "shopify://shop_images/InStyle-01.svg",
+            "logo_size": 140
+          }
+        },
+        "item_GbTWE6": {
+          "type": "item",
+          "settings": {
+            "title": "Who What Wear",
+            "text": "<p>\"There's a reason everyone wants to own something from Set Active. <em>So</em> incredibly flattering on the body with the unique shape at the bottom and great for all bust sizes with the high neck.\"</p>",
+            "icon": "shopify://shop_images/who-what-wear-vector-logo.svg",
+            "logo_size": 200
+          }
+        },
+        "item_tXUzcX": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "title": "The Strategist",
+            "text": "<p>\"I placed an order from Set Active’s latest drop for a workout set in “Butter Yellow.” The bra, leggings, and bike shorts I got are made of the brand’s microbial Airluxe fabric, which has been my favorite for working out since it launched last summer.\"</p>",
+            "icon": "shopify://shop_images/F6fff9193b3c2bd71da15bba5ffa840215-TheStrategist-Logo-Black.2x.rsocial.w600.jpg",
+            "logo_size": 106
+          }
+        }
+      },
+      "block_order": [
+        "item_JcwwKG",
+        "item_dBC7nY",
+        "item_9jnYVn",
+        "item_GbTWE6",
+        "item_tXUzcX"
+      ],
+      "settings": {
+        "color_scheme": "background-1",
+        "title": "",
+        "heading_size": "subheading",
+        "space_above": 3,
+        "mobile_space_above": -1
+      }
+    },
+    "multicolumn_7M3Nha": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_AQMyqn": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "shopify://collections/core-collection",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/Back_by_popular_demand_-_and_better_than_ever._Check_out_restocks_brand-new_styles_from_our_Co.jpg",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": false,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_nmPheL": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "shopify://collections/core-collection",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/Back_by_popular_demand_-_and_better_than_ever._Check_out_restocks_brand-new_styles_from_our_Co_1.jpg",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": false,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_6RmNM9": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "shopify://collections/core-collection",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/Back_by_popular_demand_-_and_better_than_ever._Check_out_restocks_brand-new_styles_from_our_Co_3.jpg",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": false,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_MBpxHX": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "shopify://collections/core-collection",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/Back_by_popular_demand_-_and_better_than_ever._Check_out_restocks_brand-new_styles_from_our_Co_4.jpg",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": false,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        },
+        "column_eh4jQN": {
+          "type": "column",
+          "settings": {
+            "icon_width": 44,
+            "collection": "",
+            "subtitle": "",
+            "title": "",
+            "heading_size": "subheading",
+            "text": "",
+            "link_label": "",
+            "link": "shopify://collections/core-collection",
+            "link_style": "link animate-arrow",
+            "image": "shopify://shop_images/Back_by_popular_demand_-_and_better_than_ever._Check_out_restocks_brand-new_styles_from_our_Co_5.jpg",
+            "x_position_desktop": 50,
+            "y_position_desktop": 50,
+            "override_shopify_position_desktop": false,
+            "image_overlay_opacity": 0,
+            "x_position_mobile": 50,
+            "y_position_mobile": 50,
+            "override_shopify_position_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "column_AQMyqn",
+        "column_nmPheL",
+        "column_6RmNM9",
+        "column_MBpxHX",
+        "column_eh4jQN"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "color_scheme": "scheme-f85a84d4-f83e-4864-a063-34dc20427d3c",
+        "rounded": true,
+        "title": "",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "square",
+        "columns_desktop": 5,
+        "swipe_on_desktop": false,
+        "column_alignment": "left",
+        "content_overlay": true,
+        "enable_hover": false,
+        "content_position": "center",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "enable_scrollbar": false,
+        "space_above": 3,
+        "mobile_space_above": -1
+      }
+    }
+  },
+  "order": [
+    "hero_ripple_bMdpbE",
+    "hero_RTfqtY",
+    "featured_collection_slider_iYnrVT",
+    "collection_carousel_AJmwP9",
+    "categories_4DUaHi",
+    "multicolumn_UpGYpB",
+    "press_logos_pYxaD9",
+    "multicolumn_7M3Nha"
+  ]
+}

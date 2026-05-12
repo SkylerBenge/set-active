@@ -1,0 +1,36 @@
+{% if block.settings.menu != blank %}
+  <ul class="mega-menu__large-menu list-unstyled flex flex-wrap" role="list">
+    {%- for link in block.settings.menu.links -%}
+      <li class="mega-menu__item w-100">
+        <a
+          id="HeaderMenu-{{ block.id }}-{{ link.handle }}"
+          href="{{ link.url }}"
+          class="mega-menu__link mega-menu__link--level-2 mega-menu__link--additional link{% if link.current %} underline-always-child{% else %} underline-on-hover-child{% endif %}{% if link.object.metafields.custom.feature_in_menu == true %} color-accent{% endif %}"
+          {% if link.current %}
+          aria-current="page"
+          {% endif %}>
+          {{ link.title | escape }}
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
+{% endif %}
+
+{% schema %}
+  {
+    "name": "Large Menu Block",
+    "tag": "li",
+    "settings": [
+      {
+        "type": "link_list",
+        "id": "menu",
+        "label": "Menu"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Large Menu"
+      }
+    ]
+  }
+{% endschema %}
